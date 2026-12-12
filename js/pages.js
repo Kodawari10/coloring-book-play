@@ -48,6 +48,37 @@ const SWATCH_HSL = [
     [30, 45, 70], [40, 60, 88], [200, 50, 88], [0, 0, 100], [0, 0, 60], [0, 0, 15],
 ];
 const SWATCHES = SWATCH_HSL.map(hx);
+const SWATCH_NAMES = [
+    "Red", "Red orange", "Orange", "Golden yellow", "Lemon yellow", "Lime green",
+    "Green", "Mint green", "Teal", "Sky blue", "Blue", "Periwinkle",
+    "Purple", "Violet", "Orchid", "Hot pink", "Pink", "Brown",
+    "Tan", "Cream", "Pale blue", "White", "Gray", "Black",
+];
+/* A friendly name for any crayon color: the tin's own names first, then a simple
+   "light / dark + hue" name for magic-crayon and recent colors. */
+function nameColor(hex) {
+    const h6 = String(hex || "").toLowerCase();
+    const i = SWATCHES.indexOf(h6);
+    if (i >= 0) return SWATCH_NAMES[i];
+    if (!/^#[0-9a-f]{6}$/.test(h6)) return "Color";
+    const [h, s, l] = hexToHsl(h6);
+    if (l >= 96) return "White";
+    if (l <= 10) return "Black";
+    if (s < 12) return l >= 70 ? "Light gray" : l <= 30 ? "Dark gray" : "Gray";
+    let base;
+    if (h < 15 || h >= 345) base = l >= 75 ? "pink" : "red";
+    else if (h < 42) base = l < 42 ? "brown" : "orange";
+    else if (h < 68) base = "yellow";
+    else if (h < 95) base = "lime green";
+    else if (h < 165) base = "green";
+    else if (h < 190) base = "teal";
+    else if (h < 250) base = "blue";
+    else if (h < 290) base = "purple";
+    else base = "pink";
+    const tone = l >= 78 ? "Light " : l <= 30 ? "Dark " : "";
+    const name = tone + base;
+    return name.charAt(0).toUpperCase() + name.slice(1);
+}
 const TAU = Math.PI * 2;
 const CX = 200;
 const fx = (n) => n.toFixed(1);
@@ -1637,6 +1668,7 @@ window.CB_INK = INK;
 window.CB_WHITE = WHITE;
 window.CB_SKINS = SKINS;
 window.CB_BG_PRESETS = BG_PRESETS.map(function (c) { return hx(c); });
-window.CB_COLOR = { hslToHex: hslToHex, hexToHsl: hexToHsl, hx: hx, hs: hs, lookFromHsl: lookFromHsl };
+window.CB_COLOR = { hslToHex: hslToHex, hexToHsl: hexToHsl, hx: hx, hs: hs, lookFromHsl: lookFromHsl, nameColor: nameColor };
+window.CB_SWATCH_NAMES = SWATCH_NAMES;
 window.CB_DRAW = { drawPage: drawPage, hitTest: hitTest, regionColor: regionColor, auditFillable: auditFillable, paintPattern: paintPattern };
 })();

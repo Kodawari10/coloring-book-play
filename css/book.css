@@ -431,6 +431,7 @@ main{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:16px 14p
 .color-readout{display:flex;align-items:center;gap:8px;margin:6px 0}
 .swatch-lg{width:42px;height:42px;border-radius:12px;border:1px solid var(--line)}
 .hex{font-variant-numeric:tabular-nums;color:var(--muted);font-size:13px}
+.cname{font-weight:700;font-size:14px;line-height:1.2}
 input[type="range"]{width:100%;accent-color:var(--accent)}
 .slider{display:flex;flex-direction:column;gap:2px;font-size:12px;color:var(--muted);margin-top:6px}
 .slider input{

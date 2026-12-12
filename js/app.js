@@ -794,6 +794,13 @@
       b.setAttribute('aria-pressed', b.dataset.magic === state.magic ? 'true' : 'false');
     });
   }
+  function colorLabel(hex) {
+    const h = String(hex).toLowerCase();
+    const same = (x) => { const a = COL.hexToHsl(x); return COL.hslToHex(a[0], a[1], a[2]); };
+    const hc = /^#[0-9a-f]{6}$/.test(h) ? same(h) : h;
+    for (const p of PALETTES) { const i = p.colors.findIndex((c) => c === h || same(c) === hc); if (i >= 0) return p.names[i]; }
+    return COL.nameColor(h);
+  }
   function pickHex(hex) {
     state.hsl = COL.hexToHsl(hex);
     state.tool = 'fill';
@@ -805,6 +812,7 @@
     const hex = colorHex();
     $('#currentSwatch').style.background = hex;
     $('#hexLabel').textContent = hex.toUpperCase();
+    $('#colorName').textContent = colorLabel(hex);
     $('#magicPicker').value = hex;
     $('#hue').value = state.hsl[0];
     $('#sat').value = state.hsl[1];
@@ -907,7 +915,8 @@
       b.className = 'dot';
       b.style.background = c;
       b.dataset.color = c;
-      b.setAttribute('aria-label', 'Recent ' + c);
+      b.setAttribute('aria-label', 'Recent: ' + colorLabel(c));
+      b.title = colorLabel(c);
       b.onclick = () => pickHex(c);
       box.append(b);
     });
@@ -919,10 +928,10 @@
     }
   }
   const PALETTES = [
-    { name: 'Strawberry Milk', colors: ['#f7b7d4', '#f28baf', '#fff0f6', '#f6d56b', '#e07aa8'] },
-    { name: 'Matcha Mochi', colors: ['#b7ead3', '#7dcec0', '#e9fff6', '#fff4c2', '#9fd7ee'] },
-    { name: 'Lavender Dream', colors: ['#d7c6f5', '#b9a0e8', '#f6f0ff', '#f7b7d4', '#c9d6ff'] },
-    { name: 'Hot Cocoa', colors: ['#f6d3b4', '#c4846a', '#fff6ea', '#f7b7d4', '#e07a6a'] },
+    { name: 'Strawberry Milk', colors: ['#f7b7d4', '#f28baf', '#fff0f6', '#f6d56b', '#e07aa8'], names: ['Strawberry pink', 'Bubblegum', 'Milk', 'Banana', 'Berry'] },
+    { name: 'Matcha Mochi', colors: ['#b7ead3', '#7dcec0', '#e9fff6', '#fff4c2', '#9fd7ee'], names: ['Matcha', 'Mint', 'Mochi', 'Custard', 'Sky'] },
+    { name: 'Lavender Dream', colors: ['#d7c6f5', '#b9a0e8', '#f6f0ff', '#f7b7d4', '#c9d6ff'], names: ['Lavender', 'Lilac', 'Cloud', 'Strawberry pink', 'Periwinkle'] },
+    { name: 'Hot Cocoa', colors: ['#f6d3b4', '#c4846a', '#fff6ea', '#f7b7d4', '#e07a6a'], names: ['Cream', 'Cocoa', 'Marshmallow', 'Strawberry pink', 'Berry'] },
   ];
   function buildPalettes() {
     const box = $('#palettes');
@@ -932,13 +941,14 @@
       const name = document.createElement('b');
       name.textContent = palette.name;
       row.append(name);
-      palette.colors.forEach((c) => {
+      palette.colors.forEach((c, i) => {
         const b = document.createElement('button');
         b.type = 'button';
         b.className = 'dot';
         b.style.background = c;
         b.dataset.color = c;
-        b.setAttribute('aria-label', palette.name + ' ' + c);
+        b.setAttribute('aria-label', palette.names[i] + ' (' + palette.name + ')');
+        b.title = palette.names[i];
         b.onclick = () => pickHex(c);
         row.append(b);
       });
@@ -953,7 +963,8 @@
       b.className = 'crayon';
       b.dataset.color = c;
       b.style.setProperty('--c', c);
-      b.setAttribute('aria-label', 'Crayon ' + c);
+      b.setAttribute('aria-label', COL.nameColor(c) + ' crayon');
+      b.title = COL.nameColor(c);
       b.innerHTML = '<span class="tip"></span><span class="barrel"></span><span class="wrap"></span>';
       b.onclick = () => pickHex(c);
       box.append(b);
