@@ -97,7 +97,7 @@
       v.order = cleanOrder(v.order);
       if (v.stamp !== 'heart' && v.stamp !== 'star' && v.stamp !== 'spark' && v.stamp !== 'flower') v.stamp = 'heart';
       if (v.magic !== 'dots' && v.magic !== 'stripe' && v.magic !== 'wash') v.magic = 'dots';
-      if (!['solid', 'glitter', 'dots', 'stripe', 'hearts', 'stars', 'rainbow'].includes(v.pattern)) v.pattern = 'solid';
+      if (!['solid', 'glitter', 'dots', 'stripe', 'hearts', 'stars', 'rainbow', 'snowflake'].includes(v.pattern)) v.pattern = 'solid';
       if (v.tool !== 'fill' && v.tool !== 'erase' && v.tool !== 'stamp' && v.tool !== 'magic') v.tool = 'fill';
       return v;
     } catch (e) { return null; }
@@ -838,6 +838,7 @@
     ['hearts', 'Tiny hearts'],
     ['stars', 'Tiny stars'],
     ['rainbow', 'Rainbow'],
+    ['snowflake', 'Snowflakes'],
   ];
   function syncPattern() {
     const kind = state.pattern || 'solid';
@@ -1414,7 +1415,7 @@
     state.stickers = cleanStickers(s.stickers);
     if (s.stamp === 'star' || s.stamp === 'spark' || s.stamp === 'flower' || s.stamp === 'heart') state.stamp = s.stamp;
     if (s.magic === 'stripe' || s.magic === 'wash' || s.magic === 'dots') state.magic = s.magic;
-    state.pattern = ['glitter', 'dots', 'stripe', 'hearts', 'stars', 'rainbow'].includes(s.pattern) ? s.pattern : 'solid';
+    state.pattern = ['glitter', 'dots', 'stripe', 'hearts', 'stars', 'rainbow', 'snowflake'].includes(s.pattern) ? s.pattern : 'solid';
     state.order = cleanOrder(s.order);
     state.days = window.CB_DAY.adopt(s.days, new Date(), 120);
     state.pageId = s.pageId || PAGES[0].id;

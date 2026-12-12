@@ -1230,6 +1230,33 @@ function gingerbread() {
     faceOn(o, { cy: 198, face: { nose: 0, mouth: "smile", mw: 12, er: 26, ey: 206, dx: 30, my: 238, whisker: 0 } });
     return o;
 }
+/* A baby penguin at the end of the book. Earlier pages stay as they are. */
+function pebble() {
+    const o = prettyScene("snow");
+    o.push(R(softStar(156, 34, 13), { g: "flake" }));
+    o.push(R(softStar(40, 124, 11), { g: "flake" }));
+    o.push(R(softStar(364, 112, 12), { g: "flake" }));
+    o.push(R(smooth([
+        [64, 328], [130, 300], [200, 292], [280, 304], [348, 332], [300, 358], [100, 356],
+    ], 0.16), { g: "drift" }));
+    o.push(R(feather(112, 236, 36, 16, -2.5), { g: "flipper" }));
+    o.push(R(feather(288, 236, 36, 16, -0.65), { g: "flipper" }));
+    const opt = { cy: 198, side: 88, top: 102, bot: 92, earH: 0, paw: 0, cheek: 14 };
+    putBody(o, opt);
+    o.push(R(smooth([[154, 292], [142, 328], [186, 332], [196, 294]], 0.16), { g: "leg" }));
+    o.push(R(smooth([[204, 294], [214, 332], [258, 328], [246, 292]], 0.16), { g: "leg" }));
+    o.push(R(smooth([
+        [146, 132], [170, 112], [200, 104], [230, 112], [254, 132], [236, 124], [200, 116], [164, 124],
+    ], 0.16), { g: "muff" }));
+    o.push(R(Cc(128, 156, 24), { g: "muff" }));
+    o.push(R(Cc(272, 156, 24), { g: "muff" }));
+    o.push(R(Cc(128, 156, 11), { g: "pom" }));
+    o.push(R(Cc(272, 156, 11), { g: "pom" }));
+    o.push(...scarfOn(252));
+    o.push(R(smooth([[200, 236, 1], [176, 254], [224, 254]], 0.1), { g: "beak" }));
+    faceOn(o, { cy: 198, face: { mouth: "none", nose: 0, er: 34, ey: 186, dx: 36 } });
+    return o;
+}
 
 const PAGES = [
     { id: "lotus", name: "Lotus Bloom", kind: "mandala", regions: lotus() },
@@ -1275,6 +1302,7 @@ const PAGES = [
     { id: "snowpuff", name: "Snow Puff", kind: "animal", fresh: true, regions: snowpuff() },
     { id: "robin", name: "Robin", kind: "animal", fresh: true, regions: robin() },
     { id: "gingerbread", name: "Gingerbread", kind: "animal", fresh: true, regions: gingerbread() },
+    { id: "pebble", name: "Baby Penguin", kind: "animal", fresh: true, regions: pebble() },
 ];
 /* A printed page number is fixed: page n is always this drawing, and no drawing is on two pages. */
 PAGES.forEach(function (page, index) { page.number = index + 1; });
@@ -1381,6 +1409,19 @@ function starAt(ctx, x, y, r) {
     ctx.closePath();
     ctx.fill();
 }
+function flakeMark(ctx, x, y, r) {
+    ctx.beginPath();
+    for (let i = 0; i < 12; i++) {
+        const a = -Math.PI / 2 + (i * Math.PI) / 6;
+        const rad = i % 2 === 0 ? r : r * 0.34;
+        const px = x + Math.cos(a) * rad;
+        const py = y + Math.sin(a) * rad;
+        if (i === 0) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
+    }
+    ctx.closePath();
+    ctx.fill();
+}
 function paintPattern(ctx, path, spec) {
     const parts = spec.split(":");
     const kind = parts[1];
@@ -1427,6 +1468,13 @@ function paintPattern(ctx, path, spec) {
             ctx.fillRect(-180 + i * 26, -180, 27, 760);
         }
         ctx.restore();
+    }
+    else if (kind === "snowflake") {
+        const light = mixHex(ink, "#ffffff", 0.35);
+        motifGrid(36, (x, y, row, col) => {
+            ctx.fillStyle = (row + col) % 2 === 0 ? ink : light;
+            flakeMark(ctx, x, y, (row + col) % 2 === 0 ? 10 : 7);
+        });
     }
     else if (kind === "glitter") {
         const light = mixHex(ink, "#ffffff", 0.42);
