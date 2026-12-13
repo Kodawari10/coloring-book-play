@@ -562,8 +562,16 @@ body[data-coloring="1"] .folio-title,
 body[data-coloring="1"] .folio-foot{
   position:absolute;left:0;right:0;z-index:2;pointer-events:none;text-shadow:0 1px 0 #fff;
 }
-body[data-coloring="1"] .folio-title{top:1px;font-size:13px;padding:2px 8px 0}
-body[data-coloring="1"] .folio-foot{bottom:0;font-size:12px;padding:0 8px 2px}
+/* The page name and number are little paper tabs on the frame line, so the line never runs through the words. */
+body[data-coloring="1"] .folio-title,
+body[data-coloring="1"] .folio-foot{
+  left:50%;right:auto;transform:translateX(-50%);width:max-content;max-width:calc(100% - 32px);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.35;
+  background:var(--paper);border:1.5px solid color-mix(in srgb, var(--accent) 55%, #fff);border-radius:999px;
+  box-shadow:0 2px 6px rgba(70,40,60,.10);
+}
+body[data-coloring="1"] .folio-title{top:2px;font-size:13px;padding:1px 12px;color:var(--ink)}
+body[data-coloring="1"] .folio-foot{bottom:2px;font-size:12px;padding:0 10px;min-width:30px;text-align:center}
 body[data-coloring="1"] .leaf .sheet{
   position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:transparent;
 }
