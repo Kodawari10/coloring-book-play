@@ -41,6 +41,15 @@ h1,h2,h3{font-family:var(--serif);font-weight:650;margin:0}
 
 /* doodles sit on the desk, around the book */
 .doodle{position:fixed;pointer-events:none;z-index:0;opacity:.85;animation:floaty 6s ease-in-out infinite}
+.snow{position:fixed;inset:0;z-index:2;pointer-events:none;overflow:hidden}
+.snow i{
+  position:absolute;top:-12%;
+  color:#cfe8fb;
+  text-shadow:0 1px 0 #fff, 0 0 6px rgba(255,255,255,.85);
+  animation:snowFall linear infinite;
+}
+.snow.paused i{animation-play-state:paused}
+@keyframes snowFall{to{transform:translateY(112vh) rotate(16deg)}}
 .doodle.d1{top:18px;left:12px;width:72px}
 .doodle.d2{top:70px;right:16px;width:64px;animation-delay:-1.4s}
 .doodle.d3{bottom:18px;left:8%;width:80px;animation-delay:-2.2s}
@@ -605,7 +614,7 @@ body[data-coloring="1"].supplies-open .stationery{
 body[data-coloring="1"] .doodle{opacity:.25}
 
 @media (prefers-reduced-motion: reduce){
-  .sheet.turn-next,.sheet.turn-prev,.leaf.turn-next,.leaf.turn-prev,.mascot-arm,.doodle,.sheet.done:before,.confetti span,.confetti p,.bloom,.sheet.bloom-fade{animation:none}
+  .sheet.turn-next,.sheet.turn-prev,.leaf.turn-next,.leaf.turn-prev,.mascot-arm,.doodle,.sheet.done:before,.confetti span,.confetti p,.bloom,.sheet.bloom-fade,.snow i{animation:none}
   .doodle{display:none}
   .thumb{transition:none}
 }

@@ -1288,6 +1288,38 @@ function pebble() {
     faceOn(o, { cy: 198, face: { mouth: "none", nose: 0, er: 34, ey: 186, dx: 36 } });
     return o;
 }
+/* A baby reindeer at the end of the book. Earlier pages stay as they are. */
+function fawn() {
+    const o = prettyScene("snow");
+    o.push(R(softStar(48, 108, 12), { g: "star" }));
+    o.push(R(softStar(168, 36, 11), { g: "star" }));
+    o.push(R(smooth([[118, 170, 1], [88, 246], [150, 246]], 0.08), { g: "pine" }));
+    o.push(R(smooth([[118, 206, 1], [96, 262], [142, 262]], 0.08), { g: "pine" }));
+    o.push(R(ribbon([[118, 256], [118, 286]], 6, 6), { g: "trunk" }));
+    o.push(R(smooth([[338, 232, 1], [304, 312], [372, 312]], 0.08), { g: "pine" }));
+    o.push(R(ribbon([[338, 304], [338, 332]], 6, 6), { g: "trunk" }));
+    o.push(R(smooth([
+        [78, 330], [140, 308], [200, 300], [270, 310], [332, 334], [286, 356], [120, 354],
+    ], 0.16), { g: "drift" }));
+    o.push(R(ribbon([[168, 128], [150, 92], [172, 64]], 8, 6), { g: "antler" }));
+    o.push(R(ribbon([[156, 100], [132, 90]], 7, 5), { g: "tine" }));
+    o.push(R(ribbon([[232, 128], [250, 92], [228, 64]], 8, 6), { g: "antler" }));
+    o.push(R(ribbon([[244, 100], [268, 90]], 7, 5), { g: "tine" }));
+    const opt = { cy: 208, side: 84, top: 100, bot: 78, earH: 26, earW: 0.22, spread: 0.55, earPower: 0.7, paw: 0, cheek: 14 };
+    putBody(o, opt);
+    o.push(R(Cc(162, 248, 9), { g: "spot" }));
+    o.push(R(Cc(238, 244, 8), { g: "spot" }));
+    o.push(R(Cc(200, 268, 8), { g: "spot" }));
+    o.push(R(smooth([[158, 286], [146, 322], [184, 324], [192, 288]], 0.16), { g: "leg" }));
+    o.push(R(smooth([[208, 288], [216, 324], [254, 322], [242, 286]], 0.16), { g: "leg" }));
+    o.push(R(smooth([
+        [146, 228], [200, 214], [254, 228], [246, 246], [200, 236], [154, 246],
+    ], 0.16), { g: "collar" }));
+    o.push(R(Cc(200, 250, 11), { g: "bell" }));
+    faceOn(o, { cy: 208, face: { mouth: "u", mw: 10, nose: 0, er: 32, ey: 196, dx: 34 } });
+    o.push(R(Cc(200, 242, 12), { g: "nose" }));
+    return o;
+}
 
 const PAGES = [
     { id: "lotus", name: "Lotus Bloom", kind: "mandala", regions: lotus() },
@@ -1334,6 +1366,7 @@ const PAGES = [
     { id: "robin", name: "Robin", kind: "animal", fresh: true, regions: robin() },
     { id: "gingerbread", name: "Gingerbread", kind: "animal", fresh: true, regions: gingerbread() },
     { id: "pebble", name: "Baby Penguin", kind: "animal", fresh: true, regions: pebble() },
+    { id: "fawn", name: "Baby Reindeer", kind: "animal", fresh: true, regions: fawn() },
 ];
 /* A printed page number is fixed: page n is always this drawing, and no drawing is on two pages. */
 PAGES.forEach(function (page, index) { page.number = index + 1; });

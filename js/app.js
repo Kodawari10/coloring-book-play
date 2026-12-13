@@ -45,6 +45,7 @@
     magic: 'dots',
     pattern: 'solid',
     order: {},
+    snow: false,
     leaf: 0,
     days: [],
   };
@@ -90,7 +91,7 @@
       if (Array.isArray(v.sounds) && window.CB_migrateSoundId) {
         v.sounds = v.sounds.map((id) => window.CB_migrateSoundId(id)).filter(Boolean);
       }
-      const keep = ['v', 'art', 'pageId', 'filter', 'fills', 'recent', 'theme', 'customBg', 'volume', 'layer', 'sfx', 'sfxVolume', 'tuning', 'tool', 'hsl', 'leaf', 'sounds', 'stickers', 'stamp', 'magic', 'pattern', 'days', 'order'];
+      const keep = ['v', 'art', 'pageId', 'filter', 'fills', 'recent', 'theme', 'customBg', 'volume', 'layer', 'sfx', 'sfxVolume', 'tuning', 'tool', 'hsl', 'leaf', 'sounds', 'stickers', 'stamp', 'magic', 'pattern', 'days', 'order', 'snow'];
       Object.keys(v).forEach((k) => { if (!keep.includes(k)) delete v[k]; });
       v.days = window.CB_DAY.clean(v.days, 120);
       v.stickers = cleanStickers(v.stickers);
@@ -98,6 +99,7 @@
       if (v.stamp !== 'heart' && v.stamp !== 'star' && v.stamp !== 'spark' && v.stamp !== 'flower') v.stamp = 'heart';
       if (v.magic !== 'dots' && v.magic !== 'stripe' && v.magic !== 'wash') v.magic = 'dots';
       if (!['solid', 'glitter', 'dots', 'stripe', 'hearts', 'stars', 'rainbow', 'snowflake'].includes(v.pattern)) v.pattern = 'solid';
+      v.snow = v.snow === true;
       if (v.tool !== 'fill' && v.tool !== 'erase' && v.tool !== 'stamp' && v.tool !== 'magic') v.tool = 'fill';
       return v;
     } catch (e) { return null; }
@@ -1376,6 +1378,7 @@
         magic: state.magic,
         pattern: state.pattern || 'solid',
         order: state.order || {},
+        snow: !!state.snow,
         days: state.days || [],
         pageId: state.pageId,
         hsl: state.hsl,
@@ -1428,6 +1431,7 @@
     if (s.magic === 'stripe' || s.magic === 'wash' || s.magic === 'dots') state.magic = s.magic;
     state.pattern = ['glitter', 'dots', 'stripe', 'hearts', 'stars', 'rainbow', 'snowflake'].includes(s.pattern) ? s.pattern : 'solid';
     state.order = cleanOrder(s.order);
+    state.snow = s.snow === true;
     state.days = window.CB_DAY.adopt(s.days, new Date(), 120);
     state.pageId = s.pageId || PAGES[0].id;
     state.hsl = s.hsl || [200, 80, 55];
@@ -1622,6 +1626,11 @@
       b.onclick = () => { state.magic = b.dataset.magic; save(); syncStamp(); if (state.tool !== 'magic') setTool('magic'); };
     });
     $('#btn-png').onclick = () => { downloadPNG(); };
+    $('#snowToggle').onclick = () => setSnow(!state.snow);
+    document.addEventListener('visibilitychange', () => {
+      const box = $('#snow');
+      if (box) box.classList.toggle('paused', document.hidden);
+    });
     $('#pagePrev').onclick = () => step(-1);
     $('#pageNext').onclick = () => step(1);
     $('#magicPicker').addEventListener('input', (e) => pickHex(e.target.value));
@@ -1698,10 +1707,53 @@
       if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); step(-1); }
     });
     window.addEventListener('resize', () => {
+      if (state.snow) buildSnow();
       if (document.body.dataset.screen !== 'book') return;
       fitPage();
       if (drawingNow()) draw();
     });
+  }
+
+  function snowCount() {
+    return matchMedia('(max-width: 800px)').matches ? 14 : 26;
+  }
+  function buildSnow() {
+    const box = $('#snow');
+    if (!box) return;
+    box.innerHTML = '';
+    const n = snowCount();
+    const bits = ['❄', '✦', '❄', '·'];
+    const colors = ['#d7eefc', '#f7d6ea', '#fff6c8', '#e7f6ff'];
+    for (let i = 0; i < n; i++) {
+      const s = document.createElement('i');
+      s.textContent = bits[i % bits.length];
+      s.style.left = ((i * 37) % 100) + '%';
+      s.style.fontSize = (12 + (i % 5) * 3) + 'px';
+      s.style.opacity = String(0.45 + (i % 4) * 0.12);
+      s.style.color = colors[i % colors.length];
+      if (reduceMotion) {
+        s.style.top = (8 + (i * 31) % 80) + '%';
+        s.style.animation = 'none';
+      } else {
+        s.style.animationDuration = (8 + (i % 7)) + 's';
+        s.style.animationDelay = (-i * 0.55) + 's';
+      }
+      box.append(s);
+    }
+    box.classList.toggle('paused', document.hidden);
+  }
+  function syncSnow() {
+    const on = state.snow === true;
+    const box = $('#snow');
+    const btn = $('#snowToggle');
+    if (box) box.hidden = !on;
+    if (on) buildSnow();
+    if (btn) btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+  }
+  function setSnow(on) {
+    state.snow = !!on;
+    save();
+    syncSnow();
   }
 
   buildCrayons();
@@ -1717,6 +1769,7 @@
   renderRecent();
   syncStamp();
   setTool(state.tool === 'erase' || state.tool === 'stamp' || state.tool === 'magic' ? state.tool : 'fill');
+  syncSnow();
   paintCover();
   setScreen('cover');
   if (artMigrated) save();
