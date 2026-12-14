@@ -542,7 +542,9 @@ body[data-coloring="1"] .stage{
   body[data-coloring="1"] .tin{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}
   body[data-coloring="1"] .crayons{flex:1 0 100%}
   body[data-coloring="1"] .palettes{flex:1 1 auto;min-width:0}
-  body[data-coloring="1"] .patterns{flex:none}
+  body[data-coloring="1"] .patterns{flex:0 1 auto;min-width:0;gap:4px}
+  body[data-coloring="1"] .patterns canvas,
+  body[data-coloring="1"] .patterns .sw{width:24px;height:24px}
 }
 body[data-coloring="1"] .zoom-bar{flex:none;width:100%}
 body[data-coloring="1"] .zoom-bar input[type="range"]{width:min(46vw, 180px)}

@@ -1320,6 +1320,35 @@ function fawn() {
     o.push(R(Cc(200, 242, 12), { g: "nose" }));
     return o;
 }
+/* A baby fox at the end of the book. Earlier pages stay as they are. */
+function kit() {
+    const o = prettyScene("snow");
+    o.push(R(smooth([
+        [88, 352], [160, 322], [250, 314], [340, 344], [290, 368], [120, 366],
+    ], 0.16), { g: "drift" }));
+    o.push(R(smooth([
+        [236, 286], [292, 258], [356, 272], [372, 308], [334, 338], [268, 324], [228, 300],
+    ], 0.2), { g: "tail" }));
+    o.push(R(smooth([
+        [348, 286], [368, 278], [376, 300], [354, 310],
+    ], 0.16), { g: "tip" }));
+    const opt = { cy: 190, side: 78, top: 104, bot: 96, earH: 40, earW: 0.13, spread: 0.36, earPower: 0.38, paw: 0, cheek: 12, belly: false };
+    putBody(o, opt);
+    o.push(R(smooth([
+        [164, 196], [200, 184], [236, 196], [228, 232], [200, 244], [172, 232],
+    ], 0.16), { g: "muzzle" }));
+    o.push(R(smooth([[158, 292], [148, 330], [184, 332], [192, 294]], 0.14), { g: "leg" }));
+    o.push(R(smooth([[208, 294], [216, 332], [252, 330], [242, 292]], 0.14), { g: "leg" }));
+    o.push(R(smooth([
+        [122, 228], [114, 208], [92, 200], [78, 216], [94, 234], [116, 238],
+    ], 0.18), { g: "paw" }));
+    o.push(R(smooth([
+        [278, 228], [286, 208], [308, 200], [322, 216], [306, 234], [284, 238],
+    ], 0.18), { g: "paw" }));
+    o.push(...scarfOn(258));
+    faceOn(o, { cy: 190, face: { whisker: 24, nose: 8, noseShape: "tri", er: 28, ey: 168, dx: 30, mouth: "w", mw: 10, my: 214 } });
+    return o;
+}
 
 const PAGES = [
     { id: "lotus", name: "Lotus Bloom", kind: "mandala", regions: lotus() },
@@ -1367,6 +1396,7 @@ const PAGES = [
     { id: "gingerbread", name: "Gingerbread", kind: "animal", fresh: true, regions: gingerbread() },
     { id: "pebble", name: "Baby Penguin", kind: "animal", fresh: true, regions: pebble() },
     { id: "fawn", name: "Baby Reindeer", kind: "animal", fresh: true, regions: fawn() },
+    { id: "kit", name: "Baby Fox", kind: "animal", fresh: true, regions: kit() },
 ];
 /* A printed page number is fixed: page n is always this drawing, and no drawing is on two pages. */
 PAGES.forEach(function (page, index) { page.number = index + 1; });
@@ -1538,6 +1568,22 @@ function paintPattern(ctx, path, spec) {
         motifGrid(36, (x, y, row, col) => {
             ctx.fillStyle = (row + col) % 2 === 0 ? ink : light;
             flakeMark(ctx, x, y, (row + col) % 2 === 0 ? 10 : 7);
+        });
+    }
+    else if (kind === "shimmer") {
+        ctx.fillStyle = mixHex(ink, "#ffffff", 0.22);
+        ctx.fillRect(0, 0, 400, 400);
+        const spark = mixHex(ink, "#ffffff", 0.78);
+        motifGrid(20, (x, y, row, col) => {
+            const n = (row * 3 + col) % 4;
+            ctx.fillStyle = n % 2 === 0 ? "#fffaf8" : spark;
+            if (n === 0) sparkleAt(ctx, x, y, 4.6);
+            else if (n === 1) {
+                ctx.beginPath();
+                ctx.arc(x, y, 1.5, 0, Math.PI * 2);
+                ctx.fill();
+            }
+            else if (n === 2) sparkleAt(ctx, x, y, 3);
         });
     }
     else if (kind === "glitter") {
