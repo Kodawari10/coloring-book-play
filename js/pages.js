@@ -1427,7 +1427,7 @@ function regionColor(r, f) {
         return INK;
     return r.base === "white" ? WHITE : PAPER;
 }
-function drawPage(ctx, page, fills, px, lw) {
+function drawPage(ctx, page, fills, px, lw, glow) {
     const s = px / 400;
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.clearRect(0, 0, px, px);
@@ -1452,6 +1452,13 @@ function drawPage(ctx, page, fills, px, lw) {
         else {
             ctx.fillStyle = regionColor(r, paint);
             ctx.fill(path);
+        }
+        /* Find blanks: a shape with no color yet gets a soft wash that the caller pulses. */
+        if (glow && !paint && glow.alpha > 0) {
+            ctx.globalAlpha = glow.alpha;
+            ctx.fillStyle = glow.color || "#ffd34d";
+            ctx.fill(path);
+            ctx.globalAlpha = 1;
         }
         ctx.stroke(path);
         ctx.restore();

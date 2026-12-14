@@ -382,16 +382,17 @@
     canvas.style.width = inner + 'px';
     canvas.style.height = inner + 'px';
   }
-  function paintFills(page, fills) {
+  function paintFills(page, fills, glow) {
     const dpr = Math.min(2, window.devicePixelRatio || 1);
     const css = Math.max(120, Math.floor(canvas.clientWidth || sheet.clientWidth || 360));
     const px = Math.min(4096, Math.round(css * dpr * zoom));
     if (canvas.width !== px) { canvas.width = px; canvas.height = px; }
     const ctx = canvas.getContext('2d');
-    if (ctx) paintPage(ctx, page, fills, px, 2.6);
+    if (ctx) paintPage(ctx, page, fills, px, 2.6, glow);
   }
   function draw() {
     if (replaying) return;
+    if (finding) stopFind(false);
     const page = drawingNow();
     if (!page) return;
     const fills = fillsOf(page);
@@ -765,6 +766,59 @@
       replayTimer = setTimeout(tick, step);
     };
     tick();
+  }
+  /* Find blanks: the shapes that still need a color twinkle for a moment, so a tiny missed spot is easy to see. */
+  let findTimer = 0;
+  let findRaf = 0;
+  let finding = false;
+  function blankShapes(page, fills) {
+    const list = [];
+    page.regions.forEach((r, i) => { if (!r.line && !fills[i]) list.push(i); });
+    return list;
+  }
+  function stopFind(redraw) {
+    const was = finding;
+    finding = false;
+    clearTimeout(findTimer);
+    cancelAnimationFrame(findRaf);
+    const btn = $('#tool-find');
+    if (btn) btn.setAttribute('aria-pressed', 'false');
+    if (was && redraw && drawingNow()) draw();
+  }
+  function findLabel(left, total) {
+    if (!left) return 'Every shape is colored ★';
+    if (left === total) return 'Still blank. Every shape is glowing';
+    return left === 1 ? '1 shape left. It is twinkling ✦' : left + ' shapes left. They are twinkling ✦';
+  }
+  function startFind() {
+    const page = drawingNow();
+    if (!page || replaying) return;
+    stopFind(false);
+    const fills = fillsOf(page);
+    const left = blankShapes(page, fills).length;
+    toast(findLabel(left, shapeCount(page)));
+    if (!left) return;
+    finding = true;
+    const btn = $('#tool-find');
+    if (btn) btn.setAttribute('aria-pressed', 'true');
+    tap('sparkle');
+    const length = 2400;
+    if (reduceMotion) {
+      paintFills(page, fills, { alpha: 0.6, color: '#ffd34d' });
+      findTimer = setTimeout(() => stopFind(true), length);
+      return;
+    }
+    const t0 = performance.now();
+    const frame = (now) => {
+      if (!finding) return;
+      if (drawingNow() !== page) { stopFind(false); return; }
+      const t = now - t0;
+      if (t >= length) { stopFind(true); return; }
+      const pulse = 0.5 - 0.5 * Math.cos((t / 600) * Math.PI * 2);
+      paintFills(page, fills, { alpha: 0.15 + 0.6 * pulse, color: '#ffd34d' });
+      findRaf = requestAnimationFrame(frame);
+    };
+    findRaf = requestAnimationFrame(frame);
   }
   function fillValue() {
     const hex = colorHex();
@@ -1219,8 +1273,8 @@
     });
   }
 
-  function paintPage(ctx, page, fills, px, lw) {
-    DRAW.drawPage(ctx, page, fills, px, lw);
+  function paintPage(ctx, page, fills, px, lw, glow) {
+    DRAW.drawPage(ctx, page, fills, px, lw, glow);
     const list = stickersOf(page);
     if (!list.length) return;
     const s = px / 400;
@@ -1617,7 +1671,8 @@
     $('#tool-redo').onclick = redo;
     $('#tool-clear').onclick = clearPage;
     $('#tool-surprise').onclick = surprise;
-    $('#tool-replay').onclick = () => { if (replaying) stopReplay(true); else startReplay(); };
+    $('#tool-replay').onclick = () => { stopFind(false); if (replaying) stopReplay(true); else startReplay(); };
+    $('#tool-find').onclick = () => { if (finding) stopFind(true); else startFind(); };
     $('#tool-magic').onclick = () => setTool('magic');
     $('#tool-stamp').onclick = () => setTool('stamp');
     document.querySelectorAll('#stampBar button').forEach((b) => {
