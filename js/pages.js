@@ -1349,6 +1349,57 @@ function kit() {
     faceOn(o, { cy: 190, face: { whisker: 24, nose: 8, noseShape: "tri", er: 28, ey: 168, dx: 30, mouth: "w", mw: 10, my: 214 } });
     return o;
 }
+/* A baby polar bear at the end of the book. Earlier pages stay as they are. */
+function cub() {
+    const o = prettyScene("snow");
+    o.push(R(softStar(168, 34, 11), { g: "star" }));
+    o.push(R(softStar(246, 68, 10), { g: "star" }));
+    o.push(R(smooth([
+        [72, 350], [150, 322], [248, 312], [340, 342], [292, 368], [112, 366],
+    ], 0.16), { g: "drift" }));
+    const opt = { cy: 200, side: 88, top: 102, bot: 90, earH: 0, paw: 0, cheek: 16, belly: false };
+    putBody(o, opt);
+    o.push(R(smooth([
+        [152, 118], [174, 78], [200, 66], [226, 78], [248, 118], [226, 106], [200, 92], [174, 106],
+    ], 0.16), { g: "hat" }));
+    o.push(R(smooth([
+        [150, 112], [200, 100], [250, 112], [244, 132], [200, 122], [156, 132],
+    ], 0.16), { g: "brim" }));
+    o.push(R(Cc(200, 58, 14), { g: "pom" }));
+    o.push(R(roundEar(124, 112, 22), { g: "ear" }));
+    o.push(R(roundEar(276, 112, 22), { g: "ear" }));
+    o.push(R(Cc(124, 114, 10), { g: "ear" }));
+    o.push(R(Cc(276, 114, 10), { g: "ear" }));
+    o.push(R(smooth([
+        [158, 196], [200, 182], [242, 196], [236, 238], [200, 250], [164, 238],
+    ], 0.16), { g: "muzzle" }));
+    o.push(R(smooth([
+        [118, 232], [100, 248], [108, 292], [148, 300], [168, 268], [152, 236],
+    ], 0.16), { g: "paw" }));
+    o.push(R(smooth([
+        [282, 232], [300, 248], [292, 292], [252, 300], [232, 268], [248, 236],
+    ], 0.16), { g: "paw" }));
+    o.push(R(E(118, 262, 7, 8), { g: "pad" }));
+    o.push(R(E(132, 276, 7, 8), { g: "pad" }));
+    o.push(R(E(116, 278, 8, 6), { g: "pad" }));
+    o.push(R(E(282, 262, 7, 8), { g: "pad" }));
+    o.push(R(E(268, 276, 7, 8), { g: "pad" }));
+    o.push(R(E(284, 278, 8, 6), { g: "pad" }));
+    o.push(R(smooth([[154, 292], [142, 332], [182, 336], [192, 294]], 0.14), { g: "leg" }));
+    o.push(R(smooth([[208, 294], [218, 336], [258, 332], [248, 292]], 0.14), { g: "leg" }));
+    o.push(R(smooth([
+        [166, 236, 1], [234, 236, 1], [234, 292, 1], [166, 292, 1],
+    ], 0.06), { g: "gift" }));
+    o.push(R(smooth([
+        [194, 236], [206, 236], [206, 292], [194, 292],
+    ], 0.04), { g: "ribbon" }));
+    o.push(R(smooth([
+        [166, 258], [234, 258], [234, 272], [166, 272],
+    ], 0.04), { g: "ribbon" }));
+    o.push(...bowAt(200, 230));
+    faceOn(o, { cy: 200, face: { whisker: 0, nose: 9, noseShape: "wide", er: 26, ey: 170, dx: 32, mouth: "w", mw: 10, my: 214 } });
+    return o;
+}
 
 const PAGES = [
     { id: "lotus", name: "Lotus Bloom", kind: "mandala", regions: lotus() },
@@ -1397,6 +1448,7 @@ const PAGES = [
     { id: "pebble", name: "Baby Penguin", kind: "animal", fresh: true, regions: pebble() },
     { id: "fawn", name: "Baby Reindeer", kind: "animal", fresh: true, regions: fawn() },
     { id: "kit", name: "Baby Fox", kind: "animal", fresh: true, regions: kit() },
+    { id: "cub", name: "Baby Polar Bear", kind: "animal", fresh: true, regions: cub() },
 ];
 /* A printed page number is fixed: page n is always this drawing, and no drawing is on two pages. */
 PAGES.forEach(function (page, index) { page.number = index + 1; });
@@ -1576,6 +1628,39 @@ function paintPattern(ctx, path, spec) {
             ctx.fillStyle = (row + col) % 2 === 0 ? ink : light;
             flakeMark(ctx, x, y, (row + col) % 2 === 0 ? 10 : 7);
         });
+    }
+    else if (kind === "twinkle") {
+        const bulb = ink;
+        const glow = mixHex(ink, "#ffffff", 0.58);
+        const wire = mixHex(ink, "#241c28", 0.7);
+        const rowH = 46;
+        for (let row = -1; row < 12; row++) {
+            const y0 = 16 + row * rowH;
+            const phase = row * 0.7;
+            ctx.beginPath();
+            ctx.moveTo(-16, y0);
+            for (let x = -16; x <= 420; x += 6) {
+                ctx.lineTo(x, y0 + Math.sin(x / 34 + phase) * 6);
+            }
+            ctx.strokeStyle = wire;
+            ctx.lineWidth = 2.4;
+            ctx.lineCap = "round";
+            ctx.stroke();
+            for (let col = 0; col < 11; col++) {
+                const x = 22 + col * 38 + (row % 2) * 16;
+                const y = y0 + Math.sin(x / 34 + phase) * 6;
+                ctx.fillStyle = wire;
+                ctx.fillRect(x - 2.4, y - 1, 4.8, 4);
+                ctx.fillStyle = bulb;
+                ctx.beginPath();
+                ctx.ellipse(x, y + 8, 5.4, 6.6, 0, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.fillStyle = glow;
+                ctx.beginPath();
+                ctx.ellipse(x - 1.6, y + 5.6, 2.1, 2.5, -0.4, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
     }
     else if (kind === "shimmer") {
         ctx.fillStyle = mixHex(ink, "#ffffff", 0.22);
