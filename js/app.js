@@ -1760,6 +1760,13 @@
         e.preventDefault();
         setTool(state.tool === 'pick' ? 'fill' : 'pick');
       }
+      // one-letter tool keys on a drawing page: P pencil, E eraser, S stickers, F find
+      if (!e.metaKey && !e.ctrlKey && !e.altKey && !e.repeat && drawingNow()) {
+        const k = e.key.toLowerCase();
+        const tools = { p: 'fill', e: 'erase', s: 'stamp' };
+        if (tools[k]) { e.preventDefault(); setTool(tools[k]); }
+        if (k === 'f') { e.preventDefault(); $('#tool-find').click(); }
+      }
       if (e.key === 'ArrowRight' || e.key === 'PageDown') { e.preventDefault(); step(1); }
       if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); step(-1); }
     });
