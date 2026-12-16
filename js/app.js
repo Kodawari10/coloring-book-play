@@ -413,12 +413,23 @@
     const kind = page.kind === 'mandala' ? 'Mandala' : 'Animal';
     const todayBit = todayPage() && todayPage().id === page.id ? ' · today\'s page' : '';
     $('#pageMeta').textContent = 'Page ' + page.number + ' · ' + kind + ' · ' + done + ' of ' + shapes + ' shapes colored' + todayBit;
+    syncMeter(done, shapes);
     syncBlankHint(page, fills);
     sheet.classList.toggle('erase', state.tool === 'erase');
     paintCrayon();
     syncHistory();
   }
 
+  // a little rainbow bar under the page name that fills up as shapes get colored
+  function syncMeter(done, shapes) {
+    const bar = $('#pageMeter'), fill = $('#pageMeterFill');
+    if (!bar || !fill) return;
+    const pct = shapes ? Math.round(done / shapes * 100) : 0;
+    fill.style.width = pct + '%';
+    bar.setAttribute('aria-valuenow', String(pct));
+    bar.setAttribute('aria-valuetext', done + ' of ' + shapes + ' shapes colored');
+    bar.classList.toggle('full', shapes > 0 && done === shapes);
+  }
   function syncBlankHint(page, fills) {
     const el = $('#blankHint');
     if (!el || !window.CB_DAY.stillBlank) return;

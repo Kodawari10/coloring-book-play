@@ -656,3 +656,11 @@ body[data-coloring="1"] .doodle{opacity:.25}
   .doodle{display:none}
   .thumb{transition:none}
 }
+/* A little rainbow bar under the page name that fills as shapes get colored. */
+.pager>div:has(> .meter){position:relative}
+.meter{display:none;position:absolute;left:0;bottom:-7px;width:min(220px,100%);height:5px;border-radius:999px;background:#f3e6f2;overflow:hidden;box-shadow:inset 0 1px 0 rgba(0,0,0,.04)}
+body[data-coloring="1"] .meter{display:block}
+.meter span{display:block;height:100%;width:0;border-radius:inherit;background:linear-gradient(90deg,#ffb3cf,#ffd59e,#fff1a1,#bdeec8,#b6dcff,#d9c4ff);transition:width .45s cubic-bezier(.2,.8,.2,1)}
+.meter.full span{background:linear-gradient(90deg,#f6c64f,#ffe9a3,#f6c64f);background-size:200% 100%;animation:meterShine 1.6s ease-in-out infinite}
+@keyframes meterShine{0%{background-position:100% 0}100%{background-position:-100% 0}}
+@media (prefers-reduced-motion: reduce){.meter span{transition:none}.meter.full span{animation:none}}
