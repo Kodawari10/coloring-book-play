@@ -668,6 +668,10 @@ function filt(ctx, type, f, q, to) {
       if (kind === 'pop') {
         voice({ ctx, add() {} }, to, { when: now, f: this.hz(84), attack: 0.006, dur: 0.12, peak: 0.12 });
         voice({ ctx, add() {} }, to, { when: now + 0.05, f: this.hz(88), attack: 0.006, dur: 0.14, peak: 0.07 });
+      } else if (kind === 'wiggle') {
+        [76, 81, 84].forEach((m, i) => {
+          voice({ ctx, add() {} }, to, { when: now + i * 0.09, f: this.hz(m), type: 'sine', attack: 0.012, dur: 0.26, peak: 0.055 });
+        });
       } else if (kind === 'sparkle') {
         [84, 88, 91].forEach((m, i) => {
           voice({ ctx, add() {} }, to, { when: now + i * 0.09, f: this.hz(m), attack: 0.006, dur: 0.22, peak: 0.08 });

@@ -1400,6 +1400,54 @@ function cub() {
     faceOn(o, { cy: 200, face: { whisker: 0, nose: 9, noseShape: "wide", er: 26, ey: 170, dx: 32, mouth: "w", mw: 10, my: 214 } });
     return o;
 }
+function crescentMoon(cx, cy, r) {
+    return smooth([
+        [cx + r * 0.08, cy - r],
+        [cx - r * 0.78, cy - r * 0.5],
+        [cx - r * 0.9, cy],
+        [cx - r * 0.78, cy + r * 0.5],
+        [cx + r * 0.08, cy + r],
+        [cx - r * 0.12, cy + r * 0.38],
+        [cx - r * 0.22, cy],
+        [cx - r * 0.12, cy - r * 0.38],
+    ], 0.2);
+}
+/* A baby owl at the end of the book. Earlier pages stay as they are. */
+function owlet() {
+    const o = [R(BG, { g: "bg" })];
+    o.push(R(crescentMoon(72, 64, 34), { g: "moon" }));
+    o.push(R(softStar(156, 40, 12), { g: "star" }));
+    o.push(R(softStar(300, 58, 11), { g: "star" }));
+    o.push(R(softStar(236, 28, 9), { g: "star" }));
+    o.push(R(grassyHill(328), { g: "snow" }));
+    o.push(R(perch(300), { g: "branch" }));
+    const opt = { cy: 186, side: 84, top: 92, bot: 72, earH: 0, paw: 0, cheek: 8, belly: false };
+    putBody(o, opt);
+    o.push(R(smooth([
+        [124, 186], [72, 168], [54, 206], [90, 246], [150, 230], [162, 200],
+    ], 0.18), { g: "wing" }));
+    o.push(R(smooth([
+        [276, 186], [328, 168], [346, 206], [310, 246], [250, 230], [238, 200],
+    ], 0.18), { g: "wing" }));
+    o.push(R(smooth([
+        [158, 108], [152, 84], [170, 70], [186, 92], [178, 114],
+    ], 0.2), { g: "ear" }));
+    o.push(R(smooth([
+        [242, 108], [248, 84], [230, 70], [214, 92], [222, 114],
+    ], 0.2), { g: "ear" }));
+    o.push(R(E(200, 176, 54, 48), { g: "disc" }));
+    o.push(R(feather(168, 236, 20, 9, 1.15), { g: "feather" }));
+    o.push(R(feather(200, 248, 18, 8, 1.55), { g: "feather" }));
+    o.push(R(feather(232, 236, 20, 9, 1.95), { g: "feather" }));
+    o.push(...scarfOn(246));
+    o.push(R(smooth([[166, 262], [156, 292], [184, 296], [190, 264]], 0.14), { g: "leg" }));
+    o.push(R(smooth([[210, 264], [216, 296], [244, 292], [234, 262]], 0.14), { g: "leg" }));
+    o.push(R(smooth([[150, 288], [138, 300], [160, 304], [168, 292]], 0.12), { g: "claw" }));
+    o.push(R(smooth([[232, 292], [240, 304], [262, 300], [250, 288]], 0.12), { g: "claw" }));
+    o.push(R(smooth([[200, 198, 1], [184, 218], [216, 218]], 0.1), { g: "beak" }));
+    faceOn(o, { cy: 186, face: { mouth: "none", nose: 0, er: 30, ey: 164, dx: 28 } });
+    return o;
+}
 
 const PAGES = [
     { id: "lotus", name: "Lotus Bloom", kind: "mandala", regions: lotus() },
@@ -1449,6 +1497,7 @@ const PAGES = [
     { id: "fawn", name: "Baby Reindeer", kind: "animal", fresh: true, regions: fawn() },
     { id: "kit", name: "Baby Fox", kind: "animal", fresh: true, regions: kit() },
     { id: "cub", name: "Baby Polar Bear", kind: "animal", fresh: true, regions: cub() },
+    { id: "owlet", name: "Baby Owl", kind: "animal", fresh: true, regions: owlet() },
 ];
 /* A printed page number is fixed: page n is always this drawing, and no drawing is on two pages. */
 PAGES.forEach(function (page, index) { page.number = index + 1; });

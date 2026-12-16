@@ -324,7 +324,17 @@
         };
         btn.append(play);
       }
-      btn.onclick = () => openDrawing(p.id);
+      btn.onclick = () => {
+        openDrawing(p.id);
+        if (state.filter === 'mine' && done) {
+          const play = () => {
+            const shown = drawingNow();
+            if (shown && shown.id === p.id) happyWiggle(shown);
+          };
+          if (reduceMotion) play();
+          else setTimeout(play, 320);
+        }
+      };
       box.append(btn);
       const dpr = Math.min(2, window.devicePixelRatio || 1);
       const px = Math.round(120 * dpr);
@@ -472,6 +482,42 @@
     if (next.join() !== prev) save();
     renderToday();
   }
+  function happyWiggle(page) {
+    if (!page) return;
+    sheet.querySelectorAll('.wiggle-bit').forEach((n) => n.remove());
+    tap('wiggle');
+    if (reduceMotion) return;
+    const node = $('#pageCanvas');
+    node.classList.remove('wiggle');
+    void node.offsetWidth;
+    node.classList.add('wiggle');
+    const sheetRect = sheet.getBoundingClientRect();
+    const box = node.getBoundingClientRect();
+    page.regions.forEach((r, i) => {
+      if (r.g !== 'eye') return;
+      const spot = anchorOf(page, i);
+      const size = Math.max(18, box.width * 0.13);
+      const left = box.left - sheetRect.left + (spot[0] / 400) * box.width - size / 2;
+      const top = box.top - sheetRect.top + (spot[1] / 400) * box.height - size * 0.36;
+      const blink = document.createElement('span');
+      blink.className = 'wiggle-bit blink';
+      blink.style.width = size + 'px';
+      blink.style.height = (size * 0.72) + 'px';
+      blink.style.left = left + 'px';
+      blink.style.top = top + 'px';
+      const spark = document.createElement('span');
+      spark.className = 'wiggle-bit spark';
+      spark.textContent = '✦';
+      spark.style.left = (left + size * 0.15) + 'px';
+      spark.style.top = (top - size * 0.45) + 'px';
+      sheet.append(blink, spark);
+    });
+    clearTimeout(happyWiggle.t);
+    happyWiggle.t = setTimeout(() => {
+      node.classList.remove('wiggle');
+      sheet.querySelectorAll('.wiggle-bit').forEach((n) => n.remove());
+    }, 820);
+  }
   function celebrate(page) {
     toast('Page finished!');
     try { audio().cheer(); }
@@ -509,6 +555,7 @@
     };
     layer.append(msg, extra, again);
     sheet.append(layer);
+    happyWiggle(page);
     clearTimeout(celebrate.t);
     celebrate.t = setTimeout(() => layer.remove(), 2300);
     renderToday();
