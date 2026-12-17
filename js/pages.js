@@ -1448,6 +1448,51 @@ function owlet() {
     faceOn(o, { cy: 186, face: { mouth: "none", nose: 0, er: 30, ey: 164, dx: 28 } });
     return o;
 }
+function flakeBlob(cx, cy, r) {
+    const pts = [];
+    for (let i = 0; i < 12; i++) {
+        const a = -Math.PI / 2 + (i * Math.PI) / 6;
+        const rad = i % 2 === 0 ? r : r * 0.38;
+        pts.push([cx + Math.cos(a) * rad, cy + Math.sin(a) * rad]);
+    }
+    return smooth(pts, 0.16);
+}
+/* A baby seal at the end of the book. Earlier pages stay as they are. */
+function pup() {
+    const o = prettyScene("snow");
+    o.push(R(flakeBlob(150, 52, 14), { g: "flake" }));
+    o.push(R(flakeBlob(292, 86, 12), { g: "flake" }));
+    o.push(R(Cc(336, 148, 12), { g: "bub" }));
+    o.push(R(Cc(108, 132, 9), { g: "bub" }));
+    o.push(R(smooth([
+        [70, 286], [140, 258], [230, 250], [320, 262], [372, 292], [330, 328], [180, 340], [86, 318],
+    ], 0.16), { g: "ice" }));
+    o.push(R(smooth([
+        [300, 214], [348, 186], [372, 206], [346, 228], [312, 222],
+    ], 0.16), { g: "flipper" }));
+    o.push(R(smooth([
+        [292, 228], [338, 236], [356, 262], [318, 268], [286, 248],
+    ], 0.16), { g: "flipper" }));
+    const opt = { cy: 196, side: 102, top: 82, bot: 64, earH: 0, paw: 0, cheek: 8, belly: false };
+    putBody(o, opt);
+    o.push(R(smooth([
+        [118, 214], [96, 236], [108, 268], [146, 258], [148, 228],
+    ], 0.16), { g: "flipper" }));
+    o.push(R(smooth([
+        [168, 228], [156, 258], [178, 278], [206, 262], [198, 234],
+    ], 0.16), { g: "flipper" }));
+    o.push(R(smooth([
+        [146, 188], [200, 172], [254, 188], [246, 212], [200, 204], [154, 212],
+    ], 0.16), { g: "scarf" }));
+    o.push(R(smooth([[172, 178], [188, 178], [192, 214], [176, 214]], 0.08), { g: "stripe" }));
+    o.push(R(smooth([[212, 178], [228, 178], [224, 214], [208, 214]], 0.08), { g: "stripe" }));
+    o.push(R(ribbon([[228, 206], [250, 246], [236, 276]], 11, 9), { g: "scarf" }));
+    o.push(R(smooth([
+        [168, 176], [200, 164], [232, 176], [226, 206], [200, 216], [174, 206],
+    ], 0.16), { g: "muzzle" }));
+    faceOn(o, { cy: 196, face: { whisker: 28, nose: 8, noseShape: "wide", er: 26, ey: 168, dx: 30, mouth: "w", mw: 9, my: 196 } });
+    return o;
+}
 
 const PAGES = [
     { id: "lotus", name: "Lotus Bloom", kind: "mandala", regions: lotus() },
@@ -1498,6 +1543,7 @@ const PAGES = [
     { id: "kit", name: "Baby Fox", kind: "animal", fresh: true, regions: kit() },
     { id: "cub", name: "Baby Polar Bear", kind: "animal", fresh: true, regions: cub() },
     { id: "owlet", name: "Baby Owl", kind: "animal", fresh: true, regions: owlet() },
+    { id: "pup", name: "Baby Seal", kind: "animal", fresh: true, regions: pup() },
 ];
 /* A printed page number is fixed: page n is always this drawing, and no drawing is on two pages. */
 PAGES.forEach(function (page, index) { page.number = index + 1; });
@@ -1677,6 +1723,26 @@ function paintPattern(ctx, path, spec) {
             ctx.fillStyle = (row + col) % 2 === 0 ? ink : light;
             flakeMark(ctx, x, y, (row + col) % 2 === 0 ? 10 : 7);
         });
+    }
+    else if (kind === "candy") {
+        ctx.fillStyle = "#fffaf8";
+        ctx.fillRect(0, 0, 400, 400);
+        const blush = mixHex(ink, "#ffffff", 0.42);
+        ctx.save();
+        ctx.translate(200, 200);
+        ctx.rotate(-0.62);
+        ctx.translate(-200, -200);
+        for (let x = -200; x < 640; x += 40) {
+            ctx.fillStyle = ink;
+            ctx.beginPath();
+            ctx.roundRect(x, -180, 18, 780, 12);
+            ctx.fill();
+            ctx.fillStyle = blush;
+            ctx.beginPath();
+            ctx.roundRect(x + 4, -180, 6, 780, 6);
+            ctx.fill();
+        }
+        ctx.restore();
     }
     else if (kind === "twinkle") {
         const bulb = ink;
