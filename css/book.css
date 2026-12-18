@@ -251,12 +251,18 @@ main{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:16px 14p
 .palette b{font-family:var(--serif);font-size:12px;font-weight:600;white-space:nowrap}
 .palette .dot{width:20px;height:20px}
 .confetti{position:absolute;inset:0;z-index:4;pointer-events:none;overflow:hidden}
+.confetti .toast-actions{
+  position:absolute;left:8px;right:8px;bottom:10%;
+  display:flex;justify-content:center;flex-wrap:wrap;gap:10px;
+}
 .confetti .replay-toast{
-  pointer-events:auto;position:absolute;left:50%;bottom:10%;transform:translateX(-50%);
+  pointer-events:auto;min-height:44px;
   border:0;border-radius:999px;padding:8px 16px;cursor:pointer;
   background:#fff;color:#d45b8c;font-family:var(--serif);font-size:16px;
   box-shadow:0 4px 0 rgba(90,60,30,.12);
 }
+.confetti .next-toast{background:#d45b8c;color:#fff}
+.confetti .replay-toast:focus-visible{outline:3px solid #7dcec0;outline-offset:2px}
 .thumb .thumb-replay{
   position:absolute;left:10px;bottom:28px;z-index:3;cursor:pointer;
   background:#fff;color:#d45b8c;border-radius:999px;

@@ -570,12 +570,39 @@
       layer.remove();
       startReplay();
     };
-    layer.append(msg, extra, again);
+    const actions = document.createElement('div');
+    actions.className = 'toast-actions';
+    actions.append(again);
+    const next = nextUnfinished(page);
+    if (next) {
+      const go = document.createElement('button');
+      go.type = 'button';
+      go.className = 'replay-toast next-toast';
+      go.textContent = 'Next page ›';
+      go.setAttribute('aria-label', 'Color the next page, ' + next.name + ', page ' + next.number);
+      go.onclick = (e) => {
+        e.stopPropagation();
+        layer.remove();
+        openDrawing(next.id);
+      };
+      actions.append(go);
+    }
+    layer.append(msg, extra, actions);
     sheet.append(layer);
     happyWiggle(page);
     clearTimeout(celebrate.t);
     celebrate.t = setTimeout(() => layer.remove(), 2300);
     renderToday();
+  }
+  /* The next page in book order that still has blank shapes, wrapping round to page 1. */
+  function nextUnfinished(page) {
+    if (!page) return null;
+    const at = PAGES.indexOf(page);
+    for (let k = 1; k < PAGES.length; k++) {
+      const p = PAGES[(at + k) % PAGES.length];
+      if (!isComplete(p)) return p;
+    }
+    return null;
   }
   function noteFinish(page, before, after) {
     if (after === shapeCount(page) && before < after) celebrate(page);
