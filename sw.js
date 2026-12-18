@@ -1,5 +1,5 @@
 /* Offline cache for Coloring Book. Bump the name when a file the player needs changes. */
-const CACHE = 'coloring-book-v33';
+const CACHE = 'coloring-book-v34';
 const FILES = [
   './',
   './index.html',

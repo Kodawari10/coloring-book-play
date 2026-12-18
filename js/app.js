@@ -96,6 +96,11 @@
       v.days = window.CB_DAY.clean(v.days, 120);
       v.stickers = cleanStickers(v.stickers);
       v.order = cleanOrder(v.order);
+      /* Older books sometimes omit these. A missing list used to throw while the desk was opening, so the save never came back. */
+      if (!Array.isArray(v.hsl) || v.hsl.length < 3 || !v.hsl.every((n) => typeof n === 'number' && isFinite(n))) v.hsl = [200, 80, 55];
+      if (!Array.isArray(v.recent)) v.recent = [];
+      if (typeof v.volume !== 'number' || !isFinite(v.volume)) v.volume = 0.6;
+      v.volume = Math.min(1, Math.max(0, v.volume));
       if (v.stamp !== 'heart' && v.stamp !== 'star' && v.stamp !== 'spark' && v.stamp !== 'flower') v.stamp = 'heart';
       if (v.magic !== 'dots' && v.magic !== 'stripe' && v.magic !== 'wash') v.magic = 'dots';
       if (!['solid', 'glitter', 'dots', 'stripe', 'hearts', 'stars', 'rainbow', 'snowflake', 'shimmer', 'twinkle', 'candy'].includes(v.pattern)) v.pattern = 'solid';
@@ -216,6 +221,7 @@
   }
 
   function setScreen(name) {
+    endTurn();
     document.body.dataset.screen = name;
     $('#screen-cover').classList.toggle('hidden', name !== 'cover');
     $('#screen-book').classList.toggle('hidden', name !== 'book');
@@ -1218,42 +1224,58 @@
   }
 
   let turnToken = 0;
+  /* The page on screen stays put until the flip finishes, so a second tap would
+     otherwise aim at the same leaf and get dropped. This is the leaf those taps count toward. */
+  let pendingLeaf = null;
+  function endTurn() {
+    turnToken += 1;
+    pendingLeaf = null;
+    const node = $('#leafLeft');
+    if (node) node.classList.remove('turn-next', 'turn-prev');
+  }
   function openDrawing(id) {
     const dest = pageById(id).number;
-    const cur = state.leaf || 0;
+    const cur = pendingLeaf != null ? pendingLeaf : (state.leaf || 0);
     const delta = dest - cur;
     goTo(dest, Math.abs(delta) === 1 ? (delta > 0 ? 1 : -1) : 0);
   }
   function goTo(leaf, dir) {
     const max = PAGES.length + 1;
     const next = Math.max(0, Math.min(max, leaf));
-    const prev = state.leaf || 0;
-    const apply = () => {
-      state.leaf = next;
-      const folio = folioAt(next);
+    const visual = state.leaf || 0;
+    const apply = (leafNow) => {
+      pendingLeaf = null;
+      state.leaf = leafNow;
+      const folio = folioAt(leafNow);
       if (folio.type === 'drawing') state.pageId = folio.id;
       save();
       renderBook();
     };
-    if (document.body.dataset.screen !== 'book' || !dir || reduceMotion || next === prev) {
-      apply();
+    if (document.body.dataset.screen !== 'book' || !dir || reduceMotion || next === visual) {
+      endTurn();
+      apply(next);
       return;
     }
-    tap('rustle');
+    pendingLeaf = next;
     const node = $('#leafLeft');
-    node.classList.remove('turn-next', 'turn-prev');
-    void node.offsetWidth;
-    node.classList.add(dir < 0 ? 'turn-prev' : 'turn-next');
+    const starting = !node.classList.contains('turn-next') && !node.classList.contains('turn-prev');
+    if (starting) {
+      tap('rustle');
+      node.classList.remove('turn-next', 'turn-prev');
+      void node.offsetWidth;
+      node.classList.add(dir < 0 ? 'turn-prev' : 'turn-next');
+    }
     const token = ++turnToken;
     setTimeout(() => {
+      if (token !== turnToken) return;
       node.classList.remove('turn-next', 'turn-prev');
-      if (token === turnToken) apply();
+      apply(pendingLeaf != null ? pendingLeaf : next);
     }, 280);
   }
   function step(dir) {
-    const cur = state.leaf || 0;
+    const cur = pendingLeaf != null ? pendingLeaf : (state.leaf || 0);
     const n = cur + dir;
-    if (n < 0) { setScreen('cover'); return; }
+    if (n < 0) { endTurn(); setScreen('cover'); return; }
     if (n > PAGES.length + 1) return;
     goTo(n, dir);
   }
@@ -1531,7 +1553,7 @@
   function restoreBackup(b) {
     const s = b.state;
     state.fills = b.art === 4 ? (s.fills || {}) : {};
-    state.recent = s.recent || [];
+    state.recent = Array.isArray(s.recent) ? s.recent : [];
     state.theme = s.theme || 'pastel';
     state.customBg = s.customBg || null;
     state.volume = typeof s.volume === 'number' ? s.volume : 0.6;
@@ -1550,7 +1572,9 @@
     state.snow = s.snow === true;
     state.days = window.CB_DAY.adopt(s.days, new Date(), 120);
     state.pageId = s.pageId || PAGES[0].id;
-    state.hsl = s.hsl || [200, 80, 55];
+    Object.keys(hist).forEach((k) => { delete hist[k]; });
+    Object.keys(future).forEach((k) => { delete future[k]; });
+    state.hsl = (Array.isArray(s.hsl) && s.hsl.length >= 3) ? s.hsl : [200, 80, 55];
     state.tool = s.tool || 'fill';
     state.filter = s.filter || 'all';
     $('#volume').value = Math.round(state.volume * 100);
@@ -1640,8 +1664,25 @@
       if (swallowPointer) { swallowPointer = false; return; }
       if (e.button != null && e.button !== 0) return;
       if (e.target.closest('button, a, input, label, .seg')) return;
+      /* A finger that ended outside the page, or a pinch that lost a touch, used to stay
+         in this map. The next tap was treated as the rest of that gesture and did not color. */
+      const repeated = pointers.has(e.pointerId);
+      const primary = e.isPrimary !== false;
+      if (repeated || (primary && pointers.size > 0)) {
+        pointers.forEach((_, id) => {
+          try {
+            if (e.currentTarget.hasPointerCapture && e.currentTarget.hasPointerCapture(id)) e.currentTarget.releasePointerCapture(id);
+          } catch (err) { /* that pointer is already gone */ }
+        });
+        pointers.clear();
+        swipe = null;
+        pinch = null;
+      }
       pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
       if (!swipe) swipe = { x: e.clientX, y: e.clientY, t: e.target, panX: panX, panY: panY, zoom: zoom, multi: false, panned: false };
+      if (drawingNow() && e.currentTarget.setPointerCapture) {
+        try { e.currentTarget.setPointerCapture(e.pointerId); } catch (err) { /* the pointer already ended */ }
+      }
       if (pointers.size >= 2) {
         swipe.multi = true;
         const pts = [...pointers.values()];
@@ -1704,7 +1745,7 @@
         step(dx < 0 ? 1 : -1);
         return;
       }
-      if (start.t && start.t.id === 'pageCanvas' && Math.hypot(dx, dy) < 14) onPointerDown(e);
+      if (start.t && start.t.id === 'pageCanvas' && Math.hypot(dx, dy) < 24) onPointerDown(e);
     });
     $('#spread').addEventListener('pointercancel', () => { swipe = null; pointers.clear(); pinch = null; });
     $('#spread').addEventListener('wheel', (e) => {
