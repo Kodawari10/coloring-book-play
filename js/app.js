@@ -1049,6 +1049,7 @@
     { name: 'Matcha Mochi', colors: ['#b7ead3', '#7dcec0', '#e9fff6', '#fff4c2', '#9fd7ee'], names: ['Matcha', 'Mint', 'Mochi', 'Custard', 'Sky'] },
     { name: 'Lavender Dream', colors: ['#d7c6f5', '#b9a0e8', '#f6f0ff', '#f7b7d4', '#c9d6ff'], names: ['Lavender', 'Lilac', 'Cloud', 'Strawberry pink', 'Periwinkle'] },
     { name: 'Hot Cocoa', colors: ['#f6d3b4', '#c4846a', '#fff6ea', '#f7b7d4', '#e07a6a'], names: ['Cream', 'Cocoa', 'Marshmallow', 'Strawberry pink', 'Berry'] },
+    { name: 'Sugar Plum', colors: ['#c5e8f8', '#b7ead8', '#fff8ee', '#e4b7e0', '#ffe7a3'], names: ['Icy sky', 'Frost mint', 'Snow cream', 'Sugar plum', 'Starlight'] },
   ];
   function buildPalettes() {
     const box = $('#palettes');
