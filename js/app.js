@@ -1357,6 +1357,7 @@
     paintLeaf($('#leafLeft'), active, active);
     const folio = folioAt(active);
     document.body.dataset.coloring = folio.type === 'drawing' ? '1' : '0';
+    document.title = folio.type === 'drawing' ? folio.name + ' · Coloring Book' : 'Coloring Book';
     $('.stage').classList.toggle('quiet', folio.type !== 'drawing');
     if (folio.type === 'drawing') {
       $('#pageName').textContent = folio.name;
