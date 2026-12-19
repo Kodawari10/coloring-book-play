@@ -1528,11 +1528,11 @@ function snowbun() {
         [288, 176], [304, 214], [296, 248], [276, 242], [272, 198],
     ], 0.16), { g: "ear" }));
     o.push(R(smooth([
-        [146, 214], [200, 198], [254, 214], [246, 236], [200, 228], [154, 236],
+        [148, 236], [200, 222], [252, 236], [244, 258], [200, 250], [156, 258],
     ], 0.16), { g: "scarf" }));
-    o.push(R(smooth([[172, 206], [188, 206], [190, 236], [174, 236]], 0.08), { g: "stripe" }));
-    o.push(R(smooth([[214, 206], [230, 206], [226, 236], [210, 236]], 0.08), { g: "stripe" }));
-    o.push(R(ribbon([[246, 226], [278, 252], [268, 286]], 11, 9), { g: "scarf" }));
+    o.push(R(smooth([[174, 228], [190, 228], [192, 256], [176, 256]], 0.08), { g: "stripe" }));
+    o.push(R(smooth([[212, 228], [228, 228], [224, 256], [208, 256]], 0.08), { g: "stripe" }));
+    o.push(R(ribbon([[246, 248], [278, 274], [268, 304]], 11, 9), { g: "scarf" }));
     o.push(R(smooth([
         [166, 258], [154, 278], [170, 296], [196, 288], [190, 260],
     ], 0.16), { g: "paw" }));
@@ -1540,6 +1540,39 @@ function snowbun() {
         [210, 260], [204, 288], [230, 296], [246, 278], [234, 258],
     ], 0.16), { g: "paw" }));
     faceOn(o, { cy: 198, face: { whisker: 0, nose: 7, noseShape: "wide", er: 28, ey: 168, dx: 30, mouth: "smile", mw: 10, my: 204 } });
+    return o;
+}
+/* A baby kitten at the end of the book. Earlier pages stay as they are. */
+function kitten() {
+    const o = prettyScene("snow");
+    o.push(R(softStar(148, 46, 11), { g: "star" }));
+    o.push(R(softStar(304, 68, 10), { g: "star" }));
+    o.push(R(flakeBlob(236, 40, 12), { g: "flake" }));
+    o.push(...hollyAt(328, 248));
+    o.push(R(Cc(78, 196, 16), { g: "bell" }));
+    o.push(R(smooth([
+        [118, 214], [282, 214], [304, 292], [286, 358], [142, 366], [104, 308], [108, 240],
+    ], 0.16), { g: "stocking" }));
+    o.push(R(smooth([
+        [136, 328], [200, 316], [252, 338], [224, 370], [148, 366],
+    ], 0.16), { g: "toe" }));
+    o.push(R(smooth([
+        [142, 158], [162, 118], [200, 104], [238, 118], [258, 158], [248, 198], [200, 210], [152, 198],
+    ], 0.16), { g: "head" }));
+    o.push(R(smooth([[158, 128, 1], [140, 64], [186, 108]], 0.12), { g: "ear" }));
+    o.push(R(smooth([[242, 128, 1], [260, 64], [214, 108]], 0.12), { g: "ear" }));
+    o.push(R(smooth([[162, 118], [154, 82], [178, 108]], 0.12), { g: "ear" }));
+    o.push(R(smooth([[238, 118], [246, 82], [222, 108]], 0.12), { g: "ear" }));
+    o.push(R(smooth([
+        [106, 196], [200, 178], [294, 196], [286, 228], [200, 216], [114, 228],
+    ], 0.16), { g: "cuff" }));
+    o.push(R(smooth([
+        [148, 196], [132, 214], [146, 234], [174, 226], [170, 200],
+    ], 0.16), { g: "paw" }));
+    o.push(R(smooth([
+        [230, 200], [226, 226], [254, 234], [268, 214], [252, 196],
+    ], 0.16), { g: "paw" }));
+    faceOn(o, { face: { whisker: 28, nose: 7, noseShape: "wide", er: 26, ey: 142, dx: 28, mouth: "smile", mw: 9, my: 176, wy: 158 } });
     return o;
 }
 
@@ -1594,6 +1627,7 @@ const PAGES = [
     { id: "owlet", name: "Baby Owl", kind: "animal", fresh: true, regions: owlet() },
     { id: "pup", name: "Baby Seal", kind: "animal", fresh: true, regions: pup() },
     { id: "snowbun", name: "Baby Bunny", kind: "animal", fresh: true, regions: snowbun() },
+    { id: "kitten", name: "Baby Kitten", kind: "animal", fresh: true, regions: kitten() },
 ];
 /* A printed page number is fixed: page n is always this drawing, and no drawing is on two pages. */
 PAGES.forEach(function (page, index) { page.number = index + 1; });
