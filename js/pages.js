@@ -1548,31 +1548,85 @@ function kitten() {
     o.push(R(softStar(148, 46, 11), { g: "star" }));
     o.push(R(softStar(304, 68, 10), { g: "star" }));
     o.push(R(flakeBlob(236, 40, 12), { g: "flake" }));
-    o.push(...hollyAt(328, 248));
-    o.push(R(Cc(78, 196, 16), { g: "bell" }));
+    o.push(...hollyAt(64, 292));
+    o.push(R(Cc(78, 188, 16), { g: "bell" }));
     o.push(R(smooth([
-        [118, 214], [282, 214], [304, 292], [286, 358], [142, 366], [104, 308], [108, 240],
+        [138, 214], [248, 210], [262, 248], [258, 292],
+        [286, 318], [332, 328], [348, 352], [318, 372],
+        [268, 364], [220, 348], [168, 352], [132, 328],
+        [124, 278], [128, 236],
     ], 0.16), { g: "stocking" }));
     o.push(R(smooth([
-        [136, 328], [200, 316], [252, 338], [224, 370], [148, 366],
+        [292, 322], [340, 318], [362, 344], [344, 368], [300, 362], [286, 340],
     ], 0.16), { g: "toe" }));
     o.push(R(smooth([
-        [142, 158], [162, 118], [200, 104], [238, 118], [258, 158], [248, 198], [200, 210], [152, 198],
+        [146, 156], [164, 124], [200, 112], [236, 124], [254, 156], [246, 196], [200, 208], [154, 196],
     ], 0.16), { g: "head" }));
-    o.push(R(smooth([[158, 128, 1], [140, 64], [186, 108]], 0.12), { g: "ear" }));
-    o.push(R(smooth([[242, 128, 1], [260, 64], [214, 108]], 0.12), { g: "ear" }));
-    o.push(R(smooth([[162, 118], [154, 82], [178, 108]], 0.12), { g: "ear" }));
-    o.push(R(smooth([[238, 118], [246, 82], [222, 108]], 0.12), { g: "ear" }));
     o.push(R(smooth([
-        [106, 196], [200, 178], [294, 196], [286, 228], [200, 216], [114, 228],
+        [158, 132], [148, 100], [166, 84], [186, 104], [178, 128],
+    ], 0.18), { g: "ear" }));
+    o.push(R(smooth([
+        [242, 132], [252, 100], [234, 84], [214, 104], [222, 128],
+    ], 0.18), { g: "ear" }));
+    o.push(R(smooth([
+        [162, 124], [156, 104], [168, 94], [178, 110], [172, 124],
+    ], 0.18), { g: "ear" }));
+    o.push(R(smooth([
+        [238, 124], [244, 104], [232, 94], [222, 110], [228, 124],
+    ], 0.18), { g: "ear" }));
+    o.push(R(smooth([
+        [118, 198], [150, 180], [200, 172], [252, 180], [274, 200],
+        [266, 228], [200, 216], [126, 228],
+        [108, 214], [96, 196], [112, 184], [128, 196],
     ], 0.16), { g: "cuff" }));
     o.push(R(smooth([
-        [148, 196], [132, 214], [146, 234], [174, 226], [170, 200],
+        [150, 196], [134, 214], [148, 234], [176, 226], [172, 200],
     ], 0.16), { g: "paw" }));
     o.push(R(smooth([
-        [230, 200], [226, 226], [254, 234], [268, 214], [252, 196],
+        [228, 200], [224, 226], [252, 234], [266, 214], [250, 196],
     ], 0.16), { g: "paw" }));
-    faceOn(o, { face: { whisker: 28, nose: 7, noseShape: "wide", er: 26, ey: 142, dx: 28, mouth: "smile", mw: 9, my: 176, wy: 158 } });
+    faceOn(o, { face: { whisker: 26, nose: 7, noseShape: "wide", er: 26, ey: 146, dx: 28, mouth: "smile", mw: 9, my: 178, wy: 160 } });
+    return o;
+}
+/* A baby panda at the end of the book. Earlier pages stay as they are. */
+function bao() {
+    const o = prettyScene("snow");
+    o.push(R(flakeBlob(150, 48, 13), { g: "flake" }));
+    o.push(R(softStar(304, 62, 11), { g: "star" }));
+    o.push(R(softStar(236, 34, 9), { g: "star" }));
+    o.push(R(roundEar(122, 112, 26), { g: "ear" }));
+    o.push(R(roundEar(278, 112, 26), { g: "ear" }));
+    const opt = { cy: 196, side: 86, top: 92, bot: 78, earH: 0, paw: 0, cheek: 12, belly: false };
+    putBody(o, opt);
+    o.push(R(smooth([
+        [132, 168], [176, 152], [190, 198], [158, 216], [124, 192],
+    ], 0.16), { g: "patch" }));
+    o.push(R(smooth([
+        [268, 168], [224, 152], [210, 198], [242, 216], [276, 192],
+    ], 0.16), { g: "patch" }));
+    o.push(R(smooth([
+        [118, 214], [96, 236], [108, 272], [146, 264], [150, 228],
+    ], 0.16), { g: "paw" }));
+    o.push(R(smooth([
+        [282, 214], [304, 236], [292, 272], [254, 264], [250, 228],
+    ], 0.16), { g: "paw" }));
+    o.push(R(smooth([
+        [158, 292], [146, 328], [184, 332], [194, 294],
+    ], 0.14), { g: "leg" }));
+    o.push(R(smooth([
+        [206, 294], [216, 332], [254, 328], [242, 292],
+    ], 0.14), { g: "leg" }));
+    o.push(R(smooth([
+        [164, 232, 1], [236, 232, 1], [236, 292, 1], [164, 292, 1],
+    ], 0.06), { g: "gift" }));
+    o.push(R(smooth([
+        [194, 232], [206, 232], [206, 292], [194, 292],
+    ], 0.04), { g: "ribbon" }));
+    o.push(R(smooth([
+        [164, 254], [236, 254], [236, 268], [164, 268],
+    ], 0.04), { g: "ribbon" }));
+    o.push(...bowAt(200, 226));
+    faceOn(o, { cy: 196, face: { whisker: 0, nose: 8, noseShape: "wide", er: 22, ey: 176, dx: 32, mouth: "smile", mw: 10, my: 214 } });
     return o;
 }
 
@@ -1628,6 +1682,7 @@ const PAGES = [
     { id: "pup", name: "Baby Seal", kind: "animal", fresh: true, regions: pup() },
     { id: "snowbun", name: "Baby Bunny", kind: "animal", fresh: true, regions: snowbun() },
     { id: "kitten", name: "Baby Kitten", kind: "animal", fresh: true, regions: kitten() },
+    { id: "bao", name: "Baby Panda", kind: "animal", fresh: true, regions: bao() },
 ];
 /* A printed page number is fixed: page n is always this drawing, and no drawing is on two pages. */
 PAGES.forEach(function (page, index) { page.number = index + 1; });
