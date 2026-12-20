@@ -1,4 +1,4 @@
-/* Coloring Book drawings: mandalas and kawaii animals.
+/* Coloring Book drawings: mandalas and picture-book animals.
    Each region is a fillable path in a 400 by 400 picture. A region with `m`
    is the same shape mirrored across the middle. `line` is a stroke (lashes, whiskers,
    a sleepy lid). `base` keeps eyes ink-dark and sparkles white until you color them. */
@@ -94,7 +94,16 @@ function seg(r0, r1, a0, a1) {
 }
 function petal(a, r0, r1, w) {
     const d = r1 - r0;
-    return `M${P(r0, a)}C${P(r0 + d * 0.3, a - w)} ${P(r1 - d * 0.25, a - w * 0.7)} ${P(r1, a)}C${P(r1 - d * 0.25, a + w * 0.7)} ${P(r0 + d * 0.3, a + w)} ${P(r0, a)}Z`;
+    return `M${P(r0, a)}C${P(r0 + d * 0.2, a - w * 0.36)} ${P(r0 + d * 0.5, a - w * 0.92)} ${P(r1 - d * 0.18, a - w * 0.22)}C${P(r1 - d * 0.05, a - w * 0.06)} ${P(r1 + d * 0.02, a)} ${P(r1 - d * 0.18, a + w * 0.22)}C${P(r0 + d * 0.5, a + w * 0.92)} ${P(r0 + d * 0.2, a + w * 0.36)} ${P(r0, a)}Z`;
+}
+function crystalArm(a, r0, r1) {
+    const d = r1 - r0;
+    const b0 = r0 + d * 0.32;
+    const b1 = r0 + d * 0.52;
+    const b2 = r0 + d * 0.7;
+    const shaft = 0.048;
+    const barb = 0.16;
+    return `M${P(r0, a - shaft)}L${P(b0, a - shaft)}L${P(b0 + d * 0.07, a - barb)}L${P(b1, a - shaft)}L${P(b1 + d * 0.06, a - barb * 0.72)}L${P(b2, a - shaft)}L${P(r1, a)}L${P(b2, a + shaft)}L${P(b1 + d * 0.06, a + barb * 0.72)}L${P(b1, a + shaft)}L${P(b0 + d * 0.07, a + barb)}L${P(b0, a + shaft)}L${P(r0, a + shaft)}Z`;
 }
 function starAt(cx, cy, n, ro, ri, off = 0) {
     let s = "";
@@ -142,63 +151,67 @@ function annulus(r0, r1) {
 function scallops(o, n, rad, size, off, g) {
     for (let i = 0; i < n; i++) {
         const a = off - Math.PI / 2 + (i * TAU) / n;
-        o.push({ d: Cc(CX + rad * Math.cos(a), CX + rad * Math.sin(a), size), g });
+        const cx = CX + rad * Math.cos(a);
+        const cy = CX + rad * Math.sin(a);
+        o.push({ d: E(cx, cy, size * 0.78, size), g });
     }
 }
 function cuteFace() {
     return [
-        { d: E(178, 196, 18, 20), base: "ink", g: "faceEye" },
-        { d: E(222, 196, 18, 20), base: "ink", g: "faceEye" },
-        { d: Cc(184, 188, 7), base: "white", g: "faceHl" },
-        { d: Cc(228, 188, 7), base: "white", g: "faceHl" },
-        { d: smileMouth(200, 216, 14), g: "faceMouth" },
+        { d: E(184, 198, 9, 11), base: "ink", g: "faceEye" },
+        { d: E(216, 198, 9, 11), base: "ink", g: "faceEye" },
+        { d: Cc(187, 194, 3.2), base: "white", g: "faceHl" },
+        { d: Cc(219, 194, 3.2), base: "white", g: "faceHl" },
+        { d: smileMouth(200, 214, 10), g: "faceMouth" },
     ];
 }
 /* Layered, even, and radial. Outer pieces are drawn last so each one stays tappable. */
 function lotus() {
     const o = [{ d: BG, g: "bg" }];
-    petals(o, 8, 88, 172, 0.34, 0, "outer");
-    petals(o, 8, 42, 104, 0.3, TAU / 16, "inner");
-    o.push(ring(40, "core"));
+    petals(o, 8, 70, 180, 0.22, 0, "outer");
+    petals(o, 8, 36, 112, 0.2, TAU / 16, "inner");
+    o.push(ring(36, "core"));
     o.push(...cuteFace());
-    scallops(o, 8, 178, 18, TAU / 16, "bead");
+    scallops(o, 8, 180, 14, TAU / 16, "bead");
     return o;
 }
 function compass() {
     const o = [{ d: BG, g: "bg" }];
-    petals(o, 8, 70, 176, 0.16, 0, "ray");
-    petals(o, 8, 70, 150, 0.16, TAU / 16, "rayB");
-    scallops(o, 8, 132, 16, 0, "bead");
-    o.push(ring(78, "disk"));
-    o.push({ d: softStar(CX, CX, 62), g: "star" });
-    o.push(ring(22, "core"));
+    petals(o, 8, 68, 178, 0.13, 0, "ray");
+    petals(o, 8, 68, 148, 0.13, TAU / 16, "rayB");
+    scallops(o, 8, 132, 13, 0, "bead");
+    o.push(ring(76, "disk"));
+    o.push({ d: softStar(CX, CX, 58), g: "star" });
+    o.push(ring(20, "core"));
     return o;
 }
 function sunWheel() {
     const o = [{ d: BG, g: "bg" }];
-    petals(o, 12, 86, 184, 0.2, 0, "ray");
-    petals(o, 12, 54, 120, 0.18, TAU / 24, "rayB");
-    o.push(ring(58, "disk"));
-    o.push(ring(24, "core"));
-    scallops(o, 12, 168, 14, TAU / 24, "bead");
+    petals(o, 12, 82, 186, 0.16, 0, "ray");
+    petals(o, 12, 50, 118, 0.15, TAU / 24, "rayB");
+    o.push(ring(54, "disk"));
+    o.push(ring(22, "core"));
+    scallops(o, 12, 168, 12, TAU / 24, "bead");
     return o;
 }
 function garden() {
     const o = [{ d: BG, g: "bg" }];
-    petals(o, 8, 64, 160, 0.32, 0, "petal");
-    scallops(o, 8, 176, 20, TAU / 16, "bub");
-    petals(o, 8, 36, 100, 0.3, TAU / 16, "petalB");
-    o.push(ring(42, "core"));
+    petals(o, 8, 56, 166, 0.22, 0, "petal");
+    scallops(o, 8, 176, 16, TAU / 16, "bub");
+    petals(o, 8, 32, 106, 0.2, TAU / 16, "petalB");
+    o.push(ring(38, "core"));
     o.push(...cuteFace());
     return o;
 }
 function snowflake() {
     const o = [{ d: BG, g: "bg" }];
-    petals(o, 6, 84, 184, 0.3, 0, "arm");
-    petals(o, 6, 40, 112, 0.24, TAU / 12, "armB");
-    scallops(o, 6, 170, 18, 0, "drop");
-    o.push(ring(36, "disk"));
-    o.push(ring(16, "core"));
+    for (let i = 0; i < 6; i++)
+        o.push({ d: crystalArm(-Math.PI / 2 + (i * TAU) / 6, 42, 184), g: "arm" });
+    for (let i = 0; i < 6; i++)
+        o.push({ d: crystalArm(-Math.PI / 2 + TAU / 12 + (i * TAU) / 6, 28, 112), g: "armB" });
+    scallops(o, 6, 170, 13, 0, "drop");
+    o.push(ring(32, "disk"));
+    o.push(ring(14, "core"));
     return o;
 }
 const R = (d, extra) => ({ d, ...extra });
@@ -210,8 +223,8 @@ function around(o, n, off, g, fn) {
 }
 function heartP(a, r0, r1, w) {
     const d = r1 - r0;
-    const m = r0 + d * 0.55;
-    return `M${P(r0, a)}C${P(m, a - w * 1.5)} ${P(r1 + d * 0.15, a - w * 1.25)} ${P(r1 - d * 0.12, a)}C${P(r1 + d * 0.15, a + w * 1.25)} ${P(m, a + w * 1.5)} ${P(r0, a)}Z`;
+    const m = r0 + d * 0.52;
+    return `M${P(r0, a)}C${P(m, a - w * 1.35)} ${P(r1 + d * 0.08, a - w * 1.15)} ${P(r1 - d * 0.08, a)}C${P(r1 + d * 0.08, a + w * 1.15)} ${P(m, a + w * 1.35)} ${P(r0, a)}Z`;
 }
 function diamond(a, r0, r1, w) {
     const m = (r0 + r1) / 2;
@@ -219,57 +232,56 @@ function diamond(a, r0, r1, w) {
 }
 function swirl(a, r0, r1, w, t) {
     const d = r1 - r0;
-    return `M${P(r0, a)}C${P(r0 + d * 0.4, a - w)} ${P(r1 - d * 0.2, a + t - w * 0.5)} ${P(r1, a + t)}C${P(r1 - d * 0.35, a + t + w * 0.2)} ${P(r0 + d * 0.4, a + w * 0.6)} ${P(r0, a)}Z`;
+    return `M${P(r0, a)}C${P(r0 + d * 0.2, a - w * 0.62)} ${P(r0 + d * 0.52, a - w * 0.95)} ${P(r1 - d * 0.16, a + t * 0.4 - w * 0.12)}C${P(r1 + d * 0.01, a + t)} ${P(r1 - d * 0.1, a + t + w * 0.2)} ${P(r1 - d * 0.3, a + t + w * 0.06)}C${P(r0 + d * 0.46, a + w * 0.68)} ${P(r0 + d * 0.14, a + w * 0.24)} ${P(r0, a)}Z`;
 }
 function heartBloom() {
     const o = [{ d: BG, g: "bg" }];
-    around(o, 8, 0, "heart", (a) => heartP(a, 88, 172, 0.28));
-    around(o, 8, TAU / 16, "heartB", (a) => heartP(a, 46, 112, 0.26));
-    o.push(ring(48, "disk"));
-    o.push({ d: heart(CX, CX + 4, 28), g: "coreHeart" });
-    scallops(o, 8, 180, 16, TAU / 16, "bead");
+    around(o, 8, 0, "heart", (a) => heartP(a, 86, 174, 0.26));
+    around(o, 8, TAU / 16, "heartB", (a) => heartP(a, 44, 114, 0.24));
+    o.push(ring(46, "disk"));
+    o.push({ d: heart(CX, CX + 4, 26), g: "coreHeart" });
+    scallops(o, 8, 180, 13, TAU / 16, "bead");
     return o;
 }
 function kaleido() {
     const o = [{ d: BG, g: "bg" }];
-    petals(o, 8, 70, 176, 0.3, 0, "a");
-    petals(o, 8, 46, 120, 0.28, TAU / 16, "b");
-    scallops(o, 8, 150, 18, 0, "bead");
-    o.push(ring(48, "disk"));
-    o.push({ d: softStar(CX, CX, 34), g: "star" });
-    o.push(ring(16, "core"));
+    petals(o, 8, 68, 178, 0.26, 0, "a");
+    petals(o, 8, 44, 122, 0.24, TAU / 16, "b");
+    scallops(o, 8, 150, 14, 0, "bead");
+    o.push(ring(46, "disk"));
+    o.push({ d: softStar(CX, CX, 32), g: "star" });
+    o.push(ring(15, "core"));
     return o;
 }
 function spiral() {
     const o = [{ d: BG, g: "bg" }];
-    around(o, 8, 0, "swirl", (a) => swirl(a, 86, 180, 0.3, 0.42));
-    around(o, 8, TAU / 16, "swirlB", (a) => swirl(a, 40, 108, 0.32, 0.38));
-    o.push(ring(36, "disk"));
-    o.push(ring(16, "core"));
+    around(o, 8, 0, "swirl", (a) => swirl(a, 84, 182, 0.26, 0.38));
+    around(o, 8, TAU / 16, "swirlB", (a) => swirl(a, 38, 110, 0.28, 0.34));
+    o.push(ring(34, "disk"));
+    o.push(ring(15, "core"));
     return o;
 }
 function gearRose() {
     const o = [{ d: BG, g: "bg" }];
-    petals(o, 12, 84, 172, 0.22, 0, "petal");
-    petals(o, 8, 40, 96, 0.28, TAU / 16, "petalB");
-    scallops(o, 12, 180, 15, TAU / 24, "bead");
-    o.push(ring(36, "disk"));
-    o.push(ring(16, "core"));
+    petals(o, 12, 80, 174, 0.18, 0, "petal");
+    petals(o, 8, 38, 98, 0.24, TAU / 16, "petalB");
+    scallops(o, 12, 180, 12, TAU / 24, "bead");
+    o.push(ring(34, "disk"));
+    o.push(ring(15, "core"));
     return o;
 }
 function lattice() {
     const o = [{ d: BG, g: "bg" }];
-    around(o, 8, 0, "gem", (a) => `M${P(150, a)}Q${P(168, a - 0.16)} ${P(186, a)}Q${P(168, a + 0.16)} ${P(150, a)}Z`);
-    around(o, 8, TAU / 16, "gemB", (a) => `M${P(96, a)}Q${P(118, a - 0.2)} ${P(142, a)}Q${P(118, a + 0.2)} ${P(96, a)}Z`);
-    petals(o, 8, 40, 100, 0.26, 0, "petal");
-    o.push(ring(42, "disk"));
-    o.push({ d: heart(CX, CX + 2, 22), g: "coreHeart" });
+    around(o, 8, 0, "gem", (a) => `M${P(146, a)}C${P(160, a - 0.16)} ${P(176, a - 0.12)} ${P(190, a)}C${P(176, a + 0.12)} ${P(160, a + 0.16)} ${P(146, a)}Z`);
+    around(o, 8, TAU / 16, "gemB", (a) => `M${P(92, a)}C${P(108, a - 0.2)} ${P(128, a - 0.14)} ${P(146, a)}C${P(128, a + 0.14)} ${P(108, a + 0.2)} ${P(92, a)}Z`);
+    petals(o, 8, 38, 102, 0.22, 0, "petal");
+    o.push(ring(40, "disk"));
+    o.push({ d: heart(CX, CX + 2, 20), g: "coreHeart" });
     return o;
 }
 
-/* Storybook animals. Each friend has the ears, snout, paws, tail,
-   wings, or feathers of its species, with a few colorable details.
-   Scenes stay simple: clouds, grass or reeds, flowers, and leaves. */
+/* Picture-book animals. Each friend keeps a recognizable silhouette,
+   natural ears, muzzle, paws, tail, wings, or beak, and a cozy scene. */
 const pair = (d, x) => [R(d, x), R(d, { ...x, m: true })];
 function heart(cx, cy, s) {
     return `M${cx} ${cy + s * 0.9}C${cx - s * 1.4} ${cy} ${cx - s * 0.9} ${cy - s * 1.1} ${cx} ${cy - s * 0.4}C${cx + s * 0.9} ${cy - s * 1.1} ${cx + s * 1.4} ${cy} ${cx} ${cy + s * 0.9}Z`;
@@ -317,34 +329,34 @@ function pawBits(cx, cy, s, ang) {
 }
 function pawParade() {
     const o = [{ d: BG, g: "bg" }];
-    petals(o, 8, 90, 176, 0.22, TAU / 16, "petal");
+    petals(o, 8, 90, 176, 0.2, TAU / 16, "petal");
     for (let i = 0; i < 6; i++) {
         const a = -Math.PI / 2 + (i * TAU) / 6;
-        o.push(...pawBits(CX + 108 * Math.cos(a), CX + 108 * Math.sin(a), 40, a));
+        o.push(...pawBits(CX + 108 * Math.cos(a), CX + 108 * Math.sin(a), 38, a));
     }
-    o.push(R(heart(CX, CX + 6, 30), { g: "heart" }));
+    o.push(R(heart(CX, CX + 6, 28), { g: "heart" }));
     return o;
 }
 function starHearts() {
     const o = [{ d: BG, g: "bg" }];
-    around(o, 8, 0, "heart", (a) => heartP(a, 96, 174, 0.26));
+    around(o, 8, 0, "heart", (a) => heartP(a, 94, 176, 0.24));
     for (let i = 0; i < 8; i++) {
         const a = -Math.PI / 2 + TAU / 16 + (i * TAU) / 8;
-        o.push({ d: softStar(CX + 128 * Math.cos(a), CX + 128 * Math.sin(a), 22), g: "star" });
+        o.push({ d: softStar(CX + 128 * Math.cos(a), CX + 128 * Math.sin(a), 20), g: "star" });
     }
-    around(o, 8, TAU / 16, "heartB", (a) => heart(CX + 72 * Math.cos(a), CX + 72 * Math.sin(a), 18));
-    o.push({ d: softStar(CX, CX, 40), g: "core" });
-    o.push(ring(16, "dot"));
+    around(o, 8, TAU / 16, "heartB", (a) => heart(CX + 72 * Math.cos(a), CX + 72 * Math.sin(a), 16));
+    o.push({ d: softStar(CX, CX, 38), g: "core" });
+    o.push(ring(15, "dot"));
     return o;
 }
 function sweetBloom() {
     const o = [{ d: BG, g: "bg" }];
-    petals(o, 8, 72, 176, 0.34, 0, "petal");
-    petals(o, 8, 36, 110, 0.3, TAU / 16, "petalB");
-    scallops(o, 8, 168, 16, TAU / 16, "bead");
-    o.push(ring(46, "disk"));
+    petals(o, 8, 64, 180, 0.22, 0, "petal");
+    petals(o, 8, 32, 114, 0.2, TAU / 16, "petalB");
+    scallops(o, 8, 168, 13, TAU / 16, "bead");
+    o.push(ring(42, "disk"));
     o.push(...cuteFace());
-    around(o, 6, 0, "heart", (a) => heart(CX + 92 * Math.cos(a), CX + 92 * Math.sin(a), 14));
+    around(o, 6, 0, "heart", (a) => heart(CX + 92 * Math.cos(a), CX + 92 * Math.sin(a), 13));
     return o;
 }
 
@@ -422,57 +434,102 @@ function ellipseR(ang, side, top, bot) {
     const sy = s < 0 ? top : bot;
     return 1 / Math.sqrt((c * c) / (side * side) + (s * s) / (sy * sy));
 }
-/* One flowing chibi: big head, softer tummy, ear bumps and stubby paws in the same outline. */
+/* Sitting friend: rounder head, neck, chest, haunches, and feet, with optional ears. */
 function uprightPath(opt) {
+    if (opt.bodyPath) return opt.bodyPath;
     const cx = opt.cx ?? 200;
     const cy = opt.cy ?? 176;
-    const side = opt.side ?? 86;
-    const top = opt.top ?? 70;
-    const bot = opt.bot ?? 118;
-    const spread = opt.spread ?? 0.4;
+    const hw = opt.side ?? 70;
+    const top = opt.top ?? 62;
+    const bot = opt.bot ?? 112;
     const earH = opt.earH ?? 0;
-    const earW = opt.earW ?? 0.2;
-    const power = opt.earPower ?? 0.45;
-    const paw = opt.paw ?? 10;
-    const cheek = opt.cheek ?? 12;
+    const spread = opt.spread ?? 0.4;
+    const earW = Math.max(9, (opt.earW ?? 0.2) * hw * 1.35);
+    const paw = opt.paw ?? 8;
     const tilt = opt.tilt || 0;
     const ct = Math.cos(tilt);
     const st = Math.sin(tilt);
     const pts = [];
-    const n = 80;
-    for (let i = 0; i < n; i++) {
-        const ang = -Math.PI / 2 + (i * TAU) / n;
-        let r = ellipseR(ang, side, top, bot);
-        if (earH) {
-            r += lobe(ang, -Math.PI / 2 - spread, earW, earH, power);
-            r += lobe(ang, -Math.PI / 2 + spread, earW, earH, power);
-        }
-        if (paw) {
-            r += lobe(ang, Math.PI / 2 - 0.5, 0.28, paw, 0.75);
-            r += lobe(ang, Math.PI / 2 + 0.5, 0.28, paw, 0.75);
-        }
-        r += lobe(ang, 0.35, 0.42, cheek, 1);
-        r += lobe(ang, Math.PI - 0.35, 0.42, cheek, 1);
-        (opt.lobes || []).forEach((L) => {
-            r += lobe(ang, L.ang, L.w, L.amp, L.power ?? 0.6);
-        });
-        const x = Math.cos(ang) * r;
-        const y = Math.sin(ang) * r;
-        pts.push([cx + x * ct - y * st, cy + x * st + y * ct]);
+    const add = (x, y, sharp) => {
+        const dx = x - cx;
+        const dy = y - cy;
+        const p = [cx + dx * ct - dy * st, cy + dx * st + dy * ct];
+        if (sharp) p[2] = 1;
+        pts.push(p);
+    };
+    add(cx, cy - top);
+    if (earH && opt.earRound) {
+        add(cx + hw * 0.42, cy - top * 0.62);
+        add(cx + hw * 0.62, cy - top - earH * 0.42);
+        add(cx + hw * 0.86, cy - top - earH);
+        add(cx + hw * 1.08, cy - top - earH * 0.28);
+        add(cx + hw * 0.98, cy - top * 0.18);
+    } else if (earH) {
+        add(cx + hw * 0.34, cy - top * 0.78);
+        add(cx + hw * (0.4 + spread) + earW * 0.06, cy - top - earH * 0.96, 1);
+        add(cx + hw * 0.92, cy - top * 0.18);
+    } else {
+        add(cx + hw * 0.68, cy - top * 0.68);
+        add(cx + hw * 0.96, cy - top * 0.12);
     }
-    return smooth(pts, 0.1);
+    add(cx + hw * 0.86, cy + top * 0.22);
+    add(cx + hw * 0.58, cy + top * 0.58);
+    add(cx + hw + 8, cy + bot * 0.38);
+    add(cx + hw + 14, cy + bot * 0.74);
+    add(cx + 28 + paw * 0.2, cy + bot + 2);
+    add(cx, cy + bot + 6);
+    add(cx - 28 - paw * 0.2, cy + bot + 2);
+    add(cx - hw - 14, cy + bot * 0.74);
+    add(cx - hw - 8, cy + bot * 0.38);
+    add(cx - hw * 0.58, cy + top * 0.58);
+    add(cx - hw * 0.86, cy + top * 0.22);
+    if (earH && opt.earRound) {
+        add(cx - hw * 0.98, cy - top * 0.18);
+        add(cx - hw * 1.08, cy - top - earH * 0.28);
+        add(cx - hw * 0.86, cy - top - earH);
+        add(cx - hw * 0.62, cy - top - earH * 0.42);
+        add(cx - hw * 0.42, cy - top * 0.62);
+    } else if (earH) {
+        add(cx - hw * 0.92, cy - top * 0.18);
+        add(cx - hw * (0.4 + spread) - earW * 0.06, cy - top - earH * 0.96, 1);
+        add(cx - hw * 0.34, cy - top * 0.78);
+    } else {
+        add(cx - hw * 0.96, cy - top * 0.12);
+        add(cx - hw * 0.68, cy - top * 0.68);
+    }
+    (opt.lobes || []).forEach(() => {});
+    return smooth(pts, 0.15);
 }
 function innerEarAt(opt, side) {
+    if (opt.earPos) {
+        const p = opt.earPos;
+        const rot = p.rot != null ? (side < 0 ? p.rot : Math.PI - p.rot) : -Math.PI / 2 + side * 0.18;
+        const cx = 200 + side * p.dx;
+        const cy = p.y;
+        const c = Math.cos(rot);
+        const s = Math.sin(rot);
+        const pt = (x, y) => [cx + x * c - y * s, cy + x * s + y * c];
+        const len = p.len * 0.62;
+        const wid = Math.max(4.5, p.wid * 0.62);
+        const tip = pt(len, 0);
+        tip[2] = 1;
+        return smooth([pt(-len * 0.35, wid), tip, pt(-len * 0.35, -wid), pt(-len * 0.7, 0)], 0.08);
+    }
     const cx = opt.cx ?? 200;
     const cy = opt.cy ?? 176;
-    const ang = -Math.PI / 2 + side * (opt.spread ?? 0.4);
-    const base = ellipseR(ang, opt.side ?? 86, opt.top ?? 70, opt.bot ?? 118);
-    const r = base + (opt.earH ?? 30) * 0.28;
-    const ex = cx + Math.cos(ang) * r;
-    const ey = cy + Math.sin(ang) * r;
-    const len = Math.max(14, Math.min(26, (opt.earH ?? 30) * 0.42));
-    const wid = Math.max(7, len * 0.34);
-    return feather(ex, ey, len, wid, ang);
+    const hw = opt.side ?? 70;
+    const top = opt.top ?? 62;
+    const earH = opt.earH ?? 28;
+    const spread = opt.spread ?? 0.4;
+    const longEar = (opt.earH ?? 0) > 50;
+    const ex = longEar ? cx + side * 30 : cx + side * hw * (0.36 + spread * 0.72);
+    const ey = longEar ? cy - top - 28 : cy - top - earH * 0.48;
+    const len = Math.max(11, Math.min(40, earH * (longEar ? 0.62 : 0.5)));
+    const wid = Math.max(5.5, len * (opt.earRound ? 0.58 : 0.34));
+    return feather(ex, ey, len, wid, -Math.PI / 2 + side * 0.18);
+}
+function sitBody(pts) {
+    return smooth(pts, 0.12);
 }
 function feather(cx, cy, len, wid, rot) {
     const c = Math.cos(rot);
@@ -484,24 +541,24 @@ function feather(cx, cy, len, wid, rot) {
 }
 function fluffyCloud(cx, cy, s) {
     const w = s;
-    return `M${fx(cx - w)} ${fx(cy + s * 0.08)}C${fx(cx - w * 1.05)} ${fx(cy - s * 0.45)} ${fx(cx - w * 0.62)} ${fx(cy - s * 0.92)} ${fx(cx - w * 0.28)} ${fx(cy - s * 0.42)}C${fx(cx - w * 0.22)} ${fx(cy - s * 1.18)} ${fx(cx + w * 0.28)} ${fx(cy - s * 1.16)} ${fx(cx + w * 0.32)} ${fx(cy - s * 0.4)}C${fx(cx + w * 0.52)} ${fx(cy - s * 0.98)} ${fx(cx + w * 1.08)} ${fx(cy - s * 0.48)} ${fx(cx + w)} ${fx(cy + s * 0.1)}C${fx(cx + w * 0.55)} ${fx(cy + s * 0.46)} ${fx(cx - w * 0.5)} ${fx(cy + s * 0.46)} ${fx(cx - w)} ${fx(cy + s * 0.08)}Z`;
+    return `M${fx(cx - w)} ${fx(cy + s * 0.1)}C${fx(cx - w * 1.08)} ${fx(cy - s * 0.38)} ${fx(cx - w * 0.7)} ${fx(cy - s * 0.88)} ${fx(cx - w * 0.32)} ${fx(cy - s * 0.4)}C${fx(cx - w * 0.18)} ${fx(cy - s * 1.12)} ${fx(cx + w * 0.22)} ${fx(cy - s * 1.14)} ${fx(cx + w * 0.3)} ${fx(cy - s * 0.42)}C${fx(cx + w * 0.5)} ${fx(cy - s * 0.96)} ${fx(cx + w * 1.1)} ${fx(cy - s * 0.42)} ${fx(cx + w)} ${fx(cy + s * 0.12)}C${fx(cx + w * 0.52)} ${fx(cy + s * 0.42)} ${fx(cx - w * 0.48)} ${fx(cy + s * 0.44)} ${fx(cx - w)} ${fx(cy + s * 0.1)}Z`;
 }
 function rayDrop(cx, cy, ang) {
     const ux = Math.cos(ang);
     const uy = Math.sin(ang);
     const px = -uy;
     const py = ux;
-    const r0 = 23;
-    const r1 = 46;
-    const w = 6.5;
+    const r0 = 22;
+    const r1 = 44;
+    const w = 5.4;
     const a = [cx + ux * r0 + px * w, cy + uy * r0 + py * w];
     const b = [cx + ux * r0 - px * w, cy + uy * r0 - py * w];
     const tip = [cx + ux * r1, cy + uy * r1, 1];
     const m = (r0 + r1) * 0.5;
-    return smooth([a, [cx + ux * m + px * w * 0.85, cy + uy * m + py * w * 0.85], tip, [cx + ux * m - px * w * 0.85, cy + uy * m - py * w * 0.85], b], 0.14);
+    return smooth([a, [cx + ux * m + px * w * 0.7, cy + uy * m + py * w * 0.7], tip, [cx + ux * m - px * w * 0.7, cy + uy * m - py * w * 0.7], b], 0.14);
 }
 function sunPretty(cx, cy) {
-    const o = [R(Cc(cx, cy, 16), { g: "sun" })];
+    const o = [R(Cc(cx, cy, 15), { g: "sun" })];
     for (let i = 0; i < 8; i++) {
         const a = -Math.PI / 2 + (i * TAU) / 8;
         o.push(R(rayDrop(cx, cy, a), { g: "ray" }));
@@ -515,15 +572,15 @@ function waterPath(y) {
     return `M0 ${fx(y)}C50 ${fx(y - 16)} 110 ${fx(y + 10)} 170 ${fx(y - 8)}C230 ${fx(y - 18)} 290 ${fx(y + 8)} 350 ${fx(y - 10)}C380 ${fx(y - 6)} 400 ${fx(y)} 400 ${fx(y + 4)}V400H0Z`;
 }
 function leafPretty(cx, cy, s, rot) {
-    return feather(cx, cy, s, s * 0.42, rot);
+    return feather(cx, cy, s, s * 0.38, rot);
 }
 function bladePretty(x, y, h, lean) {
     return smooth([
-        [x - 8, y],
-        [x + lean * 0.3 - 5, y - h * 0.5],
+        [x - 6, y],
+        [x + lean * 0.3 - 4, y - h * 0.5],
         [x + lean, y - h, 1],
-        [x + lean * 0.35 + 6, y - h * 0.48],
-        [x + 8, y],
+        [x + lean * 0.35 + 5, y - h * 0.48],
+        [x + 6, y],
     ], 0.14);
 }
 function petalBlob(cx, cy, ang, len, wid) {
@@ -531,35 +588,60 @@ function petalBlob(cx, cy, ang, len, wid) {
     const s = Math.sin(ang);
     const p = (x, y) => [cx + x * c - y * s, cy + x * s + y * c];
     return smooth([
-        p(len * 0.2, 0),
-        p(len * 0.62, wid),
-        p(len, wid * 0.2),
-        p(len * 0.62, -wid),
+        p(len * 0.18, 0),
+        p(len * 0.58, wid * 0.92),
+        p(len, wid * 0.12),
+        p(len * 0.58, -wid * 0.92),
     ], 0.2);
 }
 function flowerAt(cx, cy, len) {
     const o = [];
     for (let i = 0; i < 5; i++) {
         const a = -Math.PI / 2 + (i * TAU) / 5;
-        o.push(R(petalBlob(cx, cy, a, len, len * 0.46), { g: "petal" }));
+        o.push(R(petalBlob(cx, cy, a, len, len * 0.42), { g: "petal" }));
     }
-    o.push(R(Cc(cx, cy, Math.max(11, len * 0.34)), { g: "core" }));
+    o.push(R(Cc(cx, cy, Math.max(10, len * 0.3)), { g: "core" }));
     return o;
 }
 function hollyAt(cx, cy) {
     return [
         R(leafPretty(cx - 12, cy, 20, -0.9), { g: "leaf" }),
         R(leafPretty(cx + 14, cy - 2, 20, 0.8), { g: "leaf" }),
-        R(Cc(cx, cy + 12, 12), { g: "berry" }),
-        R(Cc(cx + 16, cy + 18, 12), { g: "berry" }),
-        R(Cc(cx + 2, cy + 26, 12), { g: "berry" }),
+        R(Cc(cx, cy + 12, 10), { g: "berry" }),
+        R(Cc(cx + 14, cy + 18, 10), { g: "berry" }),
+        R(Cc(cx + 2, cy + 26, 10), { g: "berry" }),
     ];
 }
 function perch(y) {
     return smooth([
-        [-4, y], [70, y - 12], [150, y + 2], [230, y - 10], [310, y + 2], [404, y - 6],
-        [404, y + 16], [300, y + 14], [210, y + 22], [120, y + 12], [20, y + 18], [-4, y + 14],
+        [-4, y], [70, y - 10], [150, y + 2], [230, y - 8], [310, y + 2], [404, y - 6],
+        [404, y + 14], [300, y + 16], [210, y + 20], [120, y + 14], [20, y + 16], [-4, y + 12],
     ], 0.12);
+}
+function flakeShape(cx, cy, r) {
+    const pts = [];
+    for (let i = 0; i < 12; i++) {
+        const a = -Math.PI / 2 + (i * Math.PI) / 6;
+        const rad = i % 2 === 0 ? r : r * 0.42;
+        pts.push([cx + Math.cos(a) * rad, cy + Math.sin(a) * rad]);
+    }
+    return smooth(pts, 0.12);
+}
+function pineShape(cx, top, bot, w) {
+    const h = bot - top;
+    return smooth([
+        [cx, top, 1],
+        [cx + w * 0.38, top + h * 0.28],
+        [cx + w * 0.22, top + h * 0.3],
+        [cx + w * 0.58, top + h * 0.58],
+        [cx + w * 0.34, top + h * 0.6],
+        [cx + w * 0.72, bot],
+        [cx - w * 0.72, bot],
+        [cx - w * 0.34, top + h * 0.6],
+        [cx - w * 0.58, top + h * 0.58],
+        [cx - w * 0.22, top + h * 0.3],
+        [cx - w * 0.38, top + h * 0.28],
+    ], 0.08);
 }
 function prettyScene(kind, opt) {
     opt = opt || {};
@@ -567,11 +649,11 @@ function prettyScene(kind, opt) {
     const flip = !!opt.flip;
     if (kind === "night") {
         const mx = flip ? 328 : 62;
-        o.push(R(Cc(mx, 54, 26), { g: "moon" }));
-        o.push(R(Cc(mx - 8, 48, 11), { g: "crater" }));
+        o.push(R(Cc(mx, 54, 24), { g: "moon" }));
+        o.push(R(Cc(mx - 7, 48, 9), { g: "crater" }));
         o.push(R(fluffyCloud(flip ? 180 : 168, 46, 32), { g: "cloud" }));
-        o.push(R(softStar(flip ? 64 : 332, 40, 15), { g: "star" }));
-        o.push(R(softStar(flip ? 40 : 294, 86, 12), { g: "star" }));
+        o.push(R(softStar(flip ? 64 : 332, 40, 14), { g: "star" }));
+        o.push(R(softStar(flip ? 40 : 294, 86, 11), { g: "star" }));
     } else {
         o.push(...sunPretty(flip ? 64 : 338, 50));
         o.push(R(fluffyCloud(flip ? 292 : 74, 48, 36), { g: "cloud" }));
@@ -581,8 +663,8 @@ function prettyScene(kind, opt) {
         o.push(R(grassyHill(318), { g: "sand" }));
         o.push(R(leafPretty(36, 286, 24, -0.5), { g: "weed" }));
         o.push(R(leafPretty(362, 292, 22, 0.7), { g: "weed" }));
-        o.push(R(Cc(44, 112, 12), { g: "bub" }));
-        o.push(R(Cc(352, 118, 13), { g: "bub" }));
+        o.push(R(Cc(44, 112, 11), { g: "bub" }));
+        o.push(R(Cc(352, 118, 12), { g: "bub" }));
     } else if (kind === "pond") {
         o.push(R(grassyHill(248), { g: "bank" }));
         o.push(R(waterPath(308), { g: "water" }));
@@ -593,15 +675,15 @@ function prettyScene(kind, opt) {
     } else if (kind === "snow" || kind === "ice") {
         o.push(R(grassyHill(300), { g: "snow" }));
         if (kind === "snow") o.push(...hollyAt(flip ? 336 : 52, 268));
-        o.push(R(Cc(flip ? 210 : 150, 40, 11), { g: "flake" }));
-        o.push(R(Cc(flip ? 260 : 100, 96, 12), { g: "flake" }));
+        o.push(R(flakeShape(flip ? 210 : 150, 40, 12), { g: "flake" }));
+        o.push(R(flakeShape(flip ? 260 : 100, 96, 13), { g: "flake" }));
     } else if (kind === "night") {
         o.push(R(grassyHill(308), { g: "ground" }));
         o.push(R(leafPretty(36, 286, 18, -0.5), { g: "leaf" }));
         o.push(...flowerAt(40, 332, 14));
     } else if (kind === "beach") {
         o.push(R(grassyHill(304), { g: "sand" }));
-        o.push(R(softStar(46, 332, 14), { g: "star" }));
+        o.push(R(softStar(46, 332, 13), { g: "star" }));
         o.push(R(leafPretty(358, 278, 18, 0.5), { g: "leaf" }));
         o.push(R(bladePretty(34, 312, 30, -6), { g: "grass" }));
     } else {
@@ -610,8 +692,8 @@ function prettyScene(kind, opt) {
         o.push(R(bladePretty(56, 340, 32, 6), { g: "grass" }));
         o.push(R(bladePretty(342, 334, 38, 7), { g: "grass" }));
         o.push(R(bladePretty(370, 342, 30, -5), { g: "grass" }));
-        o.push(...flowerAt(46, 308, 18));
-        o.push(...flowerAt(356, 316, 17));
+        o.push(...flowerAt(46, 308, 17));
+        o.push(...flowerAt(356, 316, 16));
         o.push(R(leafPretty(26, 262, 16, -0.7), { g: "leaf" }));
         o.push(R(leafPretty(376, 258, 16, 0.8), { g: "leaf" }));
     }
@@ -621,7 +703,7 @@ function lashLine(cx, y, dx, er, sleepy, sides) {
     let d = "";
     for (const s of sides) {
         const ex = cx + s * dx;
-        d += `M${fx(ex - er * 0.45)} ${fx(y - er * 0.9)}Q${fx(ex)} ${fx(y - er * 1.18)} ${fx(ex + er * 0.5)} ${fx(y - er * 0.86)}`;
+        d += `M${fx(ex - er * 0.5)} ${fx(y - er * 0.85)}Q${fx(ex)} ${fx(y - er * 1.12)} ${fx(ex + er * 0.52)} ${fx(y - er * 0.82)}`;
         if (sleepy)
             d += `M${fx(ex - er * 0.6)} ${fx(y + er * 0.08)}Q${fx(ex)} ${fx(y + er * 0.42)} ${fx(ex + er * 0.6)} ${fx(y + er * 0.08)}`;
     }
@@ -631,37 +713,37 @@ function whiskers(cx, cy, len, side) {
     let d = "";
     const list = side ? [side] : [-1, 1];
     for (const s of list) {
-        d += `M${fx(cx + s * 22)} ${fx(cy - 6)}Q${fx(cx + s * len * 0.55)} ${fx(cy - 16)} ${fx(cx + s * len)} ${fx(cy - 8)}`;
-        d += `M${fx(cx + s * 22)} ${fx(cy + 1)}Q${fx(cx + s * len * 0.6)} ${fx(cy)} ${fx(cx + s * len)} ${fx(cy + 6)}`;
-        d += `M${fx(cx + s * 20)} ${fx(cy + 7)}Q${fx(cx + s * len * 0.5)} ${fx(cy + 10)} ${fx(cx + s * len * 0.78)} ${fx(cy + 12)}`;
+        d += `M${fx(cx + s * 18)} ${fx(cy - 5)}Q${fx(cx + s * len * 0.55)} ${fx(cy - 14)} ${fx(cx + s * len)} ${fx(cy - 7)}`;
+        d += `M${fx(cx + s * 18)} ${fx(cy + 1)}Q${fx(cx + s * len * 0.6)} ${fx(cy)} ${fx(cx + s * len)} ${fx(cy + 5)}`;
+        d += `M${fx(cx + s * 16)} ${fx(cy + 6)}Q${fx(cx + s * len * 0.5)} ${fx(cy + 9)} ${fx(cx + s * len * 0.78)} ${fx(cy + 11)}`;
     }
     return d;
 }
 function kawaiiFace(opt) {
     const y = opt.ey ?? 184;
-    const dx = opt.dx ?? 34;
-    const er = opt.er ?? 28;
+    const dx = opt.dx ?? 28;
+    const er = Math.min(opt.er ?? 12.5, 12.5);
     const cx = opt.cx ?? 200;
     const mouth = opt.mouth ?? "w";
     const sides = opt.eyes === 1 ? [opt.side || 1] : [-1, 1];
-    const hr = Math.min(14, Math.max(11, er * 0.34));
-    const hr2 = Math.max(9, Math.min(11, er * 0.28));
+    const hr = Math.min(6.5, Math.max(4.5, er * 0.32));
+    const hr2 = Math.max(3.4, Math.min(5, er * 0.24));
     const o = [];
     for (const s of sides) {
         const ex = cx + s * dx;
-        o.push(R(E(ex + s * er * 1.05, y + er * 0.95, Math.max(18, er * 0.52), Math.max(13, er * 0.34)), { g: "blush" }));
-        o.push(R(E(ex, y, er * 0.92, er), { base: "ink", g: "eye" }));
+        o.push(R(E(ex + s * er * 1.15, y + er * 1.05, Math.max(12, er * 0.7), Math.max(8, er * 0.42)), { g: "blush" }));
+        o.push(R(E(ex, y, er * 0.78, er * 0.92), { base: "ink", g: "eye" }));
         if (opt.sleepy)
-            o.push(R(E(ex, y - er * 0.08, er * 0.98, er * 0.42), { g: "lid" }));
-        const hy = opt.sleepy ? y + er * 0.22 : y - er * 0.22;
-        o.push(R(Cc(ex + er * 0.16, hy, hr), { base: "white", g: "hl" }));
+            o.push(R(E(ex, y - er * 0.08, er * 0.86, er * 0.38), { g: "lid" }));
+        const hy = opt.sleepy ? y + er * 0.18 : y - er * 0.22;
+        o.push(R(Cc(ex + er * 0.18, hy, hr), { base: "white", g: "hl" }));
         if (!opt.sleepy)
-            o.push(R(Cc(ex - er * 0.3, y + er * 0.3, hr2), { base: "white", g: "hl2" }));
+            o.push(R(Cc(ex - er * 0.28, y + er * 0.28, hr2), { base: "white", g: "hl2" }));
     }
     o.push(L(lashLine(cx, y, dx, er, !!opt.sleepy, sides)));
     if (opt.nose) {
         const nx = cx + (opt.noseX || 0);
-        const ny = opt.noseY != null ? opt.noseY : y + er * 0.95;
+        const ny = opt.noseY != null ? opt.noseY : y + er * 1.05;
         const s = opt.nose;
         const d = opt.noseShape === "tri"
             ? smooth([[nx, ny + s * 0.7, 1], [nx - s, ny - s * 0.2], [nx + s, ny - s * 0.2]], 0.12)
@@ -670,80 +752,80 @@ function kawaiiFace(opt) {
     }
     if (mouth !== "none") {
         const mx = cx + (opt.mouthX || 0);
-        const my = opt.my != null ? opt.my : y + er * 1.28;
-        const w = opt.mw || 13;
+        const my = opt.my != null ? opt.my : y + er * 1.42;
+        const w = opt.mw || 12;
         const d = mouth === "u" ? uMouth(mx, my, w) : mouth === "w" ? omegaMouth(mx, my, w) : smileMouth(mx, my, w);
         o.push(R(d, { g: "mouth" }));
         if (opt.tongue)
-            o.push(R(E(mx, my + w * 0.85, Math.max(13, w * 0.65), Math.max(11, w * 0.5)), { g: "tongue" }));
+            o.push(R(E(mx, my + w * 0.85, Math.max(12, w * 0.62), Math.max(10, w * 0.48)), { g: "tongue" }));
     }
     if (opt.whisker)
-        o.push(L(whiskers(cx + (opt.whiskerX || 0), opt.wy != null ? opt.wy : y + er * 0.82, opt.whisker, opt.eyes === 1 ? (opt.side || 1) : 0)));
+        o.push(L(whiskers(cx + (opt.whiskerX || 0), opt.wy != null ? opt.wy : y + er * 0.95, opt.whisker, opt.eyes === 1 ? (opt.side || 1) : 0)));
     return o;
 }
 function faceOn(o, opt) {
     const face = opt.face || {};
     const cy = opt.cy ?? 176;
-    const er = face.er || 32;
-    const ey = face.ey != null ? face.ey : cy + 20;
+    const er = Math.min(face.er || 15, 15);
+    const ey = face.ey != null ? face.ey : cy + 8;
     o.push(...kawaiiFace(Object.assign({
         cx: opt.cx ?? 200,
         ey: ey,
-        dx: 36,
-        er: 32,
+        dx: 26,
+        er: 12.5,
         mouth: "w",
         mw: 11,
-        nose: 8,
+        nose: 7,
         noseShape: "tri",
-        noseY: ey + Math.round(er * 0.92),
-        my: ey + Math.round(er * 1.18),
+        noseY: ey + Math.round(er * 1.05),
+        my: ey + Math.round(er * 1.38),
     }, face)));
 }
 function bellyAt(opt) {
     const cx = opt.cx ?? 200;
-    const cy = (opt.cy ?? 176) + 34;
+    const cy = (opt.cy ?? 176) + 52;
     return smooth([
-        [cx, cy - 14],
-        [cx + 24, cy],
-        [cx + 18, cy + 16],
-        [cx, cy + 22],
-        [cx - 18, cy + 16],
-        [cx - 24, cy],
+        [cx, cy - 18],
+        [cx + 24, cy - 2],
+        [cx + 20, cy + 20],
+        [cx, cy + 28],
+        [cx - 20, cy + 20],
+        [cx - 24, cy - 2],
     ], 0.18);
 }
 function curlTail(cx, cy, side) {
     const s = side || 1;
     return ribbon([
-        [cx + s * 28, cy + 36],
-        [cx + s * 62, cy + 70],
-        [cx + s * 98, cy + 46],
-        [cx + s * 92, cy + 12],
-        [cx + s * 66, cy + 4],
-    ], 14, 10);
+        [cx + s * 36, cy + 48],
+        [cx + s * 72, cy + 78],
+        [cx + s * 104, cy + 52],
+        [cx + s * 96, cy + 18],
+        [cx + s * 68, cy + 10],
+    ], 12, 8);
 }
 function bowAt(x, y) {
     return [
         R(`M${x} ${y}C${x - 14} ${y - 20} ${x - 32} ${y - 10} ${x - 26} ${y + 2}C${x - 32} ${y + 14} ${x - 12} ${y + 22} ${x} ${y}Z`, { g: "bow" }),
         R(`M${x} ${y}C${x + 14} ${y - 20} ${x + 32} ${y - 10} ${x + 26} ${y + 2}C${x + 32} ${y + 14} ${x + 12} ${y + 22} ${x} ${y}Z`, { g: "bow" }),
-        R(Cc(x, y, 9), { g: "knot" }),
+        R(Cc(x, y, 8), { g: "knot" }),
     ];
 }
 function scarfOn(y) {
     return [
         R(smooth([
-            [124, y], [200, y - 16], [276, y], [268, y + 22], [200, y + 12], [132, y + 22],
+            [128, y], [200, y - 14], [272, y], [264, y + 20], [200, y + 12], [136, y + 20],
         ], 0.16), { g: "scarf" }),
-        R(ribbon([[248, y + 14], [276, y + 58], [258, y + 84]], 12, 10), { g: "scarf" }),
+        R(ribbon([[248, y + 12], [274, y + 54], [256, y + 80]], 11, 9), { g: "scarf" }),
     ];
 }
 function mitten(cx, cy, side) {
     const s = side || -1;
     return smooth([
         [cx, cy + 8],
-        [cx + s * 8, cy - 22],
-        [cx + s * 26, cy - 34],
-        [cx + s * 36, cy - 14],
-        [cx + s * 24, cy + 10],
+        [cx + s * 8, cy - 20],
+        [cx + s * 24, cy - 30],
+        [cx + s * 34, cy - 12],
+        [cx + s * 22, cy + 10],
         [cx + s * 8, cy + 14],
     ], 0.16);
 }
@@ -758,367 +840,579 @@ function putBody(o, opt) {
     }
     (opt.marks || []).forEach((part) => o.push(part));
 }
-const CAT = { earH: 24, earW: 0.2, spread: 0.4, earPower: 0.5, side: 86, top: 98, bot: 96, paw: 9, cheek: 14 };
-const BUN = { earH: 88, earW: 0.15, spread: 0.2, earPower: 0.85, side: 80, top: 92, bot: 108, paw: 8, cheek: 14 };
-const BEAR = { earH: 22, earW: 0.52, spread: 0.68, earPower: 2.6, side: 90, top: 96, bot: 96, paw: 11, cheek: 12 };
-const FOX = { earH: 36, earW: 0.15, spread: 0.32, earPower: 0.45, side: 78, top: 92, bot: 90, paw: 8, cheek: 12 };
+const CAT = { earH: 28, earW: 0.22, spread: 0.4, side: 68, top: 62, bot: 112, paw: 8 };
+const BUN = { earH: 78, earW: 0.22, spread: 0.22, side: 62, top: 56, bot: 114, paw: 7 };
+const BEAR = { earH: 16, earW: 0.4, spread: 0.62, side: 72, top: 62, bot: 110, paw: 9 };
+const FOX = { earH: 38, earW: 0.18, spread: 0.34, side: 64, top: 58, bot: 108, paw: 7 };
+function catBody() {
+    return sitBody([
+        [200, 148], [176, 140], [150, 136, 1],
+        [140, 112], [132, 90, 1], [162, 112], [184, 134, 1],
+        [158, 158], [136, 182], [126, 212], [130, 246],
+        [150, 274], [176, 290], [200, 296], [224, 290],
+        [250, 274], [270, 246], [274, 212], [264, 182],
+        [242, 160], [216, 134, 1], [238, 112], [268, 90, 1],
+        [260, 112], [250, 136, 1], [224, 140],
+    ]);
+}
 function cat() {
     const o = prettyScene("meadow");
-    const opt = Object.assign({ cy: 176 }, CAT);
+    const opt = Object.assign({ cy: 168, bodyPath: catBody(), earPos: { dx: 42, y: 126, len: 14, wid: 7, rot: -1.85 } }, CAT);
     o.push(R(curlTail(200, 176, 1), { g: "tail" }));
     putBody(o, opt);
-    o.push(R(mitten(108, 196, -1), { g: "paw" }));
-    o.push(R(ribbon([[164, 248], [152, 278]], 8, 7), { g: "stripe" }));
-    o.push(R(ribbon([[236, 252], [248, 282]], 8, 7), { g: "stripe" }));
-    faceOn(o, { face: { whisker: 40, nose: 8, noseShape: "tri" } });
-    o.push(...bowAt(268, 108));
+    o.push(R(mitten(118, 214, -1), { g: "paw" }));
+    o.push(R(ribbon([[168, 248], [156, 278]], 7, 6), { g: "stripe" }));
+    o.push(R(ribbon([[232, 252], [244, 282]], 7, 6), { g: "stripe" }));
+    faceOn(o, { cy: 168, face: { whisker: 36, nose: 7, noseShape: "tri", ey: 162, dx: 24 } });
+    o.push(...bowAt(108, 158));
     return o;
+}
+function bunnyBody() {
+    return sitBody([
+        [162, 74, 1], [150, 100], [144, 128, 1], [132, 156],
+        [120, 184], [116, 218], [128, 252], [160, 278],
+        [200, 286], [240, 278], [272, 252], [284, 218],
+        [280, 184], [268, 156], [256, 128, 1], [250, 100],
+        [238, 74, 1], [220, 104], [214, 126, 1], [200, 140], [186, 126, 1], [180, 104],
+    ]);
 }
 function bunny() {
     const o = prettyScene("meadow", { flip: true });
-    const opt = Object.assign({ cy: 186 }, BUN);
+    const opt = Object.assign({ cy: 178, bodyPath: bunnyBody(), earPos: { dx: 34, y: 112, len: 16, wid: 6, rot: -1.62 } }, BUN);
     o.push(R(smooth([
-        [262, 230], [292, 214], [312, 236], [286, 258], [258, 246],
+        [258, 236], [286, 220], [304, 242], [280, 262], [254, 250],
     ], 0.16), { g: "tail" }));
     putBody(o, opt);
     o.push(...flowerAt(92, 248, 16));
-    faceOn(o, { cy: 186, face: { whisker: 36, nose: 8, noseShape: "tri" } });
-    o.push(...bowAt(248, 86));
+    faceOn(o, { cy: 178, face: { whisker: 32, nose: 7, noseShape: "tri", ey: 172, dx: 22 } });
+    o.push(...bowAt(228, 118));
     return o;
+}
+function bearBody() {
+    return sitBody([
+        [200, 112], [164, 104], [138, 124], [126, 154],
+        [122, 184], [136, 206],
+        [112, 228], [104, 262], [118, 292],
+        [112, 316], [136, 328], [164, 318], [172, 292],
+        [200, 286],
+        [228, 292], [236, 318], [264, 328], [288, 316],
+        [282, 292], [296, 262], [288, 228],
+        [264, 206], [278, 184], [274, 154], [262, 124], [236, 104],
+    ]);
 }
 function bear() {
     const o = prettyScene("meadow");
-    const opt = Object.assign({ cy: 178, belly: false, earH: 0 }, BEAR);
-    o.push(R(roundEar(148, 76, 24), { g: "ear" }));
-    o.push(R(roundEar(252, 76, 24), { g: "ear" }));
+    const opt = Object.assign({ cy: 172, belly: false, bodyPath: bearBody() }, BEAR, { earH: 0 });
+    o.push(R(roundEar(142, 118, 20), { g: "ear" }));
+    o.push(R(roundEar(258, 118, 20), { g: "ear" }));
     putBody(o, opt);
+    o.push(R(roundEar(142, 120, 10), { g: "ear" }));
+    o.push(R(roundEar(258, 120, 10), { g: "ear" }));
     o.push(R(smooth([
-        [200, 214], [232, 222], [236, 252], [200, 262], [164, 252], [168, 222],
+        [200, 198], [228, 206], [230, 232], [200, 242], [170, 232], [172, 206],
     ], 0.16), { g: "muzzle" }));
     o.push(R(smooth([
         [300, 286, 1], [318, 304], [312, 328], [300, 336], [288, 328], [282, 304],
     ], 0.16), { g: "berry" }));
     o.push(R(leafPretty(290, 286, 12, -0.7), { g: "calyx" }));
     o.push(R(leafPretty(310, 284, 12, 0.6), { g: "calyx" }));
-    faceOn(o, { cy: 178, face: { nose: 9, noseShape: "wide", mouth: "smile", mw: 12, whisker: 0 } });
+    faceOn(o, { cy: 172, face: { nose: 8, noseShape: "wide", mouth: "smile", mw: 12, whisker: 0, ey: 168, dx: 24 } });
     return o;
+}
+function foxBody() {
+    return sitBody([
+        [200, 150], [176, 142], [148, 138, 1],
+        [136, 112], [128, 86, 1], [160, 110], [186, 136, 1],
+        [156, 160], [134, 188], [124, 218], [128, 252],
+        [150, 278], [176, 294], [200, 300], [224, 294],
+        [250, 278], [272, 252], [276, 218], [266, 188],
+        [244, 162], [214, 136, 1], [240, 110], [272, 86, 1],
+        [264, 112], [252, 138, 1], [224, 142],
+    ]);
 }
 function fox() {
     const o = prettyScene("meadow", { flip: true });
-    const opt = Object.assign({ cy: 180 }, FOX);
+    const opt = Object.assign({ cy: 172, bodyPath: foxBody(), earPos: { dx: 40, y: 128, len: 14, wid: 7, rot: -1.85 } }, FOX);
     o.push(R(ribbon([
-        [220, 262], [275, 292], [328, 276], [348, 246],
-    ], 24, 18), { g: "tail" }));
+        [226, 246], [278, 286], [332, 268], [358, 228], [340, 206],
+    ], 26, 16), { g: "tail" }));
     o.push(R(smooth([
-        [338, 238], [362, 234], [364, 258], [336, 262],
+        [340, 218], [364, 214], [366, 238], [338, 242],
     ], 0.16), { g: "tip" }));
     putBody(o, opt);
     o.push(R(smooth([
-        [200, 210], [236, 224], [228, 262], [176, 250], [178, 222],
+        [200, 214], [226, 226], [218, 256], [182, 250], [176, 224],
     ], 0.16), { g: "belly" }));
-    faceOn(o, { cy: 180, face: { whisker: 36, nose: 8, noseShape: "tri" } });
+    faceOn(o, { cy: 172, face: { whisker: 32, nose: 7, noseShape: "tri", ey: 166, dx: 22 } });
     return o;
+}
+function puppyBody() {
+    return sitBody([
+        [200, 114], [168, 104], [144, 122], [130, 152],
+        [124, 182], [138, 204],
+        [114, 226], [106, 260], [120, 290],
+        [114, 316], [138, 328], [166, 318], [174, 292],
+        [200, 286],
+        [226, 292], [234, 318], [262, 328], [286, 316],
+        [280, 290], [294, 260], [286, 226],
+        [262, 204], [276, 182], [270, 152], [256, 122], [232, 104],
+    ]);
 }
 function puppy() {
     const o = prettyScene("meadow");
-    const opt = { cy: 180, side: 82, top: 94, bot: 96, earH: 0, paw: 9, cheek: 14 };
+    const opt = { cy: 172, side: 68, top: 62, bot: 110, earH: 0, paw: 8, bodyPath: puppyBody() };
     o.push(R(smooth([
-        [132, 150], [96, 156], [78, 200], [96, 248], [132, 220], [146, 176],
+        [138, 142], [104, 150], [90, 196], [108, 238], [140, 214], [150, 168],
     ], 0.16), { g: "ear" }));
     o.push(R(smooth([
-        [268, 150], [304, 156], [322, 200], [304, 248], [268, 220], [254, 176],
+        [262, 142], [296, 150], [310, 196], [292, 238], [260, 214], [250, 168],
     ], 0.16), { g: "ear" }));
     putBody(o, opt);
-    o.push(R(ribbon([[248, 250], [300, 270], [328, 230], [310, 200]], 12, 10), { g: "tail" }));
+    o.push(R(ribbon([[246, 246], [296, 262], [322, 226], [304, 198]], 11, 8), { g: "tail" }));
     o.push(R(smooth([
-        [156, 236], [200, 224], [244, 236], [236, 252], [164, 252],
+        [158, 228], [200, 216], [242, 228], [234, 244], [166, 244],
     ], 0.14), { g: "collar" }));
-    o.push(R(Cc(200, 258, 11), { g: "tag" }));
-    faceOn(o, { cy: 180, face: { mouth: "smile", tongue: true, mw: 12, whisker: 32, nose: 8, noseShape: "wide" } });
+    o.push(R(Cc(200, 250, 10), { g: "tag" }));
+    faceOn(o, { cy: 172, face: { mouth: "smile", tongue: true, mw: 12, whisker: 28, nose: 8, noseShape: "wide", ey: 166, dx: 24 } });
     return o;
+}
+function pandaBody() {
+    return sitBody([
+        [200, 122], [166, 112], [140, 132], [126, 162],
+        [118, 200], [124, 238], [150, 268], [200, 280],
+        [250, 268], [276, 238], [282, 200], [274, 162],
+        [260, 132], [234, 112],
+    ]);
 }
 function panda() {
     const o = prettyScene("forest");
-    const opt = { cy: 184, side: 78, top: 90, bot: 96, earH: 0, paw: 10, cheek: 8 };
-    o.push(R(roundEar(112, 96, 28), { g: "ear" }));
-    o.push(R(roundEar(288, 96, 28), { g: "ear" }));
+    const opt = { cy: 176, side: 70, top: 62, bot: 110, earH: 0, paw: 8, bodyPath: pandaBody() };
+    o.push(R(roundEar(142, 116, 22), { g: "ear" }));
+    o.push(R(roundEar(258, 116, 22), { g: "ear" }));
     putBody(o, opt);
     o.push(R(smooth([
-        [126, 236], [104, 250], [108, 304], [140, 312], [152, 270], [150, 240],
+        [132, 230], [112, 246], [116, 296], [146, 304], [156, 264], [154, 234],
     ], 0.16), { g: "limb" }));
     o.push(R(smooth([
-        [274, 236], [296, 250], [292, 304], [260, 312], [248, 270], [250, 240],
+        [268, 230], [288, 246], [284, 296], [254, 304], [244, 264], [246, 234],
     ], 0.16), { g: "limb" }));
     o.push(R(smooth([
-        [150, 164], [186, 150], [198, 198], [164, 214], [132, 190],
+        [154, 160], [186, 148], [196, 188], [166, 202], [138, 182],
     ], 0.16), { g: "patch" }));
     o.push(R(smooth([
-        [250, 164], [214, 150], [202, 198], [236, 214], [268, 190],
+        [246, 160], [214, 148], [204, 188], [234, 202], [262, 182],
     ], 0.16), { g: "patch" }));
     o.push(R(limbBamboo(336, 150, 250), { g: "bamboo" }));
     o.push(R(leafPretty(352, 168, 18, 0.9), { g: "leaf" }));
     o.push(R(leafPretty(318, 196, 16, 2.4), { g: "leaf" }));
-    faceOn(o, { cy: 184, face: { ey: 186, er: 18, dx: 32, nose: 11, noseShape: "wide", mouth: "smile", my: 230, noseY: 208 } });
+    faceOn(o, { cy: 176, face: { ey: 172, er: 14, dx: 26, nose: 9, noseShape: "wide", mouth: "smile", my: 214, noseY: 196 } });
     return o;
 }
 function roundEar(cx, cy, s) {
     const pts = [];
-    for (let i = 0; i < 8; i++) {
-        const a = -Math.PI / 2 + (i * TAU) / 8;
-        pts.push([cx + Math.cos(a) * s, cy + Math.sin(a) * s * 0.92]);
+    for (let i = 0; i < 10; i++) {
+        const a = -Math.PI / 2 + (i * TAU) / 10;
+        pts.push([cx + Math.cos(a) * s, cy + Math.sin(a) * s * 0.94]);
     }
     return smooth(pts, 0.12);
 }
 function limbBamboo(x, y, h) {
     return smooth([
-        [x - 9, y], [x + 9, y], [x + 10, y + h], [x - 10, y + h],
+        [x - 8, y], [x + 8, y], [x + 9, y + h], [x - 9, y + h],
     ], 0.08);
+}
+function hamsterBody() {
+    return sitBody([
+        [200, 116], [168, 108], [146, 96], [132, 114], [140, 136],
+        [118, 158], [112, 186], [128, 208],
+        [104, 230], [98, 264], [112, 292],
+        [108, 316], [132, 328], [160, 318], [168, 292],
+        [200, 286],
+        [232, 292], [240, 318], [268, 328], [292, 316],
+        [288, 292], [302, 264], [296, 230],
+        [272, 208], [288, 186], [282, 158], [260, 136],
+        [268, 114], [254, 96], [232, 108],
+    ]);
 }
 function hamster() {
     const o = prettyScene("meadow");
-    const opt = { cy: 190, side: 86, top: 90, bot: 86, earH: 12, earW: 0.3, spread: 0.52, earPower: 1.8, paw: 8, cheek: 16 };
+    const opt = { cy: 182, side: 70, top: 60, bot: 104, earH: 22, earW: 0.3, spread: 0.5, paw: 7, earRound: true, bodyPath: hamsterBody(), earPos: { dx: 48, y: 122, len: 12, wid: 8, rot: -1.2 } };
     putBody(o, opt);
-    o.push(R(smooth([[158, 200], [132, 196], [128, 220], [156, 228], [170, 214]], 0.16), { g: "pouch" }));
-    o.push(R(smooth([[242, 200], [268, 196], [272, 220], [244, 228], [230, 214]], 0.16), { g: "pouch" }));
+    o.push(R(smooth([[162, 196], [138, 192], [134, 214], [160, 222], [172, 208]], 0.16), { g: "pouch" }));
+    o.push(R(smooth([[238, 196], [262, 192], [266, 214], [240, 222], [228, 208]], 0.16), { g: "pouch" }));
     o.push(R(feather(318, 292, 18, 10, 0.3), { g: "seed" }));
     o.push(...zee(40, 130, 32));
-    faceOn(o, { cy: 190, face: { sleepy: true, mouth: "w", mw: 11, nose: 8, whisker: 28, er: 26 } });
+    faceOn(o, { cy: 182, face: { sleepy: true, mouth: "w", mw: 11, nose: 7, whisker: 26, er: 15, ey: 176, dx: 22 } });
     return o;
 }
 function redpanda() {
     const o = prettyScene("meadow", { flip: true });
-    const opt = Object.assign({ cy: 180 }, FOX, { earH: 40, spread: 0.38 });
-    o.push(R(ribbon([[230, 230], [290, 260], [336, 220], [324, 176]], 16, 13), { g: "tail" }));
-    o.push(R(ribbon([[268, 246], [300, 236]], 10, 9), { g: "stripe" }));
-    o.push(R(ribbon([[300, 214], [326, 198]], 10, 9), { g: "stripe" }));
+    const opt = Object.assign({ cy: 172, bodyPath: foxBody(), earPos: { dx: 40, y: 128, len: 14, wid: 7, rot: -1.85 } }, FOX, { earH: 34, spread: 0.38 });
+    o.push(R(ribbon([[230, 226], [288, 252], [332, 214], [320, 172]], 15, 12), { g: "tail" }));
+    o.push(R(ribbon([[266, 240], [298, 230]], 9, 8), { g: "stripe" }));
+    o.push(R(ribbon([[298, 208], [322, 192]], 9, 8), { g: "stripe" }));
     putBody(o, opt);
-    o.push(R(smooth([[158, 176], [188, 166], [194, 198], [160, 206], [144, 188]], 0.16), { g: "mask" }));
-    o.push(R(smooth([[242, 176], [212, 166], [206, 198], [240, 206], [256, 188]], 0.16), { g: "mask" }));
-    faceOn(o, { cy: 180, face: { whisker: 34, nose: 8 } });
+    o.push(R(smooth([[160, 168], [188, 160], [192, 188], [162, 196], [148, 180]], 0.16), { g: "mask" }));
+    o.push(R(smooth([[240, 168], [212, 160], [208, 188], [238, 196], [252, 180]], 0.16), { g: "mask" }));
+    faceOn(o, { cy: 172, face: { whisker: 30, nose: 7, ey: 166, dx: 22 } });
     return o;
 }
 function koala() {
     const o = prettyScene("meadow");
-    const opt = { cy: 184, side: 76, top: 90, bot: 88, earH: 0, paw: 9, cheek: 12 };
-    o.push(R(roundEar(108, 140, 40), { g: "ear" }));
-    o.push(R(roundEar(292, 140, 40), { g: "ear" }));
+    const opt = {
+        cy: 176, side: 68, top: 60, bot: 106, earH: 0, paw: 8,
+        bodyPath: sitBody([
+            [200, 114], [166, 106], [142, 126], [130, 156],
+            [126, 186], [140, 208],
+            [114, 230], [106, 264], [120, 294],
+            [114, 318], [138, 330], [166, 320], [174, 294],
+            [200, 288],
+            [226, 294], [234, 320], [262, 330], [286, 318],
+            [280, 294], [294, 264], [286, 230],
+            [260, 208], [274, 186], [270, 156], [258, 126], [234, 106],
+        ]),
+    };
+    o.push(R(roundEar(112, 142, 34), { g: "ear" }));
+    o.push(R(roundEar(288, 142, 34), { g: "ear" }));
     o.push(R(smooth([[360, 150], [382, 144], [390, 230], [366, 240], [348, 214], [346, 162]], 0.16), { g: "trunk" }));
     o.push(R(leafPretty(340, 168, 18, -1.2), { g: "leaf" }));
     o.push(R(leafPretty(394, 176, 16, 0.9), { g: "leaf" }));
     o.push(R(leafPretty(378, 142, 14, -0.25), { g: "leaf" }));
     putBody(o, opt);
-    o.push(R(roundEar(106, 142, 20), { g: "inner" }));
-    o.push(R(roundEar(294, 142, 20), { g: "inner" }));
+    o.push(R(roundEar(112, 144, 16), { g: "inner" }));
+    o.push(R(roundEar(288, 144, 16), { g: "inner" }));
     o.push(R(smooth([
-        [200, 206], [230, 214], [228, 246], [200, 254], [172, 246], [170, 214],
+        [200, 196], [226, 204], [224, 232], [200, 240], [176, 232], [174, 204],
     ], 0.16), { g: "nose" }));
-    faceOn(o, { face: { nose: 0, mouth: "smile", my: 248, mw: 12, ey: 186, er: 24 } });
+    faceOn(o, { face: { nose: 0, mouth: "smile", my: 232, mw: 12, ey: 174, er: 15, dx: 24 } });
     return o;
 }
 function mouse() {
     const o = prettyScene("meadow");
-    const opt = { cy: 192, side: 64, top: 72, bot: 74, earH: 0, paw: 8, cheek: 12 };
-    o.push(R(roundEar(128, 158, 42), { g: "ear" }));
-    o.push(R(roundEar(272, 158, 42), { g: "ear" }));
-    o.push(R(ribbon([[236, 260], [300, 278], [346, 240], [332, 200]], 8, 6), { g: "tail" }));
+    const opt = {
+        cy: 186, side: 58, top: 54, bot: 94, earH: 0, paw: 7,
+        bodyPath: sitBody([
+            [200, 130], [174, 122], [154, 142], [146, 168],
+            [142, 196], [154, 216],
+            [128, 238], [120, 270], [132, 298],
+            [126, 318], [148, 330], [174, 320], [182, 296],
+            [200, 290],
+            [218, 296], [226, 320], [252, 330], [274, 318],
+            [268, 298], [280, 270], [272, 238],
+            [246, 216], [258, 196], [254, 168], [246, 142], [226, 122],
+        ]),
+    };
+    o.push(R(roundEar(132, 156, 34), { g: "ear" }));
+    o.push(R(roundEar(268, 156, 34), { g: "ear" }));
+    o.push(R(ribbon([[236, 268], [300, 286], [344, 250], [332, 210]], 7, 5), { g: "tail" }));
     putBody(o, opt);
-    o.push(R(roundEar(118, 158, 22), { g: "inner" }));
-    o.push(R(roundEar(282, 158, 22), { g: "inner" }));
+    o.push(R(roundEar(128, 156, 18), { g: "inner" }));
+    o.push(R(roundEar(272, 156, 18), { g: "inner" }));
     o.push(R(smooth([[330, 300], [312, 282], [324, 256], [356, 262], [362, 294], [344, 314]], 0.16), { g: "cheese" }));
-    o.push(R(Cc(332, 278, 11), { g: "hole" }));
-    o.push(R(Cc(348, 296, 11), { g: "hole" }));
-    faceOn(o, { cy: 192, face: { er: 26, dx: 24, whisker: 38, nose: 7, noseShape: "tri", mw: 10 } });
+    o.push(R(Cc(332, 278, 10), { g: "hole" }));
+    o.push(R(Cc(348, 296, 10), { g: "hole" }));
+    faceOn(o, { cy: 186, face: { er: 14, dx: 20, whisker: 34, nose: 6, noseShape: "tri", mw: 10, ey: 180 } });
     return o;
+}
+function pigletBody() {
+    return sitBody([
+        [200, 136], [170, 126], [150, 116],
+        [124, 98], [104, 112], [112, 136], [138, 144], [158, 128],
+        [140, 158], [128, 196], [124, 232], [136, 262],
+        [124, 292], [116, 316], [140, 328], [166, 318], [174, 294],
+        [200, 288],
+        [226, 294], [234, 318], [260, 328], [284, 316],
+        [276, 292], [264, 262], [276, 232], [272, 196], [260, 158], [242, 128],
+        [262, 144], [288, 136], [296, 112], [276, 98],
+        [250, 116], [230, 126],
+    ]);
 }
 function piglet() {
     const o = prettyScene("meadow");
-    const opt = { cy: 180, side: 84, top: 92, bot: 90, earH: 24, earW: 0.16, spread: 0.44, earPower: 0.4, paw: 8, cheek: 12 };
-    o.push(R(ribbon([[248, 230], [300, 214], [318, 242], [292, 258], [270, 240]], 9, 8), { g: "tail" }));
+    const opt = { cy: 174, side: 70, top: 62, bot: 108, earH: 20, earW: 0.2, spread: 0.46, paw: 7, bodyPath: pigletBody(), earPos: { dx: 50, y: 120, len: 16, wid: 9, rot: -1.85 } };
+    o.push(R(ribbon([[246, 226], [296, 210], [314, 238], [288, 254], [266, 236]], 8, 7), { g: "tail" }));
     putBody(o, opt);
     o.push(R(smooth([
-        [200, 214], [234, 222], [236, 252], [200, 260], [164, 252], [166, 222],
+        [200, 188], [228, 196], [230, 220], [200, 228], [170, 220], [172, 196],
     ], 0.14), { g: "snout" }));
-    o.push(R(E(186, 238, 9, 12), { g: "nostril" }));
-    o.push(R(E(214, 238, 9, 12), { g: "nostril" }));
-    faceOn(o, { face: { nose: 0, mouth: "none", ey: 186, er: 26 } });
+    o.push(R(E(188, 210, 7, 9), { g: "nostril" }));
+    o.push(R(E(212, 210, 7, 9), { g: "nostril" }));
+    faceOn(o, { face: { nose: 0, mouth: "none", ey: 172, er: 15, dx: 24 } });
     return o;
+}
+function deerBody() {
+    return sitBody([
+        [200, 124], [172, 114], [146, 92], [128, 112], [140, 148],
+        [124, 168], [116, 200], [120, 234], [132, 262],
+        [122, 292], [114, 316], [138, 328], [164, 318], [172, 294],
+        [200, 288],
+        [228, 294], [236, 318], [262, 328], [286, 316],
+        [278, 292], [268, 262], [280, 234], [284, 200],
+        [276, 168], [260, 148], [272, 112], [254, 92], [228, 114],
+    ]);
 }
 function deer() {
     const o = prettyScene("meadow");
-    const opt = { cy: 186, side: 70, top: 80, bot: 82, earH: 28, earW: 0.16, spread: 0.4, earPower: 0.65, paw: 7, cheek: 8 };
-    o.push(R(ribbon([[176, 128], [164, 96], [180, 74]], 9, 7), { g: "antler" }));
-    o.push(R(ribbon([[170, 104], [146, 96]], 8, 7), { g: "tine" }));
-    o.push(R(ribbon([[224, 128], [236, 96], [220, 74]], 9, 7), { g: "antler" }));
-    o.push(R(ribbon([[230, 104], [254, 96]], 8, 7), { g: "tine" }));
+    const opt = { cy: 178, side: 62, top: 58, bot: 106, earH: 30, earW: 0.16, spread: 0.58, paw: 6, bodyPath: deerBody(), earPos: { dx: 52, y: 118, len: 28, wid: 11, rot: -1.15 } };
+    o.push(R(ribbon([[174, 140], [166, 104], [158, 70], [154, 46]], 5.2, 2.4), { g: "antler" }));
+    o.push(R(ribbon([[164, 98], [142, 78], [136, 58]], 4.2, 2.2), { g: "tine" }));
+    o.push(R(ribbon([[226, 140], [234, 104], [242, 70], [246, 46]], 5.2, 2.4), { g: "antler" }));
+    o.push(R(ribbon([[236, 98], [258, 78], [264, 58]], 4.2, 2.2), { g: "tine" }));
     putBody(o, opt);
-    o.push(R(Cc(148, 258, 13), { g: "spot" }));
-    o.push(R(Cc(252, 258, 13), { g: "spot" }));
-    faceOn(o, { cy: 186, face: { er: 24, dx: 26, nose: 9, noseShape: "wide", mouth: "u", mw: 10 } });
+    o.push(R(Cc(154, 248, 11), { g: "spot" }));
+    o.push(R(Cc(246, 248, 11), { g: "spot" }));
+    faceOn(o, { cy: 178, face: { er: 14, dx: 22, nose: 8, noseShape: "wide", mouth: "u", mw: 10, ey: 172 } });
     return o;
+}
+function unicornBody() {
+    return sitBody([
+        [200, 148], [176, 140], [152, 136, 1],
+        [142, 114], [134, 94, 1], [164, 114], [184, 134, 1],
+        [156, 160], [138, 196], [132, 232], [144, 266],
+        [168, 288], [200, 296], [232, 288], [256, 266],
+        [268, 232], [262, 196], [244, 162], [216, 134, 1],
+        [236, 114], [266, 94, 1], [258, 114], [248, 136, 1],
+        [224, 140],
+    ]);
 }
 function unicorn() {
     const o = prettyScene("garden");
-    const opt = { cy: 186, side: 76, top: 88, bot: 86, earH: 26, earW: 0.12, spread: 0.28, earPower: 0.35, paw: 8, cheek: 10 };
+    const opt = { cy: 178, side: 66, top: 60, bot: 108, earH: 22, earW: 0.16, spread: 0.3, paw: 7, bodyPath: unicornBody(), earPos: { dx: 38, y: 128, len: 12, wid: 6, rot: -1.85 } };
     o.push(R(curlTail(200, 186, -1), { g: "tail" }));
     putBody(o, opt);
-    o.push(R(feather(118, 210, 24, 12, -2.6), { g: "mane" }));
-    o.push(R(feather(132, 168, 22, 11, -2.1), { g: "mane" }));
-    o.push(R(feather(150, 132, 20, 10, -1.7), { g: "mane" }));
-    o.push(R(ribbon([[200, 108], [196, 70], [206, 36]], 9, 6), { g: "horn" }));
-    o.push(R(ribbon([[192, 86], [208, 80]], 5, 5), { g: "band" }));
-    o.push(R(ribbon([[194, 64], [208, 58]], 5, 5), { g: "band" }));
-    faceOn(o, { cy: 186, face: { nose: 9, mouth: "smile", mw: 12 } });
-    o.push(...bowAt(236, 150));
+    o.push(R(feather(124, 206, 22, 10, -2.6), { g: "mane" }));
+    o.push(R(feather(136, 166, 20, 10, -2.1), { g: "mane" }));
+    o.push(R(feather(152, 132, 18, 9, -1.7), { g: "mane" }));
+    o.push(R(ribbon([[200, 118], [198, 92], [206, 68]], 8, 5), { g: "horn" }));
+    o.push(R(ribbon([[192, 100], [208, 94]], 4.5, 4.5), { g: "band" }));
+    o.push(R(ribbon([[194, 82], [208, 76]], 4.5, 4.5), { g: "band" }));
+    faceOn(o, { cy: 178, face: { nose: 8, mouth: "smile", mw: 12, ey: 172, dx: 22 } });
+    o.push(...bowAt(232, 148));
     return o;
 }
 function snowpuff() {
     const o = prettyScene("snow");
-    const opt = { cy: 190, side: 84, top: 88, bot: 90, earH: 0, paw: 8, cheek: 14 };
-    o.push(R(ribbon([[248, 268], [310, 286], [348, 250], [332, 220]], 18, 14), { g: "tail" }));
-    o.push(R(smooth([[334, 210], [356, 206], [358, 230], [332, 234]], 0.16), { g: "tip" }));
+    const opt = {
+        cy: 184, side: 68, top: 60, bot: 106, earH: 0, paw: 7,
+        bodyPath: sitBody([
+            [200, 132], [170, 122], [146, 140], [132, 170],
+            [124, 208], [130, 246], [154, 276], [200, 288],
+            [246, 276], [270, 246], [276, 208], [268, 170],
+            [254, 140], [230, 122],
+        ]),
+    };
+    o.push(R(ribbon([[246, 258], [306, 276], [344, 242], [328, 212]], 16, 12), { g: "tail" }));
+    o.push(R(smooth([[332, 204], [354, 200], [356, 224], [330, 228]], 0.16), { g: "tip" }));
     putBody(o, opt);
     o.push(R(smooth([
-        [132, 118], [200, 104], [268, 118], [260, 136], [200, 128], [140, 136],
+        [136, 122], [200, 108], [264, 122], [256, 138], [200, 130], [144, 138],
     ], 0.14), { g: "brim" }));
     o.push(R(smooth([
-        [168, 112], [176, 70], [200, 52], [224, 70], [232, 112], [200, 100],
+        [168, 116], [176, 76], [200, 58], [224, 76], [232, 116], [200, 104],
     ], 0.16), { g: "hat" }));
-    o.push(R(Cc(200, 48, 13), { g: "pom" }));
-    o.push(R(roundEar(136, 156, 16), { g: "ear" }));
-    o.push(R(roundEar(264, 156, 16), { g: "ear" }));
-    o.push(...scarfOn(236));
-    o.push(R(mitten(108, 200, -1), { g: "paw" }));
-    faceOn(o, { face: { whisker: 32, nose: 8, er: 28, ey: 204 } });
+    o.push(R(Cc(200, 52, 12), { g: "pom" }));
+    o.push(R(roundEar(140, 154, 15), { g: "ear" }));
+    o.push(R(roundEar(260, 154, 15), { g: "ear" }));
+    o.push(...scarfOn(232));
+    o.push(R(mitten(116, 208, -1), { g: "paw" }));
+    faceOn(o, { face: { whisker: 28, nose: 7, er: 15, ey: 188, dx: 24 } });
     return o;
+}
+function penguinBody() {
+    return smooth([
+        [200, 82], [232, 94], [252, 126], [260, 170], [258, 220],
+        [244, 262], [220, 290], [200, 298], [180, 290], [156, 262],
+        [142, 220], [140, 170], [148, 126], [168, 94],
+    ], 0.14);
+}
+function pebbleBody() {
+    return smooth([
+        [200, 108], [232, 118], [254, 146], [264, 186], [266, 230],
+        [258, 274], [236, 310], [200, 326], [164, 310], [142, 274],
+        [134, 230], [136, 186], [146, 146], [168, 118],
+    ], 0.16);
 }
 function penguin() {
     const o = prettyScene("ice", { flip: true });
-    const opt = { cy: 186, side: 72, top: 90, bot: 104, earH: 0, paw: 8, cheek: 8 };
-    o.push(R(feather(112, 230, 32, 16, -2.6), { g: "wing" }));
-    o.push(R(feather(288, 230, 32, 16, -0.5), { g: "wing" }));
+    const opt = { cy: 186, side: 62, top: 70, bot: 112, earH: 0, paw: 0, belly: true, bodyPath: penguinBody() };
+    o.push(R(smooth([
+        [148, 156], [128, 184], [124, 228], [138, 262], [156, 250], [160, 196], [156, 164],
+    ], 0.14), { g: "wing" }));
+    o.push(R(smooth([
+        [252, 156], [272, 184], [276, 228], [262, 262], [244, 250], [240, 196], [244, 164],
+    ], 0.14), { g: "wing" }));
     putBody(o, opt);
-    o.push(R(smooth([[200, 214, 1], [176, 228], [224, 228]], 0.12), { g: "beak" }));
-    o.push(...scarfOn(248));
-    faceOn(o, { face: { mouth: "none", nose: 0, er: 26, ey: 178 } });
+    o.push(R(smooth([[200, 196, 1], [180, 214], [220, 214]], 0.12), { g: "beak" }));
+    o.push(...scarfOn(240));
+    faceOn(o, { face: { mouth: "none", nose: 0, er: 14, ey: 168, dx: 22 } });
     return o;
+}
+function owlBody() {
+    return smooth([
+        [200, 94], [234, 106], [260, 138], [272, 178],
+        [266, 218], [246, 252], [200, 268], [154, 252],
+        [134, 218], [128, 178], [140, 138], [166, 106],
+    ], 0.15);
 }
 function owl() {
     const o = prettyScene("night");
     o.push(R(perch(300), { g: "branch" }));
-    const opt = { cy: 176, side: 82, top: 86, bot: 88, earH: 16, earW: 0.16, spread: 0.28, earPower: 0.55, paw: 6, cheek: 6 };
-    o.push(R(feather(108, 230, 40, 18, -2.5), { g: "wing" }));
-    o.push(R(feather(292, 230, 40, 18, -0.65), { g: "wing" }));
+    const opt = { cy: 176, side: 64, top: 78, bot: 96, earH: 34, earW: 0.18, spread: 0.34, paw: 0, bodyPath: owlBody(), earPos: { dx: 34, y: 96, len: 28, wid: 13, rot: -1.42 } };
+    o.push(R(smooth([
+        [140, 164], [114, 186], [108, 214], [118, 236], [112, 250], [132, 262], [150, 250], [160, 214], [152, 176],
+    ], 0.14), { g: "wing" }));
+    o.push(R(smooth([
+        [260, 164], [286, 186], [292, 214], [282, 236], [288, 250], [268, 262], [250, 250], [240, 214], [248, 176],
+    ], 0.14), { g: "wing" }));
     putBody(o, opt);
     o.push(R(smooth([
-        [200, 150], [246, 164], [236, 214], [200, 206], [164, 214], [154, 164],
+        [200, 142], [240, 154], [232, 198], [200, 192], [168, 198], [160, 154],
     ], 0.16), { g: "disc" }));
-    o.push(R(feather(168, 230, 22, 9, 1.3), { g: "feather" }));
-    o.push(R(feather(232, 230, 22, 9, 1.85), { g: "feather" }));
-    o.push(R(smooth([[200, 196, 1], [186, 214], [214, 214]], 0.1), { g: "beak" }));
-    faceOn(o, { face: { mouth: "none", nose: 0, er: 26, dx: 30, ey: 178 } });
+    o.push(R(feather(172, 224, 20, 8, 1.3), { g: "feather" }));
+    o.push(R(feather(228, 224, 20, 8, 1.85), { g: "feather" }));
+    o.push(R(smooth([[200, 186, 1], [188, 202], [212, 202]], 0.1), { g: "beak" }));
+    faceOn(o, { face: { mouth: "none", nose: 0, er: 14, dx: 24, ey: 168 } });
     return o;
+}
+function robinBody() {
+    return smooth([
+        [198, 128], [214, 108], [242, 104], [262, 122], [266, 148],
+        [252, 168], [268, 188], [272, 220], [250, 248], [210, 262],
+        [168, 250], [140, 220], [132, 184], [146, 152], [170, 134],
+    ], 0.12);
 }
 function robin() {
     const o = prettyScene("snow", { flip: true });
     o.push(R(perch(292), { g: "branch" }));
-    const opt = { cy: 176, side: 84, top: 98, bot: 88, earH: 0, paw: 0, cheek: 14, belly: false, cx: 188 };
-    o.push(R(feather(132, 210, 30, 12, 2.6), { g: "tail" }));
-    o.push(R(feather(138, 228, 26, 10, 2.2), { g: "tail" }));
+    const opt = { cy: 176, side: 64, top: 58, bot: 86, earH: 0, paw: 0, belly: false, cx: 188, bodyPath: robinBody() };
+    o.push(R(feather(124, 196, 34, 10, 2.85), { g: "tail" }));
+    o.push(R(feather(128, 220, 30, 9, 2.35), { g: "tail" }));
     putBody(o, Object.assign({}, opt, { tilt: 0 }));
-    o.push(R(feather(118, 214, 32, 14, -0.75), { g: "wing" }));
-    o.push(R(feather(126, 234, 24, 10, -0.2), { g: "feather" }));
     o.push(R(smooth([
-        [200, 196], [230, 188], [236, 230], [200, 246], [164, 230], [170, 188],
+        [156, 176], [128, 196], [136, 230], [168, 224], [174, 192],
+    ], 0.16), { g: "wing" }));
+    o.push(R(feather(142, 222, 18, 7, -0.2), { g: "feather" }));
+    o.push(R(smooth([
+        [214, 176], [248, 172], [252, 214], [220, 236], [188, 216], [190, 180],
     ], 0.16), { g: "breast" }));
-    o.push(R(smooth([[252, 164, 1], [332, 188], [250, 214]], 0.06), { g: "beak" }));
-    o.push(R(smooth([[176, 268], [168, 300], [196, 296], [188, 266]], 0.14), { g: "leg" }));
-    o.push(R(smooth([[214, 270], [222, 302], [246, 296], [230, 268]], 0.14), { g: "leg" }));
-    faceOn(o, { face: { mouth: "none", nose: 0, er: 34, dx: 30, ey: 168, cx: 188 } });
+    o.push(R(smooth([[262, 136, 1], [292, 146], [262, 156]], 0.08), { g: "beak" }));
+    o.push(R(smooth([[188, 250], [182, 278], [178, 294], [200, 296], [202, 278], [198, 250]], 0.1), { g: "leg" }));
+    o.push(R(smooth([[216, 252], [222, 278], [220, 296], [242, 294], [236, 278], [230, 250]], 0.1), { g: "leg" }));
+    faceOn(o, { face: { mouth: "none", nose: 0, er: 11, dx: 14, ey: 132, cx: 228 } });
     return o;
+}
+function duckBody() {
+    return smooth([
+        [178, 108], [206, 92], [230, 108], [234, 134],
+        [220, 152], [236, 168], [278, 180], [314, 204],
+        [318, 236], [292, 262], [230, 276], [164, 268],
+        [122, 240], [112, 206], [132, 178], [158, 166],
+        [164, 140], [166, 120],
+    ], 0.12);
 }
 function duck() {
     const o = prettyScene("pond");
-    const opt = { cy: 176, side: 80, top: 82, bot: 84, earH: 0, paw: 7, cheek: 10 };
-    o.push(R(feather(130, 210, 26, 12, 2.5), { g: "tail" }));
+    const opt = { cy: 176, side: 62, top: 56, bot: 90, earH: 0, paw: 0, bodyPath: duckBody() };
+    o.push(R(feather(96, 214, 30, 11, 2.75), { g: "tail" }));
     putBody(o, opt);
-    o.push(R(feather(118, 214, 30, 14, -0.7), { g: "wing" }));
-    o.push(R(feather(124, 234, 22, 10, -0.2), { g: "feather" }));
     o.push(R(smooth([
-        [214, 196], [268, 188], [276, 208], [214, 214],
-    ], 0.12), { g: "bill" }));
+        [168, 196], [136, 214], [144, 248], [184, 240], [192, 208],
+    ], 0.16), { g: "wing" }));
+    o.push(R(feather(150, 238, 16, 7, -0.2), { g: "feather" }));
     o.push(R(smooth([
-        [214, 210], [258, 214], [250, 230], [212, 224],
-    ], 0.12), { g: "bill" }));
-    faceOn(o, { face: { mouth: "none", nose: 0, er: 24, ey: 168, dx: 24 } });
-    o.push(...bowAt(168, 130));
+        [226, 136], [268, 128], [300, 142], [276, 158], [228, 156],
+    ], 0.14), { g: "bill" }));
+    o.push(R(smooth([
+        [228, 156], [274, 158], [258, 174], [230, 170],
+    ], 0.14), { g: "bill" }));
+    faceOn(o, { face: { mouth: "none", nose: 0, er: 12, ey: 128, dx: 14, cx: 196 } });
+    o.push(...bowAt(188, 100));
     return o;
+}
+function chickBody() {
+    return smooth([
+        [200, 100], [226, 110], [242, 132], [244, 156],
+        [232, 174], [252, 196], [258, 226], [240, 252],
+        [200, 264], [160, 252], [142, 226], [148, 196],
+        [168, 174], [156, 156], [158, 132], [174, 110],
+    ], 0.12);
 }
 function chick() {
     const o = prettyScene("meadow");
-    const opt = { cy: 176, side: 76, top: 84, bot: 80, earH: 0, paw: 6, cheek: 10, lobes: [{ ang: -Math.PI / 2, w: 0.14, amp: 18, power: 0.5 }] };
+    const opt = { cy: 176, side: 58, top: 56, bot: 86, earH: 0, paw: 0, bodyPath: chickBody() };
     o.push(R(smooth([
-        [124, 250], [150, 236], [200, 244], [250, 236], [276, 254], [260, 310], [140, 310],
+        [128, 268], [156, 252], [200, 260], [244, 252], [272, 270], [258, 312], [142, 312],
     ], 0.14), { g: "shell" }));
     putBody(o, opt);
-    o.push(R(feather(112, 210, 26, 13, -0.55), { g: "wing" }));
-    o.push(R(smooth([[200, 196, 1], [184, 214], [216, 214]], 0.1), { g: "beak" }));
-    o.push(R(smooth([[170, 248], [162, 286], [188, 282], [184, 246]], 0.14), { g: "leg" }));
-    o.push(R(smooth([[214, 248], [222, 286], [246, 280], [228, 246]], 0.14), { g: "leg" }));
-    faceOn(o, { face: { mouth: "none", nose: 0, er: 26, ey: 176 } });
+    o.push(R(smooth([
+        [150, 188], [124, 206], [132, 236], [160, 228], [166, 200],
+    ], 0.16), { g: "wing" }));
+    o.push(R(smooth([[200, 156, 1], [188, 170], [212, 170]], 0.1), { g: "beak" }));
+    o.push(R(smooth([[176, 252], [168, 300], [188, 304], [190, 252]], 0.12), { g: "leg" }));
+    o.push(R(smooth([[210, 252], [212, 304], [232, 300], [224, 252]], 0.12), { g: "leg" }));
+    faceOn(o, { face: { mouth: "none", nose: 0, er: 12, ey: 138, dx: 16 } });
     return o;
 }
 function frog() {
     const o = prettyScene("pond");
     o.push(R(smooth([
-        [150, 200], [70, 176], [46, 220], [86, 270], [150, 246], [160, 214],
-    ], 0.16), { g: "leg" }));
+        [156, 214], [96, 196], [62, 228], [78, 274], [124, 286], [158, 258], [164, 228],
+    ], 0.14), { g: "leg" }));
     o.push(R(smooth([
-        [250, 200], [330, 176], [354, 220], [314, 270], [250, 246], [240, 214],
-    ], 0.16), { g: "leg" }));
-    const opt = { cy: 220, side: 112, top: 52, bot: 58, earH: 0, paw: 6, cheek: 2 };
+        [244, 214], [304, 196], [338, 228], [322, 274], [276, 286], [242, 258], [236, 228],
+    ], 0.14), { g: "leg" }));
+    const opt = {
+        cy: 220, side: 96, top: 42, bot: 52, earH: 0, paw: 0,
+        bodyPath: smooth([
+            [200, 188], [168, 176], [150, 146], [128, 162], [112, 196],
+            [98, 222], [112, 254], [156, 274], [200, 280],
+            [244, 274], [288, 254], [302, 222],
+            [288, 196], [272, 162], [250, 146], [232, 176],
+        ], 0.12),
+    };
     putBody(o, opt);
-    o.push(R(Cc(168, 230, 14), { g: "spot" }));
-    o.push(R(Cc(230, 246, 13), { g: "spot" }));
-    faceOn(o, { cy: 214, face: { ey: 188, dx: 52, er: 18, mouth: "smile", mw: 22, my: 232, tongue: true, nose: 0 } });
+    o.push(R(Cc(164, 236, 11), { g: "spot" }));
+    o.push(R(Cc(232, 248, 10), { g: "spot" }));
+    faceOn(o, { cy: 214, face: { ey: 176, dx: 40, er: 13, mouth: "smile", mw: 22, my: 228, tongue: true, nose: 0 } });
     return o;
 }
 function fish() {
     const o = prettyScene("sea");
     o.push(R(smooth([
-        [118, 168], [70, 132, 1], [108, 188], [70, 236, 1], [122, 206],
-    ], 0.14), { g: "tail" }));
+        [124, 176], [78, 138, 1], [104, 188], [74, 242, 1], [126, 214], [112, 196],
+    ], 0.12), { g: "tail" }));
     o.push(R(smooth([
-        [300, 188], [274, 146], [190, 136], [124, 162], [112, 198], [128, 232], [196, 248], [274, 232],
-    ], 0.16), { g: "body" }));
-    o.push(R(smooth([[186, 142], [214, 86, 1], [250, 140], [214, 150]], 0.14), { g: "fin" }));
+        [318, 188], [292, 150], [230, 128], [164, 142], [118, 172], [108, 202], [126, 232], [184, 252], [258, 240], [304, 214],
+    ], 0.12), { g: "body" }));
+    o.push(R(smooth([[176, 138], [206, 78, 1], [248, 136], [210, 150]], 0.1), { g: "fin" }));
     o.push(R(feather(230, 200, 26, 12, 1.1), { g: "fin" }));
     o.push(R(smooth([[268, 156], [252, 188], [266, 218], [280, 188]], 0.14), { g: "gill" }));
-    o.push(R(Cc(176, 190, 13), { g: "scale" }));
-    o.push(R(Cc(210, 176, 13), { g: "scale" }));
-    o.push(R(Cc(206, 214, 13), { g: "scale" }));
-    faceOn(o, { face: { eyes: 1, side: 1, cx: 268, ey: 180, dx: 8, er: 20, mouth: "smile", my: 200, mw: 12, nose: 0 } });
+    o.push(R(Cc(176, 190, 11), { g: "scale" }));
+    o.push(R(Cc(210, 176, 11), { g: "scale" }));
+    o.push(R(Cc(206, 214, 11), { g: "scale" }));
+    faceOn(o, { face: { eyes: 1, side: 1, cx: 268, ey: 180, dx: 8, er: 13, mouth: "smile", my: 200, mw: 12, nose: 0 } });
     return o;
 }
 function butterfly() {
     const o = prettyScene("meadow");
     const upper = smooth([
-        [192, 162], [156, 96], [96, 64], [48, 108], [52, 162], [100, 184], [156, 178], [190, 168],
-    ], 0.16);
+        [192, 166], [170, 118], [132, 78], [88, 62], [52, 84], [34, 122], [42, 158], [72, 180], [118, 186], [160, 178], [190, 170],
+    ], 0.1);
     const lower = smooth([
-        [188, 176], [140, 188], [86, 230], [78, 292], [130, 300], [176, 250], [192, 196],
-    ], 0.16);
+        [188, 180], [150, 206], [108, 242], [78, 276], [86, 308], [122, 318], [156, 292], [180, 248], [190, 210], [192, 194],
+    ], 0.1);
     o.push(R(upper, { g: "wing" }), R(upper, { g: "wing", m: true }));
     o.push(R(lower, { g: "wing" }), R(lower, { g: "wing", m: true }));
-    o.push(R(Cc(108, 124, 15), { g: "spot" }), R(Cc(108, 124, 15), { g: "spot", m: true }));
-    o.push(R(Cc(124, 262, 14), { g: "spot" }), R(Cc(124, 262, 14), { g: "spot", m: true }));
+    o.push(R(Cc(104, 136, 13), { g: "spot" }), R(Cc(104, 136, 13), { g: "spot", m: true }));
+    o.push(R(Cc(124, 262, 12), { g: "spot" }), R(Cc(124, 262, 12), { g: "spot", m: true }));
     o.push(R(smooth([
-        [200, 132], [214, 148], [212, 196], [208, 248], [200, 272], [192, 248], [188, 196], [186, 148],
+        [200, 132], [212, 148], [210, 196], [206, 248], [200, 272], [194, 248], [190, 196], [188, 148],
     ], 0.16), { g: "body" }));
-    o.push(R(ribbon([[190, 138], [172, 78]], 6, 5), { g: "antenna" }));
-    o.push(R(ribbon([[210, 138], [228, 78]], 6, 5), { g: "antenna" }));
-    o.push(R(Cc(168, 70, 11), { g: "antenna" }));
-    o.push(R(Cc(232, 70, 11), { g: "antenna" }));
-    faceOn(o, { face: { cx: 200, ey: 150, dx: 10, er: 12, mouth: "smile", my: 164, mw: 8, nose: 0, er: 14 } });
+    o.push(R(ribbon([[190, 138], [172, 78]], 5, 4), { g: "antenna" }));
+    o.push(R(ribbon([[210, 138], [228, 78]], 5, 4), { g: "antenna" }));
+    o.push(R(Cc(168, 70, 9), { g: "antenna" }));
+    o.push(R(Cc(232, 70, 9), { g: "antenna" }));
+    faceOn(o, { face: { cx: 200, ey: 150, dx: 9, er: 10, mouth: "smile", my: 164, mw: 8, nose: 0 } });
     o.push(...bowAt(200, 124));
     return o;
 }
@@ -1128,9 +1422,9 @@ function turtle() {
     o.push(R(smooth([[282, 250], [314, 236], [322, 268], [288, 278], [264, 262]], 0.16), { g: "leg" }));
     o.push(R(smooth([[150, 286], [132, 300], [156, 318], [180, 300]], 0.14), { g: "leg" }));
     o.push(R(smooth([[250, 286], [268, 300], [244, 318], [220, 300]], 0.14), { g: "leg" }));
-    o.push(R(ribbon([[124, 268], [86, 286]], 8, 7), { g: "tail" }));
+    o.push(R(ribbon([[124, 268], [86, 286]], 7, 6), { g: "tail" }));
     o.push(R(smooth([
-        [200, 132], [286, 168], [292, 230], [250, 286], [150, 286], [108, 230], [114, 168],
+        [200, 128], [282, 164], [290, 228], [248, 286], [152, 286], [110, 228], [118, 164],
     ], 0.16), { g: "shell" }));
     o.push(R(smooth([[200, 188], [226, 204], [214, 232], [186, 232], [174, 204]], 0.16), { g: "scute" }));
     o.push(R(smooth([[200, 150], [224, 158], [220, 182], [180, 182], [176, 158]], 0.14), { g: "scute" }));
@@ -1138,50 +1432,78 @@ function turtle() {
     o.push(R(smooth([[248, 176], [226, 168], [218, 192], [242, 204], [260, 188]], 0.14), { g: "scute" }));
     o.push(R(smooth([[160, 230], [184, 220], [190, 244], [164, 252], [148, 236]], 0.14), { g: "scute" }));
     o.push(R(smooth([[240, 230], [216, 220], [210, 244], [236, 252], [252, 236]], 0.14), { g: "scute" }));
-    o.push(R(smooth([[292, 196], [324, 188], [334, 220], [304, 232], [284, 214]], 0.16), { g: "head" }));
-    faceOn(o, { face: { eyes: 1, side: 1, cx: 310, ey: 206, dx: 6, er: 16, mouth: "smile", my: 222, mw: 10, nose: 0 } });
+    o.push(R(smooth([[292, 196], [328, 186], [338, 220], [306, 234], [284, 214]], 0.16), { g: "head" }));
+    faceOn(o, { face: { eyes: 1, side: 1, cx: 312, ey: 206, dx: 6, er: 12, mouth: "smile", my: 222, mw: 10, nose: 0 } });
     return o;
 }
 function elephant() {
     const o = prettyScene("meadow", { flip: true });
     o.push(R(smooth([
-        [118, 150], [78, 120], [46, 160], [58, 230], [108, 236], [136, 190],
+        [128, 152], [86, 118], [52, 148], [48, 196], [72, 236], [112, 228], [136, 188],
     ], 0.16), { g: "ear" }));
     o.push(R(smooth([
-        [282, 150], [322, 120], [354, 160], [342, 230], [292, 236], [264, 190],
+        [272, 152], [314, 118], [348, 148], [352, 196], [328, 236], [288, 228], [264, 188],
     ], 0.16), { g: "ear" }));
-    o.push(R(smooth([[96, 168], [78, 150], [92, 196], [114, 188]], 0.14), { g: "inner" }));
-    o.push(R(smooth([[304, 168], [322, 150], [308, 196], [286, 188]], 0.14), { g: "inner" }));
-    const opt = { cy: 186, side: 70, top: 82, bot: 88, earH: 0, paw: 10, cheek: 8 };
-    o.push(R(ribbon([[248, 250], [300, 280], [286, 236]], 10, 8), { g: "tail" }));
+    o.push(R(smooth([[98, 166], [80, 150], [94, 196], [116, 188]], 0.14), { g: "inner" }));
+    o.push(R(smooth([[302, 166], [320, 150], [306, 196], [284, 188]], 0.14), { g: "inner" }));
+    const opt = {
+        cy: 180, side: 66, top: 60, bot: 106, earH: 0, paw: 8,
+        bodyPath: sitBody([
+            [200, 124], [168, 114], [144, 134], [132, 164],
+            [124, 202], [130, 240], [154, 270], [200, 282],
+            [246, 270], [270, 240], [276, 202], [268, 164],
+            [256, 134], [232, 114],
+        ]),
+    };
+    o.push(R(ribbon([[246, 246], [298, 276], [284, 232]], 9, 7), { g: "tail" }));
     putBody(o, opt);
-    o.push(R(ribbon([[200, 210], [188, 262], [210, 310], [186, 334]], 13, 10), { g: "trunk" }));
-    o.push(R(ribbon([[168, 220], [150, 252]], 7, 6), { g: "tusk" }));
-    o.push(R(ribbon([[220, 220], [240, 250]], 7, 6), { g: "tusk" }));
-    faceOn(o, { face: { mouth: "none", nose: 0, er: 22, ey: 176, dx: 26 } });
+    o.push(R(ribbon([[200, 204], [188, 258], [210, 308], [186, 332]], 12, 9), { g: "trunk" }));
+    o.push(R(ribbon([[170, 214], [152, 248]], 6, 5), { g: "tusk" }));
+    o.push(R(ribbon([[220, 214], [240, 246]], 6, 5), { g: "tusk" }));
+    faceOn(o, { face: { mouth: "none", nose: 0, er: 13, ey: 168, dx: 22 } });
     return o;
 }
 function axolotl() {
     const o = prettyScene("swim");
     o.push(R(smooth([[150, 176], [70, 150], [40, 196], [78, 240], [150, 220]], 0.16), { g: "fin" }));
     o.push(R(smooth([
-        [300, 168], [340, 188], [324, 220], [250, 236], [170, 228], [156, 196], [190, 166], [250, 160],
+        [286, 158], [324, 168], [336, 196], [318, 224], [268, 236], [188, 232], [154, 204], [176, 168], [236, 152],
     ], 0.16), { g: "body" }));
-    o.push(R(feather(318, 156, 26, 10, -0.9), { g: "gill" }));
-    o.push(R(feather(340, 184, 28, 10, -0.15), { g: "gill" }));
-    o.push(R(feather(330, 214, 24, 10, 0.55), { g: "gill" }));
+    o.push(R(smooth([
+        [332, 158], [346, 136], [362, 116], [374, 112], [378, 124],
+        [368, 138], [360, 148], [368, 156], [352, 164], [336, 168],
+    ], 0.22), { g: "gill" }));
+    o.push(R(smooth([
+        [336, 182], [356, 172], [376, 168], [388, 176], [384, 188],
+        [370, 192], [382, 200], [368, 208], [348, 202], [336, 194],
+    ], 0.22), { g: "gill" }));
+    o.push(R(smooth([
+        [330, 208], [346, 220], [362, 236], [370, 250], [360, 258],
+        [348, 248], [338, 252], [328, 238], [324, 222],
+    ], 0.22), { g: "gill" }));
     o.push(R(smooth([[176, 236], [160, 268], [184, 276], [196, 246]], 0.14), { g: "leg" }));
     o.push(R(smooth([[230, 238], [236, 270], [258, 274], [250, 244]], 0.14), { g: "leg" }));
-    faceOn(o, { face: { cx: 286, ey: 190, dx: 18, er: 16, mouth: "smile", my: 214, mw: 16, tongue: true, nose: 0 } });
+    faceOn(o, { face: { cx: 286, ey: 190, dx: 16, er: 12, mouth: "smile", my: 214, mw: 14, tongue: true, nose: 0 } });
     return o;
+}
+function otterBody() {
+    return sitBody([
+        [200, 128], [170, 118], [148, 108], [134, 126], [142, 146],
+        [120, 170], [112, 204], [118, 238], [132, 266],
+        [120, 294], [140, 316], [168, 308], [176, 284],
+        [200, 278],
+        [224, 284], [232, 308], [260, 316], [280, 294],
+        [268, 266], [282, 238], [288, 204], [280, 170], [258, 146],
+        [266, 126], [252, 108], [230, 118],
+    ]);
 }
 function otter() {
     const o = prettyScene("swim", { flip: true });
-    const opt = { cy: 186, side: 78, top: 84, bot: 86, earH: 12, earW: 0.24, spread: 0.48, earPower: 1.2, paw: 8, cheek: 12 };
-    o.push(R(ribbon([[160, 230], [100, 250], [72, 210], [104, 186]], 14, 11), { g: "tail" }));
+    const opt = { cy: 180, side: 68, top: 58, bot: 104, earH: 18, earW: 0.24, spread: 0.48, paw: 7, earRound: true, bodyPath: otterBody(), earPos: { dx: 46, y: 126, len: 11, wid: 7, rot: -1.15 } };
+    o.push(R(ribbon([[162, 226], [104, 246], [76, 208], [108, 184]], 13, 10), { g: "tail" }));
     putBody(o, opt);
     o.push(R(smooth([[286, 250], [258, 280], [300, 300], [324, 268], [310, 246]], 0.16), { g: "shell" }));
-    faceOn(o, { cy: 186, face: { whisker: 34, nose: 8 } });
+    faceOn(o, { cy: 180, face: { whisker: 30, nose: 7, ey: 174, dx: 22 } });
     return o;
 }
 function sloth() {
@@ -1189,46 +1511,72 @@ function sloth() {
     o.push(R(perch(78), { g: "branch" }));
     o.push(R(leafPretty(64, 64, 18, -0.4), { g: "leaf" }));
     o.push(R(leafPretty(320, 58, 20, 0.5), { g: "leaf" }));
-    o.push(R(ribbon([[156, 86], [148, 150]], 12, 13), { g: "arm" }));
-    o.push(R(ribbon([[244, 86], [252, 150]], 12, 13), { g: "arm" }));
+    o.push(R(ribbon([[156, 86], [152, 178]], 12, 13), { g: "arm" }));
+    o.push(R(ribbon([[244, 86], [248, 178]], 12, 13), { g: "arm" }));
     o.push(R(feather(136, 74, 16, 7, -2.4), { g: "claw" }));
     o.push(R(feather(150, 66, 16, 7, -1.7), { g: "claw" }));
     o.push(R(feather(164, 72, 16, 7, -1.0), { g: "claw" }));
     o.push(R(feather(236, 72, 16, 7, -2.1), { g: "claw" }));
     o.push(R(feather(250, 64, 16, 7, -1.5), { g: "claw" }));
     o.push(R(feather(264, 72, 16, 7, -0.9), { g: "claw" }));
-    const opt = { cy: 210, side: 70, top: 78, bot: 80, earH: 0, paw: 7, cheek: 8 };
+    const opt = {
+        cy: 206, side: 66, top: 58, bot: 92, earH: 0, paw: 6,
+        bodyPath: sitBody([
+            [200, 154], [172, 146], [150, 164], [138, 192],
+            [132, 226], [140, 258], [164, 282], [200, 292],
+            [236, 282], [260, 258], [268, 226], [262, 192],
+            [250, 164], [228, 146],
+        ]),
+    };
     putBody(o, opt);
-    o.push(R(smooth([[164, 196], [236, 196], [228, 220], [172, 220]], 0.14), { g: "mask" }));
+    o.push(R(smooth([[168, 190], [232, 190], [226, 212], [174, 212]], 0.14), { g: "mask" }));
     o.push(...zee(46, 140, 30));
-    faceOn(o, { face: { cy: 210, ey: 208, sleepy: true, mouth: "u", mw: 11, nose: 0, er: 20, dx: 22 } });
+    faceOn(o, { face: { cy: 206, ey: 200, sleepy: true, mouth: "u", mw: 11, nose: 0, er: 13, dx: 20 } });
     return o;
 }
 function hedgehog() {
     const o = prettyScene("meadow");
     for (let i = 0; i < 7; i++) {
-        const a = -Math.PI * 0.95 + i * 0.28;
-        o.push(R(feather(200 + Math.cos(a) * 70, 168 + Math.sin(a) * 46, 30, 11, a), { g: "quill" }));
+        const a = -Math.PI * 0.92 + i * 0.26;
+        o.push(R(feather(200 + Math.cos(a) * 70, 188 + Math.sin(a) * 48, 30, 9, a), { g: "quill" }));
     }
-    const opt = { cy: 196, side: 76, top: 80, bot: 82, earH: 10, earW: 0.2, spread: 0.48, earPower: 1.1, paw: 8, cheek: 10 };
+    const opt = {
+        cy: 190, side: 66, top: 56, bot: 98, earH: 12, earW: 0.22, spread: 0.46, paw: 7, earRound: true,
+        bodyPath: sitBody([
+            [200, 140], [172, 132], [152, 124], [140, 142], [146, 162],
+            [124, 182], [116, 210], [130, 232],
+            [108, 252], [102, 282], [116, 308],
+            [112, 324], [136, 332], [162, 322], [170, 298],
+            [200, 292],
+            [230, 298], [238, 322], [264, 332], [288, 324],
+            [284, 308], [298, 282], [292, 252],
+            [270, 232], [284, 210], [276, 182], [254, 162],
+            [260, 142], [248, 124], [228, 132],
+        ]),
+        earPos: { dx: 42, y: 148, len: 10, wid: 7, rot: -1.15 },
+    };
     putBody(o, opt);
-    o.push(R(smooth([[168, 214], [146, 206], [140, 226], [166, 232], [180, 220]], 0.14), { g: "muzzle" }));
-    faceOn(o, { face: { ey: 200, er: 22, dx: 24, nose: 9, noseShape: "tri", noseX: -18, noseY: 214, whisker: 26, whiskerX: -8, wy: 220, my: 226, mw: 10 } });
+    o.push(R(smooth([[170, 206], [148, 198], [142, 218], [168, 224], [180, 212]], 0.14), { g: "muzzle" }));
+    faceOn(o, { face: { ey: 192, er: 13, dx: 20, nose: 8, noseShape: "tri", noseX: -16, noseY: 206, whisker: 24, whiskerX: -8, wy: 212, my: 218, mw: 10 } });
     return o;
 }
 function seal() {
     const o = prettyScene("beach");
-    o.push(R(Cc(78, 150, 24), { g: "ball" }));
-    o.push(R(softStar(78, 150, 13), { g: "star" }));
-    o.push(R(feather(150, 248, 30, 14, 2.4), { g: "flipper" }));
-    o.push(R(feather(300, 236, 28, 13, -0.4), { g: "flipper" }));
+    o.push(R(Cc(78, 150, 22), { g: "ball" }));
+    o.push(R(softStar(78, 150, 12), { g: "star" }));
     o.push(R(smooth([
-        [150, 168], [230, 150], [310, 176], [324, 220], [280, 258], [190, 266], [132, 230], [128, 196],
-    ], 0.16), { g: "body" }));
-    o.push(R(smooth([[210, 196], [260, 188], [268, 230], [210, 244], [168, 224], [174, 198]], 0.16), { g: "belly" }));
-    o.push(R(Cc(268, 176, 13), { g: "spot" }));
-    o.push(R(Cc(300, 204, 12), { g: "spot" }));
-    faceOn(o, { face: { eyes: 1, side: -1, cx: 156, ey: 196, dx: 8, er: 20, mouth: "smile", my: 216, mw: 12, nose: 9, noseX: -22, noseY: 206, whisker: 30, whiskerX: -12, wy: 210 } });
+        [148, 236], [112, 252], [118, 278], [154, 270], [164, 246],
+    ], 0.16), { g: "flipper" }));
+    o.push(R(smooth([
+        [292, 214], [328, 198], [342, 222], [318, 246], [286, 236],
+    ], 0.16), { g: "flipper" }));
+    o.push(R(smooth([
+        [136, 178], [196, 152], [268, 160], [314, 188], [326, 220], [292, 254], [210, 266], [142, 240], [122, 204],
+    ], 0.14), { g: "body" }));
+    o.push(R(smooth([[206, 196], [256, 188], [264, 228], [208, 242], [168, 224], [174, 198]], 0.16), { g: "belly" }));
+    o.push(R(Cc(264, 178, 11), { g: "spot" }));
+    o.push(R(Cc(296, 204, 10), { g: "spot" }));
+    faceOn(o, { face: { eyes: 1, side: -1, cx: 156, ey: 192, dx: 8, er: 13, mouth: "smile", my: 214, mw: 12, nose: 8, noseX: -20, noseY: 204, whisker: 28, whiskerX: -12, wy: 208 } });
     return o;
 }
 function zee(x, y, w) {
@@ -1239,125 +1587,159 @@ function zee(x, y, w) {
         R(`M${x} ${y + h}H${x + w}V${y + h + 11}H${x}Z`, { g: "zzz" }),
     ];
 }
-/* A new friend at the end of the book. The earlier animals stay as they are. */
 function gingerbread() {
     const o = prettyScene("snow");
-    o.push(R(ribbon([[132, 214], [88, 176], [68, 198]], 18, 15), { g: "arm" }));
-    o.push(R(ribbon([[268, 214], [312, 176], [332, 198]], 18, 15), { g: "arm" }));
+    o.push(R(ribbon([[132, 214], [88, 176], [68, 198]], 16, 13), { g: "arm" }));
+    o.push(R(ribbon([[268, 214], [312, 176], [332, 198]], 16, 13), { g: "arm" }));
     o.push(R(smooth([[168, 272], [154, 330], [190, 334], [202, 276]], 0.16), { g: "leg" }));
     o.push(R(smooth([[198, 276], [210, 334], [246, 330], [232, 272]], 0.16), { g: "leg" }));
-    const opt = { cy: 198, side: 82, top: 94, bot: 92, earH: 0, paw: 0, cheek: 12, belly: false };
+    const opt = {
+        cy: 198, side: 70, top: 72, bot: 92, earH: 0, paw: 0, belly: false,
+        bodyPath: smooth([
+            [200, 112], [248, 128], [268, 168], [262, 214], [248, 258], [200, 272],
+            [152, 258], [138, 214], [132, 168], [152, 128],
+        ], 0.16),
+    };
     putBody(o, opt);
     o.push(R(smooth([
         [146, 158], [166, 126], [200, 112], [234, 126], [254, 158], [230, 148], [200, 134], [170, 148],
     ], 0.18), { g: "icing" }));
-    o.push(R(Cc(74, 192, 14), { g: "icing" }));
-    o.push(R(Cc(326, 192, 14), { g: "icing" }));
-    o.push(R(Cc(200, 258, 11), { g: "button" }));
-    o.push(R(Cc(200, 284, 11), { g: "button" }));
-    o.push(R(heart(336, 318, 14), { g: "candy" }));
-    o.push(R(Cc(64, 324, 15), { g: "gumdrop" }));
+    o.push(R(Cc(74, 192, 13), { g: "icing" }));
+    o.push(R(Cc(326, 192, 13), { g: "icing" }));
+    o.push(R(Cc(200, 250, 13), { g: "button" }));
+    o.push(R(Cc(200, 282, 13), { g: "button" }));
+    o.push(R(heart(336, 318, 13), { g: "candy" }));
+    o.push(R(Cc(64, 324, 14), { g: "gumdrop" }));
     o.push(...bowAt(270, 128));
-    faceOn(o, { cy: 198, face: { nose: 0, mouth: "smile", mw: 12, er: 26, ey: 206, dx: 30, my: 238, whisker: 0 } });
+    faceOn(o, { cy: 198, face: { nose: 0, mouth: "smile", mw: 12, er: 14, ey: 188, dx: 24, my: 226, whisker: 0 } });
     return o;
 }
-/* A baby penguin at the end of the book. Earlier pages stay as they are. */
 function pebble() {
     const o = prettyScene("snow");
-    o.push(R(softStar(156, 34, 13), { g: "flake" }));
-    o.push(R(softStar(40, 124, 11), { g: "flake" }));
-    o.push(R(softStar(364, 112, 12), { g: "flake" }));
+    o.push(R(flakeShape(156, 34, 12), { g: "flake" }));
+    o.push(R(flakeShape(40, 124, 10), { g: "flake" }));
+    o.push(R(flakeShape(364, 112, 11), { g: "flake" }));
     o.push(R(smooth([
         [64, 328], [130, 300], [200, 292], [280, 304], [348, 332], [300, 358], [100, 356],
     ], 0.16), { g: "drift" }));
-    o.push(R(feather(112, 236, 36, 16, -2.5), { g: "flipper" }));
-    o.push(R(feather(288, 236, 36, 16, -0.65), { g: "flipper" }));
-    const opt = { cy: 198, side: 88, top: 102, bot: 92, earH: 0, paw: 0, cheek: 14 };
+    o.push(R(smooth([
+        [148, 168], [118, 198], [108, 246], [118, 292], [142, 304], [154, 278], [156, 220], [152, 176],
+    ], 0.16), { g: "flipper" }));
+    o.push(R(smooth([
+        [252, 168], [282, 198], [292, 246], [282, 292], [258, 304], [246, 278], [244, 220], [248, 176],
+    ], 0.16), { g: "flipper" }));
+    const opt = { cy: 198, side: 68, top: 72, bot: 96, earH: 0, paw: 0, bodyPath: pebbleBody() };
     putBody(o, opt);
-    o.push(R(smooth([[154, 292], [142, 328], [186, 332], [196, 294]], 0.16), { g: "leg" }));
-    o.push(R(smooth([[204, 294], [214, 332], [258, 328], [246, 292]], 0.16), { g: "leg" }));
+    o.push(R(smooth([[156, 286], [146, 326], [186, 330], [196, 288]], 0.16), { g: "leg" }));
+    o.push(R(smooth([[204, 288], [214, 330], [254, 326], [244, 286]], 0.16), { g: "leg" }));
     o.push(R(smooth([
         [146, 132], [170, 112], [200, 104], [230, 112], [254, 132], [236, 124], [200, 116], [164, 124],
     ], 0.16), { g: "muff" }));
-    o.push(R(Cc(128, 156, 24), { g: "muff" }));
-    o.push(R(Cc(272, 156, 24), { g: "muff" }));
-    o.push(R(Cc(128, 156, 11), { g: "pom" }));
-    o.push(R(Cc(272, 156, 11), { g: "pom" }));
-    o.push(...scarfOn(252));
-    o.push(R(smooth([[200, 236, 1], [176, 254], [224, 254]], 0.1), { g: "beak" }));
-    faceOn(o, { cy: 198, face: { mouth: "none", nose: 0, er: 34, ey: 186, dx: 36 } });
+    o.push(R(smooth([[148, 128], [158, 114], [174, 118], [168, 132], [152, 134]], 0.2), { g: "muff" }));
+    o.push(R(smooth([[252, 128], [242, 114], [226, 118], [232, 132], [248, 134]], 0.2), { g: "muff" }));
+    o.push(R(Cc(156, 122, 4), { g: "pom" }));
+    o.push(R(Cc(244, 122, 4), { g: "pom" }));
+    o.push(...scarfOn(248));
+    o.push(R(smooth([[200, 214, 1], [180, 232], [220, 232]], 0.1), { g: "beak" }));
+    faceOn(o, { cy: 198, face: { mouth: "none", nose: 0, er: 14, ey: 176, dx: 24 } });
     return o;
 }
-/* A baby reindeer at the end of the book. Earlier pages stay as they are. */
 function fawn() {
     const o = prettyScene("snow");
-    o.push(R(softStar(48, 108, 12), { g: "star" }));
-    o.push(R(softStar(168, 36, 11), { g: "star" }));
-    o.push(R(smooth([[118, 170, 1], [88, 246], [150, 246]], 0.08), { g: "pine" }));
-    o.push(R(smooth([[118, 206, 1], [96, 262], [142, 262]], 0.08), { g: "pine" }));
-    o.push(R(ribbon([[118, 256], [118, 286]], 6, 6), { g: "trunk" }));
-    o.push(R(smooth([[338, 232, 1], [304, 312], [372, 312]], 0.08), { g: "pine" }));
-    o.push(R(ribbon([[338, 304], [338, 332]], 6, 6), { g: "trunk" }));
+    o.push(R(softStar(48, 108, 11), { g: "star" }));
+    o.push(R(softStar(168, 36, 10), { g: "star" }));
+    o.push(R(pineShape(118, 168, 248, 42), { g: "pine" }));
+    o.push(R(pineShape(118, 204, 264, 36), { g: "pine" }));
+    o.push(R(ribbon([[118, 256], [118, 286]], 5, 5), { g: "trunk" }));
+    o.push(R(pineShape(338, 228, 314, 40), { g: "pine" }));
+    o.push(R(ribbon([[338, 304], [338, 332]], 5, 5), { g: "trunk" }));
     o.push(R(smooth([
         [78, 330], [140, 308], [200, 300], [270, 310], [332, 334], [286, 356], [120, 354],
     ], 0.16), { g: "drift" }));
-    o.push(R(ribbon([[168, 128], [150, 92], [172, 64]], 8, 6), { g: "antler" }));
-    o.push(R(ribbon([[156, 100], [132, 90]], 7, 5), { g: "tine" }));
-    o.push(R(ribbon([[232, 128], [250, 92], [228, 64]], 8, 6), { g: "antler" }));
-    o.push(R(ribbon([[244, 100], [268, 90]], 7, 5), { g: "tine" }));
-    const opt = { cy: 208, side: 84, top: 100, bot: 78, earH: 26, earW: 0.22, spread: 0.55, earPower: 0.7, paw: 0, cheek: 14 };
+    o.push(R(ribbon([[176, 148], [166, 110], [158, 74], [154, 50]], 5.2, 2.4), { g: "antler" }));
+    o.push(R(ribbon([[164, 104], [142, 84], [136, 64]], 4.2, 2.2), { g: "tine" }));
+    o.push(R(ribbon([[224, 148], [234, 110], [242, 74], [246, 50]], 5.2, 2.4), { g: "antler" }));
+    o.push(R(ribbon([[236, 104], [258, 84], [264, 64]], 4.2, 2.2), { g: "tine" }));
+    const opt = {
+        cy: 200, side: 70, top: 64, bot: 92, earH: 26, earW: 0.18, spread: 0.52, paw: 0,
+        bodyPath: sitBody([
+            [200, 144], [174, 136], [146, 108], [128, 128], [140, 162],
+            [126, 186], [120, 218], [130, 250], [158, 276], [200, 286],
+            [242, 276], [270, 250], [280, 218], [274, 186], [260, 162],
+            [272, 128], [254, 108], [226, 136],
+        ]),
+        earPos: { dx: 54, y: 136, len: 28, wid: 11, rot: -1.18 },
+    };
     putBody(o, opt);
-    o.push(R(Cc(162, 248, 9), { g: "spot" }));
-    o.push(R(Cc(238, 244, 8), { g: "spot" }));
-    o.push(R(Cc(200, 268, 8), { g: "spot" }));
-    o.push(R(smooth([[158, 286], [146, 322], [184, 324], [192, 288]], 0.16), { g: "leg" }));
-    o.push(R(smooth([[208, 288], [216, 324], [254, 322], [242, 286]], 0.16), { g: "leg" }));
+    o.push(R(Cc(166, 242, 8), { g: "spot" }));
+    o.push(R(Cc(234, 238, 7), { g: "spot" }));
+    o.push(R(Cc(200, 262, 7), { g: "spot" }));
+    o.push(R(smooth([[160, 278], [148, 318], [184, 320], [192, 280]], 0.16), { g: "leg" }));
+    o.push(R(smooth([[208, 280], [216, 320], [252, 318], [240, 278]], 0.16), { g: "leg" }));
     o.push(R(smooth([
-        [146, 228], [200, 214], [254, 228], [246, 246], [200, 236], [154, 246],
+        [150, 248], [200, 238], [250, 248], [242, 264], [200, 256], [158, 264],
     ], 0.16), { g: "collar" }));
-    o.push(R(Cc(200, 250, 11), { g: "bell" }));
-    faceOn(o, { cy: 208, face: { mouth: "u", mw: 10, nose: 0, er: 32, ey: 196, dx: 34 } });
-    o.push(R(Cc(200, 242, 12), { g: "nose" }));
+    o.push(R(Cc(200, 268, 10), { g: "bell" }));
+    faceOn(o, { cy: 200, face: { mouth: "u", mw: 10, nose: 0, er: 14, ey: 184, dx: 24 } });
+    o.push(R(Cc(200, 228, 10), { g: "nose" }));
     return o;
 }
-/* A baby fox at the end of the book. Earlier pages stay as they are. */
 function kit() {
     const o = prettyScene("snow");
     o.push(R(smooth([
         [88, 352], [160, 322], [250, 314], [340, 344], [290, 368], [120, 366],
     ], 0.16), { g: "drift" }));
     o.push(R(smooth([
-        [236, 286], [292, 258], [356, 272], [372, 308], [334, 338], [268, 324], [228, 300],
-    ], 0.2), { g: "tail" }));
+        [232, 278], [278, 246], [328, 238], [366, 262], [372, 300], [340, 332], [286, 328], [246, 304],
+    ], 0.16), { g: "tail" }));
     o.push(R(smooth([
-        [348, 286], [368, 278], [376, 300], [354, 310],
+        [348, 268], [372, 258], [380, 286], [354, 298],
     ], 0.16), { g: "tip" }));
-    const opt = { cy: 190, side: 78, top: 104, bot: 96, earH: 40, earW: 0.13, spread: 0.36, earPower: 0.38, paw: 0, cheek: 12, belly: false };
+    const opt = {
+        cy: 186, side: 66, top: 62, bot: 104, earH: 34, earW: 0.18, spread: 0.36, paw: 0, belly: false,
+        bodyPath: sitBody([
+            [200, 156], [176, 148], [150, 144, 1],
+            [138, 118], [130, 94, 1], [162, 116], [188, 142, 1],
+            [154, 166], [134, 196], [126, 226], [130, 258],
+            [150, 284], [176, 298], [200, 302], [224, 298],
+            [250, 284], [270, 258], [274, 226], [266, 196],
+            [246, 168], [212, 142, 1], [238, 116], [270, 94, 1],
+            [262, 118], [250, 144, 1], [224, 148],
+        ]),
+        earPos: { dx: 38, y: 132, len: 13, wid: 6, rot: -1.85 },
+    };
     putBody(o, opt);
     o.push(R(smooth([
-        [164, 196], [200, 184], [236, 196], [228, 232], [200, 244], [172, 232],
+        [166, 188], [200, 176], [234, 188], [226, 222], [200, 234], [174, 222],
     ], 0.16), { g: "muzzle" }));
-    o.push(R(smooth([[158, 292], [148, 330], [184, 332], [192, 294]], 0.14), { g: "leg" }));
-    o.push(R(smooth([[208, 294], [216, 332], [252, 330], [242, 292]], 0.14), { g: "leg" }));
+    o.push(R(smooth([[160, 286], [150, 326], [184, 328], [192, 288]], 0.14), { g: "leg" }));
+    o.push(R(smooth([[208, 288], [216, 328], [250, 326], [240, 286]], 0.14), { g: "leg" }));
     o.push(R(smooth([
-        [122, 228], [114, 208], [92, 200], [78, 216], [94, 234], [116, 238],
-    ], 0.18), { g: "paw" }));
+        [132, 232], [118, 214], [102, 214], [96, 232], [112, 246], [130, 244],
+    ], 0.16), { g: "paw" }));
     o.push(R(smooth([
-        [278, 228], [286, 208], [308, 200], [322, 216], [306, 234], [284, 238],
-    ], 0.18), { g: "paw" }));
-    o.push(...scarfOn(258));
-    faceOn(o, { cy: 190, face: { whisker: 24, nose: 8, noseShape: "tri", er: 28, ey: 168, dx: 30, mouth: "w", mw: 10, my: 214 } });
+        [268, 232], [282, 214], [298, 214], [304, 232], [288, 246], [270, 244],
+    ], 0.16), { g: "paw" }));
+    o.push(...scarfOn(252));
+    faceOn(o, { cy: 186, face: { whisker: 22, nose: 7, noseShape: "tri", er: 14, ey: 164, dx: 22, mouth: "w", mw: 10, my: 206 } });
     return o;
 }
-/* A baby polar bear at the end of the book. Earlier pages stay as they are. */
 function cub() {
     const o = prettyScene("snow");
-    o.push(R(softStar(168, 34, 11), { g: "star" }));
-    o.push(R(softStar(246, 68, 10), { g: "star" }));
+    o.push(R(softStar(168, 34, 10), { g: "star" }));
+    o.push(R(softStar(246, 68, 9), { g: "star" }));
     o.push(R(smooth([
         [72, 350], [150, 322], [248, 312], [340, 342], [292, 368], [112, 366],
     ], 0.16), { g: "drift" }));
-    const opt = { cy: 200, side: 88, top: 102, bot: 90, earH: 0, paw: 0, cheek: 16, belly: false };
+    const opt = {
+        cy: 196, side: 72, top: 64, bot: 98, earH: 0, paw: 0, belly: false,
+        bodyPath: sitBody([
+            [200, 140], [168, 130], [144, 150], [132, 180],
+            [126, 216], [132, 250], [156, 278], [200, 290],
+            [244, 278], [268, 250], [274, 216], [268, 180],
+            [256, 150], [232, 130],
+        ]),
+    };
     putBody(o, opt);
     o.push(R(smooth([
         [152, 118], [174, 78], [200, 66], [226, 78], [248, 118], [226, 106], [200, 92], [174, 106],
@@ -1365,39 +1747,39 @@ function cub() {
     o.push(R(smooth([
         [150, 112], [200, 100], [250, 112], [244, 132], [200, 122], [156, 132],
     ], 0.16), { g: "brim" }));
-    o.push(R(Cc(200, 58, 14), { g: "pom" }));
-    o.push(R(roundEar(124, 112, 22), { g: "ear" }));
-    o.push(R(roundEar(276, 112, 22), { g: "ear" }));
-    o.push(R(Cc(124, 114, 10), { g: "ear" }));
-    o.push(R(Cc(276, 114, 10), { g: "ear" }));
+    o.push(R(Cc(200, 58, 13), { g: "pom" }));
+    o.push(R(roundEar(136, 148, 20), { g: "ear" }));
+    o.push(R(roundEar(264, 148, 20), { g: "ear" }));
+    o.push(R(Cc(136, 150, 9), { g: "ear" }));
+    o.push(R(Cc(264, 150, 9), { g: "ear" }));
     o.push(R(smooth([
-        [158, 196], [200, 182], [242, 196], [236, 238], [200, 250], [164, 238],
+        [160, 188], [200, 176], [240, 188], [234, 226], [200, 238], [166, 226],
     ], 0.16), { g: "muzzle" }));
     o.push(R(smooth([
-        [118, 232], [100, 248], [108, 292], [148, 300], [168, 268], [152, 236],
+        [122, 228], [104, 244], [112, 286], [150, 294], [168, 262], [154, 232],
     ], 0.16), { g: "paw" }));
     o.push(R(smooth([
-        [282, 232], [300, 248], [292, 292], [252, 300], [232, 268], [248, 236],
+        [278, 228], [296, 244], [288, 286], [250, 294], [232, 262], [246, 232],
     ], 0.16), { g: "paw" }));
-    o.push(R(E(118, 262, 7, 8), { g: "pad" }));
-    o.push(R(E(132, 276, 7, 8), { g: "pad" }));
-    o.push(R(E(116, 278, 8, 6), { g: "pad" }));
-    o.push(R(E(282, 262, 7, 8), { g: "pad" }));
-    o.push(R(E(268, 276, 7, 8), { g: "pad" }));
-    o.push(R(E(284, 278, 8, 6), { g: "pad" }));
-    o.push(R(smooth([[154, 292], [142, 332], [182, 336], [192, 294]], 0.14), { g: "leg" }));
-    o.push(R(smooth([[208, 294], [218, 336], [258, 332], [248, 292]], 0.14), { g: "leg" }));
+    o.push(R(E(120, 258, 7, 8), { g: "pad" }));
+    o.push(R(E(134, 272, 7, 8), { g: "pad" }));
+    o.push(R(E(118, 274, 8, 6), { g: "pad" }));
+    o.push(R(E(280, 258, 7, 8), { g: "pad" }));
+    o.push(R(E(266, 272, 7, 8), { g: "pad" }));
+    o.push(R(E(282, 274, 8, 6), { g: "pad" }));
+    o.push(R(smooth([[156, 286], [144, 328], [182, 332], [192, 288]], 0.14), { g: "leg" }));
+    o.push(R(smooth([[208, 288], [218, 332], [256, 328], [246, 286]], 0.14), { g: "leg" }));
     o.push(R(smooth([
-        [166, 236, 1], [234, 236, 1], [234, 292, 1], [166, 292, 1],
+        [166, 232, 1], [234, 232, 1], [234, 288, 1], [166, 288, 1],
     ], 0.06), { g: "gift" }));
     o.push(R(smooth([
-        [194, 236], [206, 236], [206, 292], [194, 292],
+        [194, 232], [206, 232], [206, 288], [194, 288],
     ], 0.04), { g: "ribbon" }));
     o.push(R(smooth([
-        [166, 258], [234, 258], [234, 272], [166, 272],
+        [166, 254], [234, 254], [234, 268], [166, 268],
     ], 0.04), { g: "ribbon" }));
-    o.push(...bowAt(200, 230));
-    faceOn(o, { cy: 200, face: { whisker: 0, nose: 9, noseShape: "wide", er: 26, ey: 170, dx: 32, mouth: "w", mw: 10, my: 214 } });
+    o.push(...bowAt(200, 226));
+    faceOn(o, { cy: 196, face: { whisker: 0, nose: 8, noseShape: "wide", er: 14, ey: 164, dx: 24, mouth: "w", mw: 10, my: 206 } });
     return o;
 }
 function crescentMoon(cx, cy, r) {
@@ -1412,58 +1794,50 @@ function crescentMoon(cx, cy, r) {
         [cx - r * 0.12, cy - r * 0.38],
     ], 0.2);
 }
-/* A baby owl at the end of the book. Earlier pages stay as they are. */
 function owlet() {
     const o = [R(BG, { g: "bg" })];
-    o.push(R(crescentMoon(72, 64, 34), { g: "moon" }));
-    o.push(R(softStar(156, 40, 12), { g: "star" }));
-    o.push(R(softStar(300, 58, 11), { g: "star" }));
-    o.push(R(softStar(236, 28, 9), { g: "star" }));
+    o.push(R(crescentMoon(72, 64, 32), { g: "moon" }));
+    o.push(R(softStar(156, 40, 11), { g: "star" }));
+    o.push(R(softStar(300, 58, 10), { g: "star" }));
+    o.push(R(softStar(236, 28, 8), { g: "star" }));
     o.push(R(grassyHill(328), { g: "snow" }));
     o.push(R(perch(300), { g: "branch" }));
-    const opt = { cy: 186, side: 84, top: 92, bot: 72, earH: 0, paw: 0, cheek: 8, belly: false };
+    const opt = { cy: 186, side: 64, top: 58, bot: 86, earH: 0, paw: 0, belly: false, bodyPath: owlBody() };
     putBody(o, opt);
     o.push(R(smooth([
-        [124, 186], [72, 168], [54, 206], [90, 246], [150, 230], [162, 200],
-    ], 0.18), { g: "wing" }));
+        [142, 172], [114, 192], [110, 220], [118, 242], [112, 254], [132, 264], [150, 250], [158, 214], [152, 184],
+    ], 0.14), { g: "wing" }));
     o.push(R(smooth([
-        [276, 186], [328, 168], [346, 206], [310, 246], [250, 230], [238, 200],
-    ], 0.18), { g: "wing" }));
+        [258, 172], [286, 192], [290, 220], [282, 242], [288, 254], [268, 264], [250, 250], [242, 214], [248, 184],
+    ], 0.14), { g: "wing" }));
     o.push(R(smooth([
-        [158, 108], [152, 84], [170, 70], [186, 92], [178, 114],
-    ], 0.2), { g: "ear" }));
+        [158, 118], [148, 78, 1], [176, 96], [178, 122],
+    ], 0.16), { g: "ear" }));
     o.push(R(smooth([
-        [242, 108], [248, 84], [230, 70], [214, 92], [222, 114],
-    ], 0.2), { g: "ear" }));
-    o.push(R(E(200, 176, 54, 48), { g: "disc" }));
-    o.push(R(feather(168, 236, 20, 9, 1.15), { g: "feather" }));
-    o.push(R(feather(200, 248, 18, 8, 1.55), { g: "feather" }));
-    o.push(R(feather(232, 236, 20, 9, 1.95), { g: "feather" }));
-    o.push(...scarfOn(246));
-    o.push(R(smooth([[166, 262], [156, 292], [184, 296], [190, 264]], 0.14), { g: "leg" }));
-    o.push(R(smooth([[210, 264], [216, 296], [244, 292], [234, 262]], 0.14), { g: "leg" }));
-    o.push(R(smooth([[150, 288], [138, 300], [160, 304], [168, 292]], 0.12), { g: "claw" }));
-    o.push(R(smooth([[232, 292], [240, 304], [262, 300], [250, 288]], 0.12), { g: "claw" }));
-    o.push(R(smooth([[200, 198, 1], [184, 218], [216, 218]], 0.1), { g: "beak" }));
-    faceOn(o, { cy: 186, face: { mouth: "none", nose: 0, er: 30, ey: 164, dx: 28 } });
+        [242, 118], [252, 78, 1], [224, 96], [222, 122],
+    ], 0.16), { g: "ear" }));
+    o.push(R(E(200, 172, 48, 42), { g: "disc" }));
+    o.push(R(feather(170, 230, 18, 8, 1.15), { g: "feather" }));
+    o.push(R(feather(200, 242, 16, 7, 1.55), { g: "feather" }));
+    o.push(R(feather(230, 230, 18, 8, 1.95), { g: "feather" }));
+    o.push(...scarfOn(242));
+    o.push(R(smooth([[168, 258], [158, 290], [184, 294], [190, 260]], 0.14), { g: "leg" }));
+    o.push(R(smooth([[210, 260], [216, 294], [242, 290], [232, 258]], 0.14), { g: "leg" }));
+    o.push(R(smooth([[152, 286], [140, 298], [162, 302], [170, 290]], 0.12), { g: "claw" }));
+    o.push(R(smooth([[230, 290], [238, 302], [260, 298], [248, 286]], 0.12), { g: "claw" }));
+    o.push(R(smooth([[200, 190, 1], [186, 208], [214, 208]], 0.1), { g: "beak" }));
+    faceOn(o, { cy: 186, face: { mouth: "none", nose: 0, er: 14, ey: 160, dx: 22 } });
     return o;
 }
 function flakeBlob(cx, cy, r) {
-    const pts = [];
-    for (let i = 0; i < 12; i++) {
-        const a = -Math.PI / 2 + (i * Math.PI) / 6;
-        const rad = i % 2 === 0 ? r : r * 0.38;
-        pts.push([cx + Math.cos(a) * rad, cy + Math.sin(a) * rad]);
-    }
-    return smooth(pts, 0.16);
+    return flakeShape(cx, cy, r);
 }
-/* A baby seal at the end of the book. Earlier pages stay as they are. */
 function pup() {
     const o = prettyScene("snow");
-    o.push(R(flakeBlob(150, 52, 14), { g: "flake" }));
-    o.push(R(flakeBlob(292, 86, 12), { g: "flake" }));
-    o.push(R(Cc(336, 148, 12), { g: "bub" }));
-    o.push(R(Cc(108, 132, 9), { g: "bub" }));
+    o.push(R(flakeBlob(150, 52, 13), { g: "flake" }));
+    o.push(R(flakeBlob(292, 86, 11), { g: "flake" }));
+    o.push(R(Cc(336, 148, 11), { g: "bub" }));
+    o.push(R(Cc(108, 132, 8), { g: "bub" }));
     o.push(R(smooth([
         [70, 286], [140, 258], [230, 250], [320, 262], [372, 292], [330, 328], [180, 340], [86, 318],
     ], 0.16), { g: "ice" }));
@@ -1473,13 +1847,19 @@ function pup() {
     o.push(R(smooth([
         [292, 228], [338, 236], [356, 262], [318, 268], [286, 248],
     ], 0.16), { g: "flipper" }));
-    const opt = { cy: 196, side: 102, top: 82, bot: 64, earH: 0, paw: 0, cheek: 8, belly: false };
+    const opt = {
+        cy: 196, side: 88, top: 62, bot: 70, earH: 0, paw: 0, belly: false,
+        bodyPath: smooth([
+            [118, 188], [168, 156], [230, 150], [286, 168], [318, 206], [304, 246],
+            [246, 268], [176, 262], [124, 236], [108, 208],
+        ], 0.16),
+    };
     putBody(o, opt);
     o.push(R(smooth([
-        [118, 214], [96, 236], [108, 268], [146, 258], [148, 228],
+        [124, 214], [100, 236], [112, 266], [148, 256], [150, 228],
     ], 0.16), { g: "flipper" }));
     o.push(R(smooth([
-        [168, 228], [156, 258], [178, 278], [206, 262], [198, 234],
+        [170, 228], [158, 256], [180, 276], [206, 260], [198, 234],
     ], 0.16), { g: "flipper" }));
     o.push(R(smooth([
         [146, 188], [200, 172], [254, 188], [246, 212], [200, 204], [154, 212],
@@ -1490,23 +1870,29 @@ function pup() {
     o.push(R(smooth([
         [168, 176], [200, 164], [232, 176], [226, 206], [200, 216], [174, 206],
     ], 0.16), { g: "muzzle" }));
-    faceOn(o, { cy: 196, face: { whisker: 28, nose: 8, noseShape: "wide", er: 26, ey: 168, dx: 30, mouth: "w", mw: 9, my: 196 } });
+    faceOn(o, { cy: 196, face: { whisker: 26, nose: 7, noseShape: "wide", er: 14, ey: 164, dx: 24, mouth: "w", mw: 9, my: 192 } });
     return o;
 }
-/* A baby bunny at the end of the book. Earlier pages stay as they are. */
 function snowbun() {
     const o = prettyScene("snow");
-    o.push(R(flakeBlob(158, 46, 13), { g: "flake" }));
-    o.push(R(flakeBlob(304, 78, 11), { g: "flake" }));
-    o.push(R(softStar(228, 32, 10), { g: "star" }));
-    o.push(R(softStar(118, 88, 9), { g: "star" }));
-    o.push(R(smooth([[328, 188, 1], [298, 258], [358, 258]], 0.08), { g: "pine" }));
-    o.push(R(ribbon([[328, 250], [328, 286]], 6, 6), { g: "trunk" }));
+    o.push(R(flakeBlob(158, 46, 12), { g: "flake" }));
+    o.push(R(flakeBlob(304, 78, 10), { g: "flake" }));
+    o.push(R(softStar(228, 32, 9), { g: "star" }));
+    o.push(R(softStar(118, 88, 8), { g: "star" }));
+    o.push(R(pineShape(328, 186, 260, 38), { g: "pine" }));
+    o.push(R(ribbon([[328, 250], [328, 286]], 5, 5), { g: "trunk" }));
     o.push(R(smooth([
         [70, 320], [140, 286], [240, 278], [340, 298], [300, 348], [110, 350],
     ], 0.16), { g: "drift" }));
-    o.push(R(Cc(318, 236, 24), { g: "tail" }));
-    const opt = { cy: 198, side: 84, top: 86, bot: 80, earH: 0, paw: 0, cheek: 14, belly: false };
+    o.push(R(Cc(312, 236, 20), { g: "tail" }));
+    const opt = {
+        cy: 196, side: 70, top: 60, bot: 94, earH: 0, paw: 0, belly: false,
+        bodyPath: sitBody([
+            [200, 142], [168, 136], [146, 154], [132, 184], [128, 218],
+            [140, 250], [168, 272], [200, 278], [232, 272], [260, 250],
+            [272, 218], [268, 184], [254, 154], [232, 136],
+        ]),
+    };
     putBody(o, opt);
     o.push(R(smooth([
         [156, 128], [174, 90], [200, 76], [226, 90], [244, 128], [226, 116], [200, 102], [174, 116],
@@ -1514,66 +1900,65 @@ function snowbun() {
     o.push(R(smooth([
         [154, 116], [200, 104], [246, 116], [240, 136], [200, 126], [160, 136],
     ], 0.16), { g: "brim" }));
-    o.push(R(Cc(200, 68, 14), { g: "pom" }));
+    o.push(R(Cc(200, 68, 13), { g: "pom" }));
     o.push(R(smooth([
-        [132, 148], [98, 156], [74, 210], [86, 268], [120, 262], [136, 200], [146, 162],
+        [154, 132], [142, 112], [128, 126], [122, 162], [124, 204], [136, 228], [150, 214], [156, 176], [160, 146],
     ], 0.16), { g: "ear" }));
     o.push(R(smooth([
-        [112, 176], [96, 214], [104, 248], [124, 242], [128, 198],
+        [142, 152], [134, 176], [136, 204], [146, 208], [152, 180], [148, 156],
     ], 0.16), { g: "ear" }));
     o.push(R(smooth([
-        [268, 148], [302, 156], [326, 210], [314, 268], [280, 262], [264, 200], [254, 162],
+        [246, 132], [258, 112], [272, 126], [278, 162], [276, 204], [264, 228], [250, 214], [244, 176], [240, 146],
     ], 0.16), { g: "ear" }));
     o.push(R(smooth([
-        [288, 176], [304, 214], [296, 248], [276, 242], [272, 198],
+        [258, 152], [266, 176], [264, 204], [254, 208], [248, 180], [252, 156],
     ], 0.16), { g: "ear" }));
     o.push(R(smooth([
-        [148, 236], [200, 222], [252, 236], [244, 258], [200, 250], [156, 258],
+        [150, 232], [200, 220], [250, 232], [242, 254], [200, 246], [158, 254],
     ], 0.16), { g: "scarf" }));
-    o.push(R(smooth([[174, 228], [190, 228], [192, 256], [176, 256]], 0.08), { g: "stripe" }));
-    o.push(R(smooth([[212, 228], [228, 228], [224, 256], [208, 256]], 0.08), { g: "stripe" }));
-    o.push(R(ribbon([[246, 248], [278, 274], [268, 304]], 11, 9), { g: "scarf" }));
+    o.push(R(smooth([[174, 226], [190, 226], [192, 252], [176, 252]], 0.08), { g: "stripe" }));
+    o.push(R(smooth([[212, 226], [228, 226], [224, 252], [208, 252]], 0.08), { g: "stripe" }));
+    o.push(R(ribbon([[244, 244], [276, 270], [266, 300]], 10, 8), { g: "scarf" }));
     o.push(R(smooth([
-        [166, 258], [154, 278], [170, 296], [196, 288], [190, 260],
+        [166, 254], [154, 274], [170, 292], [196, 284], [190, 256],
     ], 0.16), { g: "paw" }));
     o.push(R(smooth([
-        [210, 260], [204, 288], [230, 296], [246, 278], [234, 258],
+        [210, 256], [204, 284], [230, 292], [246, 274], [234, 254],
     ], 0.16), { g: "paw" }));
-    faceOn(o, { cy: 198, face: { whisker: 0, nose: 7, noseShape: "wide", er: 28, ey: 168, dx: 30, mouth: "smile", mw: 10, my: 204 } });
+    faceOn(o, { cy: 196, face: { whisker: 0, nose: 6, noseShape: "wide", er: 14, ey: 164, dx: 22, mouth: "smile", mw: 10, my: 198 } });
     return o;
 }
-/* A baby kitten at the end of the book. Earlier pages stay as they are. */
 function kitten() {
     const o = prettyScene("snow");
-    o.push(R(softStar(148, 46, 11), { g: "star" }));
-    o.push(R(softStar(304, 68, 10), { g: "star" }));
-    o.push(R(flakeBlob(236, 40, 12), { g: "flake" }));
+    o.push(R(softStar(148, 46, 10), { g: "star" }));
+    o.push(R(softStar(304, 68, 9), { g: "star" }));
+    o.push(R(flakeBlob(236, 40, 11), { g: "flake" }));
     o.push(...hollyAt(64, 292));
-    o.push(R(Cc(78, 188, 16), { g: "bell" }));
+    o.push(R(Cc(78, 188, 14), { g: "bell" }));
     o.push(R(smooth([
-        [138, 214], [248, 210], [262, 248], [258, 292],
-        [286, 318], [332, 328], [348, 352], [318, 372],
-        [268, 364], [220, 348], [168, 352], [132, 328],
-        [124, 278], [128, 236],
-    ], 0.16), { g: "stocking" }));
+        [140, 214], [248, 210], [262, 244], [258, 282],
+        [252, 312], [238, 332], [268, 346], [314, 340],
+        [348, 352], [334, 374], [286, 366], [232, 352],
+        [176, 358], [138, 336], [124, 300], [126, 252], [128, 230],
+    ], 0.12), { g: "stocking" }));
     o.push(R(smooth([
-        [292, 322], [340, 318], [362, 344], [344, 368], [300, 362], [286, 340],
-    ], 0.16), { g: "toe" }));
+        [304, 326], [342, 322], [366, 344], [350, 370], [310, 364], [294, 344],
+    ], 0.12), { g: "toe" }));
     o.push(R(smooth([
-        [146, 156], [164, 124], [200, 112], [236, 124], [254, 156], [246, 196], [200, 208], [154, 196],
+        [150, 154], [168, 124], [200, 112], [232, 124], [250, 154], [242, 192], [200, 204], [158, 192],
     ], 0.16), { g: "head" }));
     o.push(R(smooth([
-        [158, 132], [148, 100], [166, 84], [186, 104], [178, 128],
-    ], 0.18), { g: "ear" }));
+        [158, 136], [146, 108], [154, 78, 1], [176, 96], [180, 124],
+    ], 0.12), { g: "ear" }));
     o.push(R(smooth([
-        [242, 132], [252, 100], [234, 84], [214, 104], [222, 128],
-    ], 0.18), { g: "ear" }));
+        [242, 136], [254, 108], [246, 78, 1], [224, 96], [220, 124],
+    ], 0.12), { g: "ear" }));
     o.push(R(smooth([
-        [162, 124], [156, 104], [168, 94], [178, 110], [172, 124],
-    ], 0.18), { g: "ear" }));
+        [162, 126], [156, 104], [160, 88, 1], [172, 102], [172, 120],
+    ], 0.12), { g: "ear" }));
     o.push(R(smooth([
-        [238, 124], [244, 104], [232, 94], [222, 110], [228, 124],
-    ], 0.18), { g: "ear" }));
+        [238, 126], [244, 104], [240, 88, 1], [228, 102], [228, 120],
+    ], 0.12), { g: "ear" }));
     o.push(R(smooth([
         [118, 198], [150, 180], [200, 172], [252, 180], [274, 200],
         [266, 228], [200, 216], [126, 228],
@@ -1585,51 +1970,57 @@ function kitten() {
     o.push(R(smooth([
         [228, 200], [224, 226], [252, 234], [266, 214], [250, 196],
     ], 0.16), { g: "paw" }));
-    faceOn(o, { face: { whisker: 26, nose: 7, noseShape: "wide", er: 26, ey: 146, dx: 28, mouth: "smile", mw: 9, my: 178, wy: 160 } });
+    faceOn(o, { face: { whisker: 24, nose: 6, noseShape: "wide", er: 13, ey: 146, dx: 22, mouth: "smile", mw: 9, my: 174, wy: 158 } });
     return o;
 }
-/* A baby panda at the end of the book. Earlier pages stay as they are. */
 function bao() {
     const o = prettyScene("snow");
-    o.push(R(flakeBlob(150, 48, 13), { g: "flake" }));
-    o.push(R(softStar(304, 62, 11), { g: "star" }));
-    o.push(R(softStar(236, 34, 9), { g: "star" }));
-    o.push(R(roundEar(122, 112, 26), { g: "ear" }));
-    o.push(R(roundEar(278, 112, 26), { g: "ear" }));
-    const opt = { cy: 196, side: 86, top: 92, bot: 78, earH: 0, paw: 0, cheek: 12, belly: false };
+    o.push(R(flakeBlob(150, 48, 12), { g: "flake" }));
+    o.push(R(softStar(304, 62, 10), { g: "star" }));
+    o.push(R(softStar(236, 34, 8), { g: "star" }));
+    o.push(R(roundEar(146, 136, 20), { g: "ear" }));
+    o.push(R(roundEar(254, 136, 20), { g: "ear" }));
+    const opt = {
+        cy: 192, side: 72, top: 62, bot: 94, earH: 0, paw: 0, belly: false,
+        bodyPath: sitBody([
+            [200, 138], [168, 128], [144, 148], [132, 178],
+            [126, 214], [132, 248], [156, 276], [200, 286],
+            [244, 276], [268, 248], [274, 214], [268, 178],
+            [256, 148], [232, 128],
+        ]),
+    };
     putBody(o, opt);
     o.push(R(smooth([
-        [132, 168], [176, 152], [190, 198], [158, 216], [124, 192],
+        [136, 164], [176, 150], [188, 190], [158, 206], [128, 186],
     ], 0.16), { g: "patch" }));
     o.push(R(smooth([
-        [268, 168], [224, 152], [210, 198], [242, 216], [276, 192],
+        [264, 164], [224, 150], [212, 190], [242, 206], [272, 186],
     ], 0.16), { g: "patch" }));
     o.push(R(smooth([
-        [118, 214], [96, 236], [108, 272], [146, 264], [150, 228],
+        [122, 210], [100, 232], [112, 266], [148, 258], [152, 224],
     ], 0.16), { g: "paw" }));
     o.push(R(smooth([
-        [282, 214], [304, 236], [292, 272], [254, 264], [250, 228],
+        [278, 210], [300, 232], [288, 266], [252, 258], [248, 224],
     ], 0.16), { g: "paw" }));
     o.push(R(smooth([
-        [158, 292], [146, 328], [184, 332], [194, 294],
+        [160, 286], [148, 324], [184, 328], [194, 288],
     ], 0.14), { g: "leg" }));
     o.push(R(smooth([
-        [206, 294], [216, 332], [254, 328], [242, 292],
+        [206, 288], [216, 328], [252, 324], [240, 286],
     ], 0.14), { g: "leg" }));
     o.push(R(smooth([
-        [164, 232, 1], [236, 232, 1], [236, 292, 1], [164, 292, 1],
+        [164, 228, 1], [236, 228, 1], [236, 288, 1], [164, 288, 1],
     ], 0.06), { g: "gift" }));
     o.push(R(smooth([
-        [194, 232], [206, 232], [206, 292], [194, 292],
+        [194, 228], [206, 228], [206, 288], [194, 288],
     ], 0.04), { g: "ribbon" }));
     o.push(R(smooth([
-        [164, 254], [236, 254], [236, 268], [164, 268],
+        [164, 250], [236, 250], [236, 264], [164, 264],
     ], 0.04), { g: "ribbon" }));
-    o.push(...bowAt(200, 226));
-    faceOn(o, { cy: 196, face: { whisker: 0, nose: 8, noseShape: "wide", er: 22, ey: 176, dx: 32, mouth: "smile", mw: 10, my: 214 } });
+    o.push(...bowAt(200, 222));
+    faceOn(o, { cy: 192, face: { whisker: 0, nose: 7, noseShape: "wide", er: 13, ey: 170, dx: 24, mouth: "smile", mw: 10, my: 206 } });
     return o;
 }
-
 const PAGES = [
     { id: "lotus", name: "Lotus Bloom", kind: "mandala", regions: lotus() },
     { id: "compass", name: "Star Compass", kind: "mandala", regions: compass() },
