@@ -554,6 +554,16 @@
         s.style.animationDelay = ((i % 5) * 0.06) + 's';
         layer.append(s);
       }
+      for (let i = 0; i < 12; i++) {
+        const flake = document.createElement('span');
+        flake.className = 'snow';
+        flake.textContent = i % 3 === 0 ? '✦' : '❄';
+        flake.style.left = (4 + Math.random() * 90) + '%';
+        flake.style.fontSize = (16 + (i % 4) * 4) + 'px';
+        flake.style.top = (2 + (i % 5) * 8) + '%';
+        flake.style.animationDelay = ((i % 6) * 0.08) + 's';
+        layer.append(flake);
+      }
     }
     const msg = document.createElement('p');
     msg.textContent = 'Page finished!';
