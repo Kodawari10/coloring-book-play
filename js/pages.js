@@ -2068,6 +2068,47 @@ function squirrel() {
     o.push(L(whiskers(132, 168, 16, -1)));
     return o;
 }
+/* A baby hedgehog at the end of the book. Earlier pages stay as they are. */
+function hoglet() {
+    const o = [R(BG, { g: "bg" })];
+    o.push(R(fluffyCloud(70, 50, 30), { g: "cloud" }));
+    o.push(R(grassyHill(318), { g: "snow" }));
+    o.push(R(flakeShape(156, 42, 11), { g: "flake" }));
+    o.push(R(flakeShape(230, 64, 10), { g: "flake" }));
+    o.push(R(flakeShape(292, 40, 9), { g: "flake" }));
+    o.push(R("M118 292C168 278 236 276 292 286C318 292 328 308 312 318C268 330 196 332 142 322C112 316 104 302 118 292Z", { g: "nest" }));
+    o.push(R("M214 168C248 142 292 138 322 158C348 176 356 210 346 244C336 276 308 296 274 300C246 302 222 288 214 262C206 236 204 196 214 168Z", { g: "coat" }));
+    [[248, 176, -0.55], [276, 164, -0.28], [304, 168, 0.02], [328, 184, 0.32]].forEach((s) => {
+        o.push(R(feather(s[0], s[1], 20, 6.5, s[2]), { g: "spine" }));
+    });
+    [[244, 206, -0.35], [274, 196, -0.08], [304, 200, 0.22], [330, 216, 0.5]].forEach((s) => {
+        o.push(R(feather(s[0], s[1], 20, 6.5, s[2]), { g: "spine" }));
+    });
+    [[246, 236, -0.15], [276, 228, 0.12], [306, 232, 0.4], [328, 248, 0.68]].forEach((s) => {
+        o.push(R(feather(s[0], s[1], 18, 6, s[2]), { g: "spine" }));
+    });
+    [[252, 264, 0.08], [280, 258, 0.32], [308, 262, 0.58]].forEach((s) => {
+        o.push(R(feather(s[0], s[1], 16, 5.5, s[2]), { g: "spine" }));
+    });
+    o.push(R("M132 196C118 184 120 164 136 154C148 136 170 128 192 134C214 140 226 158 222 178C218 196 206 208 190 214C206 226 214 248 208 270C200 292 176 304 150 300C124 296 108 276 112 252C116 230 124 214 132 196Z", { g: "body" }));
+    o.push(R(E(176, 128, 11, 12), { g: "ear" }));
+    o.push(R(E(208, 132, 10, 11), { g: "ear" }));
+    o.push(R(E(176, 129, 5.5, 6.5), { g: "ear" }));
+    o.push(R(E(208, 133, 5, 6), { g: "ear" }));
+    o.push(R("M128 188C140 178 156 182 158 194C156 206 142 212 130 206C122 200 122 192 128 188Z", { g: "cheek" }));
+    o.push(R("M108 176C120 166 138 168 144 180C144 194 132 204 118 200C106 196 102 184 108 176Z", { g: "snout" }));
+    o.push(R("M146 232C136 224 126 228 126 238C128 248 138 252 148 246C154 240 154 234 146 232Z", { g: "paw" }));
+    o.push(R("M168 236C178 228 190 232 190 242C188 252 178 256 168 250C162 244 162 238 168 236Z", { g: "paw" }));
+    o.push(...hollyAt(168, 248));
+    o.push(R(E(142, 198, 9, 6), { g: "blush" }));
+    o.push(R(E(158, 172, 8.5, 9.5), { base: "ink", g: "eye" }));
+    o.push(R(Cc(161, 168, 3), { base: "white", g: "hl" }));
+    o.push(R(Cc(154, 176, 1.8), { base: "white", g: "hl2" }));
+    o.push(R(E(112, 182, 4.2, 3.4), { g: "nose" }));
+    o.push(R(smileMouth(124, 192, 6), { g: "mouth" }));
+    o.push(L(whiskers(120, 186, 14, -1)));
+    return o;
+}
 const PAGES = [
     { id: "lotus", name: "Lotus Bloom", kind: "mandala", regions: lotus() },
     { id: "compass", name: "Star Compass", kind: "mandala", regions: compass() },
@@ -2122,6 +2163,7 @@ const PAGES = [
     { id: "kitten", name: "Baby Kitten", kind: "animal", fresh: true, regions: kitten() },
     { id: "bao", name: "Baby Panda", kind: "animal", fresh: true, regions: bao() },
     { id: "squirrel", name: "Baby Squirrel", kind: "animal", fresh: true, regions: squirrel() },
+    { id: "hoglet", name: "Baby Hedgehog", kind: "animal", fresh: true, regions: hoglet() },
 ];
 /* A printed page number is fixed: page n is always this drawing, and no drawing is on two pages. */
 PAGES.forEach(function (page, index) { page.number = index + 1; });

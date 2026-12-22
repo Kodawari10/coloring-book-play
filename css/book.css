@@ -481,6 +481,8 @@ main{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:16px 14p
 .magic-label{font-family:var(--serif);font-size:11px;text-align:center}
 .color-readout{display:flex;align-items:center;gap:8px;margin:6px 0}
 .swatch-lg{width:42px;height:42px;border-radius:12px;border:1px solid var(--line)}
+.swatch-lg.pop{animation:swatchPop .42s ease}
+@keyframes swatchPop{40%{transform:scale(1.18)}100%{transform:scale(1)}}
 .hex{font-variant-numeric:tabular-nums;color:var(--muted);font-size:13px}
 .cname{font-weight:700;font-size:14px;line-height:1.2}
 input[type="range"]{width:100%;accent-color:var(--accent)}
@@ -667,7 +669,7 @@ body[data-coloring="1"].supplies-open .stationery{
 body[data-coloring="1"] .doodle{opacity:.25}
 
 @media (prefers-reduced-motion: reduce){
-  .sheet.turn-next,.sheet.turn-prev,.leaf.turn-next,.leaf.turn-prev,.mascot-arm,.doodle,.sheet.done:before,.confetti span,.confetti p,.bloom,.sheet.bloom-fade,.snow i,.sheet canvas.wiggle,.wiggle-bit{animation:none}
+  .sheet.turn-next,.sheet.turn-prev,.leaf.turn-next,.leaf.turn-prev,.mascot-arm,.doodle,.sheet.done:before,.confetti span,.confetti p,.bloom,.sheet.bloom-fade,.snow i,.sheet canvas.wiggle,.wiggle-bit,.swatch-lg.pop{animation:none}
   .doodle{display:none}
   .thumb{transition:none}
 }

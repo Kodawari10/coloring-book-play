@@ -718,10 +718,19 @@
       toast('That shape has no color yet. Pick a colored one!');
       return;
     }
+    const patterned = typeof paint === 'string' && paint.indexOf('pat:') === 0;
     pickHex(hex.toLowerCase());
     pushRecent(colorHex());
     tap('pop');
-    toast('Picked ' + colorHex().toUpperCase() + ' ✦');
+    popSwatch();
+    toast(patterned ? 'That shape is a pattern, so I picked its crayon color.' : 'Picked ' + colorLabel(colorHex()) + ' ✦');
+  }
+  function popSwatch() {
+    const swatch = $('#currentSwatch');
+    if (!swatch || reduceMotion) return;
+    swatch.classList.remove('pop');
+    void swatch.offsetWidth;
+    swatch.classList.add('pop');
   }
   function placeStamp(page, x, y) {
     if (x < 4 || y < 4 || x > 396 || y > 396) return;
