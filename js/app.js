@@ -86,6 +86,9 @@
       const squirrelPage = PAGES.find((p) => p.id === 'squirrel');
       const squirrelSaved = v.fills.squirrel;
       if (squirrelPage && Array.isArray(squirrelSaved) && squirrelSaved.length !== squirrelPage.regions.length) delete v.fills.squirrel;
+      const lambPage = PAGES.find((p) => p.id === 'lamb');
+      const lambSaved = v.fills.lamb;
+      if (lambPage && Array.isArray(lambSaved) && lambSaved.length !== lambPage.regions.length) delete v.fills.lamb;
       v.sfx = v.sfx === true;
       v.sfxVolume = clampVol(v.sfxVolume, 0.35);
       v.tuning = v.tuning === '528' ? '528' : '432';
