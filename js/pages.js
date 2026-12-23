@@ -2109,6 +2109,45 @@ function hoglet() {
     o.push(L(whiskers(120, 186, 14, -1)));
     return o;
 }
+/* A baby lamb at the end of the book. Earlier pages stay as they are. */
+function lamb() {
+    const o = [R(BG, { g: "bg" })];
+    o.push(R(fluffyCloud(68, 48, 30), { g: "cloud" }));
+    o.push(R(grassyHill(312), { g: "snow" }));
+    o.push(R(pineShape(58, 196, 292, 34), { g: "pine" }));
+    o.push(R(ribbon([[58, 284], [58, 318]], 5, 5), { g: "trunk" }));
+    o.push(R(pineShape(346, 188, 286, 36), { g: "pine" }));
+    o.push(R(ribbon([[346, 278], [346, 314]], 5, 5), { g: "trunk" }));
+    o.push(R(flakeShape(148, 40, 11), { g: "flake" }));
+    o.push(R(flakeShape(214, 62, 10), { g: "flake" }));
+    o.push(R(flakeShape(286, 38, 9), { g: "flake" }));
+    o.push(R(flakeShape(112, 86, 8), { g: "flake" }));
+    o.push(R("M150 286C156 274 168 272 174 282C172 298 164 310 154 314C146 306 144 294 150 286Z", { g: "leg" }));
+    o.push(R("M232 286C238 274 250 272 256 282C254 298 246 310 236 314C228 306 226 294 232 286Z", { g: "leg" }));
+    o.push(R("M168 292C176 278 190 274 198 286C196 304 184 318 172 322C164 312 162 300 168 292Z", { g: "leg" }));
+    o.push(R("M214 292C222 278 236 276 242 288C240 306 228 320 216 322C208 312 208 300 214 292Z", { g: "leg" }));
+    o.push(R("M148 306C154 300 166 300 170 308C168 316 156 318 148 314C144 310 144 308 148 306Z", { g: "hoof" }));
+    o.push(R("M234 306C240 300 252 300 256 308C254 316 242 318 234 314C230 310 230 308 234 306Z", { g: "hoof" }));
+    o.push(R("M164 314C170 308 184 308 188 316C186 324 172 326 164 322C160 318 160 316 164 314Z", { g: "hoof" }));
+    o.push(R("M214 316C220 310 234 310 238 318C236 326 222 328 214 324C210 320 210 318 214 316Z", { g: "hoof" }));
+    o.push(R("M148 188C132 176 128 154 142 140C138 124 154 112 170 118C176 104 196 100 208 112C222 104 240 112 242 128C258 132 266 150 256 164C270 176 268 198 254 210C266 226 258 248 240 256C246 274 230 290 210 288C198 300 176 298 166 284C148 286 134 270 138 252C122 242 122 220 136 208C128 196 136 184 148 188Z", { g: "fleece" }));
+    o.push(R("M156 168C148 150 158 132 176 128C192 124 208 134 210 150C214 166 204 182 188 186C170 190 158 180 156 168Z", { g: "face" }));
+    o.push(R("M148 156C128 150 112 162 114 178C122 186 140 182 150 170C154 162 152 156 148 156Z", { g: "ear" }));
+    o.push(R("M214 154C234 146 252 156 250 174C242 184 224 180 214 168C210 160 210 154 214 154Z", { g: "ear" }));
+    o.push(R("M168 168C176 160 192 160 198 170C196 182 184 188 172 184C164 180 162 172 168 168Z", { g: "muzzle" }));
+    o.push(R("M162 214C176 206 198 206 210 216C206 228 190 234 174 230C164 226 158 220 162 214Z", { g: "ribbon" }));
+    o.push(R("M176 226C168 222 164 230 168 238C176 244 188 242 192 234C192 226 184 224 176 226Z", { g: "bow" }));
+    o.push(R("M186 236C180 234 176 240 180 246C186 250 194 248 196 242C196 236 190 234 186 236Z", { g: "bow" }));
+    o.push(R(Cc(188, 252, 9), { g: "bell" }));
+    o.push(R(E(176, 176, 8, 5.5), { g: "blush" }));
+    o.push(R(E(184, 156, 7.5, 8.5), { base: "ink", g: "eye" }));
+    o.push(R(Cc(186, 153, 2.6), { base: "white", g: "hl" }));
+    o.push(R(Cc(181, 159, 1.6), { base: "white", g: "hl2" }));
+    o.push(R(E(184, 174, 3.6, 2.8), { g: "nose" }));
+    o.push(R(smileMouth(184, 182, 6), { g: "mouth" }));
+    o.push(L("M176 150Q184 146 192 150"));
+    return o;
+}
 const PAGES = [
     { id: "lotus", name: "Lotus Bloom", kind: "mandala", regions: lotus() },
     { id: "compass", name: "Star Compass", kind: "mandala", regions: compass() },
@@ -2164,6 +2203,7 @@ const PAGES = [
     { id: "bao", name: "Baby Panda", kind: "animal", fresh: true, regions: bao() },
     { id: "squirrel", name: "Baby Squirrel", kind: "animal", fresh: true, regions: squirrel() },
     { id: "hoglet", name: "Baby Hedgehog", kind: "animal", fresh: true, regions: hoglet() },
+    { id: "lamb", name: "Baby Lamb", kind: "animal", fresh: true, regions: lamb() },
 ];
 /* A printed page number is fixed: page n is always this drawing, and no drawing is on two pages. */
 PAGES.forEach(function (page, index) { page.number = index + 1; });
@@ -2321,6 +2361,24 @@ function paintPattern(ctx, path, spec) {
     }
     else if (kind === "stars") {
         motifGrid(32, (x, y) => starAt(ctx, x, y, 8));
+    }
+    else if (kind === "holly") {
+        const leaf = mixHex(ink, "#2f7a45", 0.35);
+        const berry = mixHex(ink, "#d6455d", 0.28);
+        motifGrid(38, (x, y, row, col) => {
+            ctx.fillStyle = leaf;
+            ctx.beginPath();
+            ctx.ellipse(x - 6, y, 8, 4.2, -0.7, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.beginPath();
+            ctx.ellipse(x + 6, y - 1, 8, 4.2, 0.7, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.fillStyle = berry;
+            ctx.beginPath();
+            ctx.arc(x - 2, y + 6, 3.1, 0, Math.PI * 2);
+            ctx.arc(x + 3, y + 7, 3.1, 0, Math.PI * 2);
+            ctx.fill();
+        });
     }
     else if (kind === "rainbow") {
         const hsl = hexToHsl(ink);

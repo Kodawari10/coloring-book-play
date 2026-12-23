@@ -106,7 +106,7 @@
       v.volume = Math.min(1, Math.max(0, v.volume));
       if (v.stamp !== 'heart' && v.stamp !== 'star' && v.stamp !== 'spark' && v.stamp !== 'flower') v.stamp = 'heart';
       if (v.magic !== 'dots' && v.magic !== 'stripe' && v.magic !== 'wash') v.magic = 'dots';
-      if (!['solid', 'glitter', 'dots', 'stripe', 'hearts', 'stars', 'rainbow', 'snowflake', 'shimmer', 'twinkle', 'candy'].includes(v.pattern)) v.pattern = 'solid';
+      if (!['solid', 'glitter', 'dots', 'stripe', 'hearts', 'stars', 'rainbow', 'snowflake', 'shimmer', 'twinkle', 'candy', 'holly'].includes(v.pattern)) v.pattern = 'solid';
       v.snow = v.snow === true;
       if (v.tool !== 'fill' && v.tool !== 'erase' && v.tool !== 'stamp' && v.tool !== 'magic') v.tool = 'fill';
       return v;
@@ -1019,6 +1019,7 @@
     ['shimmer', 'Shimmer'],
     ['twinkle', 'Twinkle lights'],
     ['candy', 'Candy cane'],
+    ['holly', 'Holly'],
   ];
   function syncPattern() {
     const kind = state.pattern || 'solid';
@@ -1617,7 +1618,7 @@
     state.stickers = cleanStickers(s.stickers);
     if (s.stamp === 'star' || s.stamp === 'spark' || s.stamp === 'flower' || s.stamp === 'heart') state.stamp = s.stamp;
     if (s.magic === 'stripe' || s.magic === 'wash' || s.magic === 'dots') state.magic = s.magic;
-    state.pattern = ['glitter', 'dots', 'stripe', 'hearts', 'stars', 'rainbow', 'snowflake', 'shimmer', 'twinkle', 'candy'].includes(s.pattern) ? s.pattern : 'solid';
+    state.pattern = ['glitter', 'dots', 'stripe', 'hearts', 'stars', 'rainbow', 'snowflake', 'shimmer', 'twinkle', 'candy', 'holly'].includes(s.pattern) ? s.pattern : 'solid';
     state.order = cleanOrder(s.order);
     state.snow = s.snow === true;
     state.days = window.CB_DAY.adopt(s.days, new Date(), 120);
