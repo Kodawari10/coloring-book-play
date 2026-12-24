@@ -89,6 +89,9 @@
       const lambPage = PAGES.find((p) => p.id === 'lamb');
       const lambSaved = v.fills.lamb;
       if (lambPage && Array.isArray(lambSaved) && lambSaved.length !== lambPage.regions.length) delete v.fills.lamb;
+      const moosePage = PAGES.find((p) => p.id === 'moose');
+      const mooseSaved = v.fills.moose;
+      if (moosePage && Array.isArray(mooseSaved) && mooseSaved.length !== moosePage.regions.length) delete v.fills.moose;
       v.sfx = v.sfx === true;
       v.sfxVolume = clampVol(v.sfxVolume, 0.35);
       v.tuning = v.tuning === '528' ? '528' : '432';
