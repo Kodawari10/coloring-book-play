@@ -175,6 +175,28 @@ main{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:16px 14p
   background:linear-gradient(90deg, rgba(80,50,30,.18), transparent 40%, rgba(255,255,255,.7) 50%, transparent 60%, rgba(80,50,30,.12));
   pointer-events:none;
 }
+.fairy-lights{
+  display:flex;justify-content:space-between;align-items:flex-start;
+  height:20px;margin:0 2px 8px;pointer-events:none;position:relative;
+}
+.fairy-lights[hidden]{display:none}
+.fairy-lights:before{
+  content:"";position:absolute;left:2px;right:2px;top:3px;height:2px;
+  background:#7a5a48;border-radius:2px;opacity:.45;
+}
+.fairy-lights i{
+  width:8px;height:12px;border-radius:45% 45% 55% 55%;
+  position:relative;z-index:1;display:block;
+  box-shadow:0 0 6px currentColor;
+  animation:fairyTwinkle 2.6s ease-in-out infinite;
+}
+.fairy-lights i:nth-child(3n){background:#f6d56b;color:#f6d56b;animation-delay:-.4s}
+.fairy-lights i:nth-child(3n+1){background:#f3a0c0;color:#f3a0c0;animation-delay:-1.1s}
+.fairy-lights i:nth-child(3n+2){background:#9fd7ee;color:#9fd7ee;animation-delay:-1.8s}
+@keyframes fairyTwinkle{
+  0%,100%{opacity:.42;transform:translateY(0)}
+  50%{opacity:1;transform:translateY(1px)}
+}
 .gallery-head{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;justify-content:space-between;margin-bottom:12px;position:relative}
 .gallery-note{margin:2px 0 0;color:#6d5c66;font-size:14px}
 .seg{display:flex;gap:6px;flex-wrap:wrap}
@@ -669,7 +691,8 @@ body[data-coloring="1"].supplies-open .stationery{
 body[data-coloring="1"] .doodle{opacity:.25}
 
 @media (prefers-reduced-motion: reduce){
-  .sheet.turn-next,.sheet.turn-prev,.leaf.turn-next,.leaf.turn-prev,.mascot-arm,.doodle,.sheet.done:before,.confetti span,.confetti p,.bloom,.sheet.bloom-fade,.snow i,.sheet canvas.wiggle,.wiggle-bit,.swatch-lg.pop{animation:none}
+  .sheet.turn-next,.sheet.turn-prev,.leaf.turn-next,.leaf.turn-prev,.mascot-arm,.doodle,.sheet.done:before,.confetti span,.confetti p,.bloom,.sheet.bloom-fade,.snow i,.sheet canvas.wiggle,.wiggle-bit,.swatch-lg.pop,.fairy-lights i{animation:none}
+  .fairy-lights i{opacity:.92}
   .doodle{display:none}
   .thumb{transition:none}
 }

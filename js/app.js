@@ -235,6 +235,22 @@
     if (name === 'book') renderBook();
   }
 
+  function holidaySeason(now) {
+    const month = now.getMonth();
+    const day = now.getDate();
+    return month === 11 || (month === 0 && day <= 6);
+  }
+  function syncFairyLights() {
+    const box = $('#fairyLights');
+    if (!box) return;
+    const on = holidaySeason(new Date());
+    box.hidden = !on;
+    if (!on || box.childElementCount) return;
+    for (let i = 0; i < 14; i++) {
+      const bulb = document.createElement('i');
+      box.append(bulb);
+    }
+  }
   function contentsLabel() {
     return state.filter === 'mine' ? 'My art' : 'Contents';
   }
@@ -1989,6 +2005,7 @@
   syncStamp();
   setTool(state.tool === 'erase' || state.tool === 'stamp' || state.tool === 'magic' ? state.tool : 'fill');
   syncSnow();
+  syncFairyLights();
   paintCover();
   setScreen('cover');
   if (artMigrated) save();

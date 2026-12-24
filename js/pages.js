@@ -2155,6 +2155,53 @@ function lamb() {
     o.push(L("M198 132Q206 128 214 132"));
     return o;
 }
+/* Baby Reindeer is already page 45, so Christmas Eve adds a moose calf instead. */
+function moose() {
+    const o = [R(BG, { g: "bg" })];
+    o.push(R(fluffyCloud(70, 46, 28), { g: "cloud" }));
+    o.push(R(grassyHill(318), { g: "snow" }));
+    o.push(R(pineShape(52, 186, 294, 30), { g: "pine" }));
+    o.push(R(ribbon([[52, 286], [52, 320]], 5, 5), { g: "trunk" }));
+    o.push(R(pineShape(350, 178, 290, 32), { g: "pine" }));
+    o.push(R(ribbon([[350, 282], [350, 318]], 5, 5), { g: "trunk" }));
+    o.push(R(flakeShape(148, 40, 10), { g: "flake" }));
+    o.push(R(flakeShape(214, 58, 9), { g: "flake" }));
+    o.push(R(flakeShape(286, 36, 8), { g: "flake" }));
+    o.push(R(flakeShape(318, 72, 8), { g: "flake" }));
+    o.push(R("M290 164C308 152 324 162 318 178C310 190 292 188 286 176C284 170 284 164 290 164Z", { g: "tail" }));
+    o.push(R("M236 214C240 246 242 286 238 312C234 320 222 320 218 312C216 286 218 246 222 216C226 210 234 210 236 214Z", { g: "leg" }));
+    o.push(R("M262 210C266 242 268 284 264 310C260 318 248 318 244 310C242 284 244 242 248 212C252 206 260 206 262 210Z", { g: "leg" }));
+    o.push(R("M158 220C160 250 160 288 156 314C152 322 140 322 136 314C134 288 136 250 140 222C144 216 156 216 158 220Z", { g: "leg" }));
+    o.push(R("M184 222C186 252 186 290 182 316C178 324 166 324 162 316C160 290 162 252 166 224C170 218 182 218 184 222Z", { g: "leg" }));
+    o.push(R("M216 310C222 306 238 306 242 314C240 322 224 324 216 320C212 316 212 312 216 310Z", { g: "hoof" }));
+    o.push(R("M242 308C248 304 264 304 268 312C266 320 250 322 242 318C238 314 238 310 242 308Z", { g: "hoof" }));
+    o.push(R("M134 312C140 308 156 308 160 316C158 324 142 326 134 322C130 318 130 314 134 312Z", { g: "hoof" }));
+    o.push(R("M160 314C166 310 182 310 186 318C184 326 168 328 160 324C156 320 156 316 160 314Z", { g: "hoof" }));
+    o.push(R("M152 200C146 176 154 150 178 140C194 124 220 126 236 140C266 142 292 158 294 186C300 212 286 236 256 242C218 250 176 246 156 228C142 214 142 204 152 200Z", { g: "body" }));
+    o.push(R("M132 172C118 150 124 126 146 118C166 112 180 126 176 148C172 168 154 182 136 180C126 178 124 174 132 172Z", { g: "neck" }));
+    o.push(R("M98 138C90 118 104 100 126 96C150 92 166 108 164 130C162 150 146 162 124 160C106 158 96 148 98 138Z", { g: "head" }));
+    o.push(R("M108 142C92 132 70 134 52 146C44 154 46 166 58 172C74 178 96 172 110 160C116 152 114 146 108 142Z", { g: "muzzle" }));
+    o.push(R("M108 112C90 96 92 74 112 68C128 64 140 78 138 96C136 110 124 118 114 116C108 114 106 112 108 112Z", { g: "ear" }));
+    o.push(R("M148 100C158 78 184 72 196 88C204 100 194 116 176 120C160 122 148 112 148 100Z", { g: "ear" }));
+    o.push(R("M116 104C112 94 116 86 122 86C128 88 128 98 124 104C120 106 116 106 116 104Z", { g: "innerear" }));
+    o.push(R("M162 100C166 92 174 90 178 96C180 100 176 106 170 106C164 106 160 102 162 100Z", { g: "innerear" }));
+    o.push(R("M126 156C148 144 176 146 186 162C176 178 148 186 128 176C118 170 116 160 126 156Z", { g: "scarf" }));
+    o.push(R("M166 174C178 182 176 204 162 212C148 206 146 186 156 176C160 172 164 172 166 174Z", { g: "scarf" }));
+    o.push(R(Cc(144, 194, 8.5), { g: "bell" }));
+    o.push(R(E(112, 138, 6.2, 3.8), { g: "blush" }));
+    o.push(R(E(140, 136, 6.2, 3.8), { g: "blush" }));
+    o.push(R(E(116, 124, 5, 6), { base: "ink", g: "eye" }));
+    o.push(R(E(138, 122, 5, 6), { base: "ink", g: "eye" }));
+    o.push(R(Cc(118, 121, 1.8), { base: "white", g: "hl" }));
+    o.push(R(Cc(140, 119, 1.8), { base: "white", g: "hl" }));
+    o.push(R(Cc(114, 127, 1.2), { base: "white", g: "hl2" }));
+    o.push(R(Cc(136, 125, 1.2), { base: "white", g: "hl2" }));
+    o.push(R(E(60, 154, 5, 3.6), { g: "nose" }));
+    o.push(R(smileMouth(72, 164, 6), { g: "mouth" }));
+    o.push(L("M108 116Q116 112 124 116"));
+    o.push(L("M130 114Q138 110 146 114"));
+    return o;
+}
 const PAGES = [
     { id: "lotus", name: "Lotus Bloom", kind: "mandala", regions: lotus() },
     { id: "compass", name: "Star Compass", kind: "mandala", regions: compass() },
@@ -2211,6 +2258,7 @@ const PAGES = [
     { id: "squirrel", name: "Baby Squirrel", kind: "animal", fresh: true, regions: squirrel() },
     { id: "hoglet", name: "Baby Hedgehog", kind: "animal", fresh: true, regions: hoglet() },
     { id: "lamb", name: "Baby Lamb", kind: "animal", fresh: true, regions: lamb() },
+    { id: "moose", name: "Baby Moose", kind: "animal", fresh: true, regions: moose() },
 ];
 /* A printed page number is fixed: page n is always this drawing, and no drawing is on two pages. */
 PAGES.forEach(function (page, index) { page.number = index + 1; });
