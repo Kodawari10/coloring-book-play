@@ -2229,6 +2229,106 @@ function moose() {
     o.push(L("M170 324V331"));
     return o;
 }
+/* Christmas Day: a sea otter pup floating on its back. Pages 1–56 stay as they are. */
+function seaotter() {
+    const o = [R(BG, { g: "bg" })];
+    o.push(R(fluffyCloud(64, 40, 26), { g: "cloud" }));
+    o.push(R(waterPath(258), { g: "water" }));
+    o.push(R(ribbon([[42, 268], [34, 228], [48, 190], [36, 154], [50, 122]], 5.6, 3.2), { g: "kelp" }));
+    o.push(R(leafPretty(58, 168, 20, 0.95), { g: "kelp" }));
+    o.push(R(leafPretty(28, 206, 18, -2.45), { g: "kelp" }));
+    o.push(R(leafPretty(54, 136, 16, 0.55), { g: "kelp" }));
+    o.push(R(ribbon([[78, 292], [138, 284], [198, 294]], 3.6, 3), { g: "ripple" }));
+    o.push(R(ribbon([[214, 322], [276, 314], [340, 324]], 3.6, 3), { g: "ripple" }));
+    o.push(R(ribbon([[108, 348], [178, 340], [250, 350]], 3.4, 2.8), { g: "ripple" }));
+    /* Thick tail lies flat on the water and tapers to the right. */
+    o.push(R(smooth([
+        [304, 238], [334, 242], [360, 250], [378, 260], [382, 272],
+        [370, 282], [346, 276], [322, 264], [302, 252],
+    ], 0.12), { g: "tail" }));
+    /* One webbed hind foot pokes up behind the floating body. */
+    o.push(R(smooth([
+        [286, 210], [278, 180], [284, 150], [300, 132], [320, 128],
+        [336, 142], [340, 168], [330, 194], [308, 212],
+    ], 0.12), { g: "flipper" }));
+    o.push(R(smooth([
+        [148, 176], [166, 166], [182, 174], [180, 194], [164, 206], [146, 198], [140, 184],
+    ], 0.16), { g: "neck" }));
+    /* Body stretches across the water; the waterline cuts the lower edge. */
+    o.push(R(smooth([
+        [150, 208], [160, 178], [192, 160], [236, 154], [280, 162],
+        [314, 184], [328, 212], [320, 242], [288, 260], [240, 268],
+        [192, 260], [158, 240], [146, 220],
+    ], 0.1), { g: "body" }));
+    o.push(R(smooth([
+        [190, 194], [224, 182], [264, 188], [284, 208], [276, 230],
+        [242, 242], [204, 236], [182, 216],
+    ], 0.12), { g: "belly" }));
+    o.push(R(smooth([
+        [182, 170], [192, 160], [204, 164], [200, 176], [188, 180], [180, 174],
+    ], 0.18), { g: "fur" }));
+    /* Rounded otter head: broad flat-ish crown, slightly lifted on the left. */
+    o.push(R(smooth([
+        [74, 146], [72, 124], [88, 106], [116, 98], [148, 100],
+        [172, 116], [178, 140], [168, 164], [142, 176], [108, 174], [82, 160],
+    ], 0.1), { g: "head" }));
+    o.push(R(smooth([
+        [84, 146], [72, 142], [68, 154], [76, 164], [88, 162], [90, 150],
+    ], 0.18), { g: "fur" }));
+    o.push(R(smooth([
+        [164, 142], [178, 138], [182, 150], [174, 160], [162, 158], [160, 146],
+    ], 0.18), { g: "fur" }));
+    /* Small rounded ears sit low on the sides of the head. */
+    o.push(R(smooth([
+        [82, 128], [76, 118], [84, 110], [96, 112], [98, 124], [90, 132],
+    ], 0.16), { g: "ear" }));
+    o.push(R(smooth([
+        [164, 124], [172, 114], [184, 118], [186, 130], [176, 136], [166, 130],
+    ], 0.16), { g: "ear" }));
+    o.push(R(smooth([
+        [102, 148], [94, 160], [104, 172], [126, 176], [148, 170], [154, 156], [138, 146],
+    ], 0.14), { g: "muzzle" }));
+    o.push(R(smooth([
+        [98, 152], [92, 162], [100, 172], [114, 172], [116, 160], [108, 150],
+    ], 0.16), { g: "pad" }));
+    o.push(R(smooth([
+        [136, 150], [134, 160], [142, 172], [156, 170], [158, 158], [148, 148],
+    ], 0.16), { g: "pad" }));
+    o.push(R("M210 190H258V224H210Z", { g: "gift" }));
+    o.push(R(ribbon([[234, 190], [234, 224]], 3.2, 3.2), { g: "ribbon" }));
+    o.push(R(ribbon([[210, 207], [258, 207]], 3.2, 3.2), { g: "ribbon" }));
+    o.push(R("M234 188C224 174 208 180 212 190C208 200 222 204 234 188Z", { g: "bow" }));
+    o.push(R("M234 188C244 174 260 180 256 190C260 200 246 204 234 188Z", { g: "bow" }));
+    o.push(R(Cc(234, 188, 4.4), { g: "knot" }));
+    o.push(R(smooth([
+        [202, 198], [190, 204], [192, 218], [206, 222], [214, 212], [212, 200],
+    ], 0.16), { g: "paw" }));
+    o.push(R(smooth([
+        [266, 198], [278, 204], [276, 218], [262, 222], [254, 212], [256, 200],
+    ], 0.16), { g: "paw" }));
+    o.push(R(E(102, 142, 5.2, 3), { g: "blush" }));
+    o.push(R(E(154, 140, 5.2, 3), { g: "blush" }));
+    o.push(R(E(110, 128, 6.6, 7.6), { base: "ink", g: "eye" }));
+    o.push(R(E(142, 126, 6.6, 7.6), { base: "ink", g: "eye" }));
+    o.push(R(Cc(112, 125, 2.2), { base: "white", g: "hl" }));
+    o.push(R(Cc(144, 123, 2.2), { base: "white", g: "hl" }));
+    o.push(R(Cc(108, 131, 1.2), { base: "white", g: "hl2" }));
+    o.push(R(Cc(140, 129, 1.2), { base: "white", g: "hl2" }));
+    o.push(R(E(126, 154, 3.4, 2.5), { g: "nose" }));
+    o.push(R(smileMouth(126, 164, 5), { g: "mouth" }));
+    o.push(L("M102 120Q110 116 118 120"));
+    o.push(L("M134 118Q142 114 150 118"));
+    o.push(L("M90 158Q76 152 62 156"));
+    o.push(L("M90 162Q74 162 60 168"));
+    o.push(L("M92 166Q78 170 66 178"));
+    o.push(L("M160 156Q174 150 188 154"));
+    o.push(L("M160 160Q176 160 190 166"));
+    o.push(L("M158 164Q172 168 184 176"));
+    o.push(L("M296 152Q310 162 318 176"));
+    o.push(L("M306 144Q320 156 328 172"));
+    o.push(L("M316 140Q330 152 336 170"));
+    return o;
+}
 const PAGES = [
     { id: "lotus", name: "Lotus Bloom", kind: "mandala", regions: lotus() },
     { id: "compass", name: "Star Compass", kind: "mandala", regions: compass() },
@@ -2286,6 +2386,7 @@ const PAGES = [
     { id: "hoglet", name: "Baby Hedgehog", kind: "animal", fresh: true, regions: hoglet() },
     { id: "lamb", name: "Baby Lamb", kind: "animal", fresh: true, regions: lamb() },
     { id: "moose", name: "Baby Moose", kind: "animal", fresh: true, regions: moose() },
+    { id: "seaotter", name: "Baby Otter", kind: "animal", fresh: true, regions: seaotter() },
 ];
 /* A printed page number is fixed: page n is always this drawing, and no drawing is on two pages. */
 PAGES.forEach(function (page, index) { page.number = index + 1; });
@@ -2520,6 +2621,51 @@ function paintPattern(ctx, path, spec) {
             ctx.fill();
         }
         ctx.restore();
+    }
+    else if (kind === "giftwrap") {
+        const light = mixHex(ink, "#ffffff", 0.52);
+        const paper = mixHex(ink, "#fffaf6", 0.82);
+        ctx.fillStyle = paper;
+        ctx.fillRect(0, 0, 400, 400);
+        ctx.save();
+        ctx.translate(200, 200);
+        ctx.rotate(-0.48);
+        ctx.translate(-200, -200);
+        for (let x = -220; x < 660; x += 34) {
+            ctx.fillStyle = ink;
+            ctx.fillRect(x, -200, 9, 820);
+            ctx.fillStyle = light;
+            ctx.fillRect(x + 16, -200, 5, 820);
+        }
+        ctx.restore();
+        motifGrid(44, (x, y, row, col) => {
+            if ((row + col) % 2 === 0) {
+                ctx.fillStyle = ink;
+                ctx.beginPath();
+                ctx.moveTo(x, y);
+                ctx.bezierCurveTo(x - 11, y - 9, x - 13, y + 2, x, y);
+                ctx.bezierCurveTo(x + 13, y + 2, x + 11, y - 9, x, y);
+                ctx.fill();
+                ctx.beginPath();
+                ctx.moveTo(x, y);
+                ctx.lineTo(x - 3.2, y + 8);
+                ctx.lineTo(x + 3.2, y + 8);
+                ctx.closePath();
+                ctx.fill();
+                ctx.beginPath();
+                ctx.arc(x, y, 2.4, 0, Math.PI * 2);
+                ctx.fill();
+            } else {
+                ctx.fillStyle = light;
+                ctx.beginPath();
+                ctx.arc(x, y, 4.2, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.fillStyle = ink;
+                ctx.beginPath();
+                ctx.arc(x, y, 2.1, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        });
     }
     else if (kind === "twinkle") {
         const bulb = ink;
