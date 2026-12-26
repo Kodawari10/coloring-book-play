@@ -451,7 +451,56 @@
     syncBlankHint(page, fills);
     sheet.classList.toggle('erase', state.tool === 'erase');
     paintCrayon();
+    renderPageColors(page, fills);
     syncHistory();
+  }
+  let pageColorSeen = '';
+  function paintHex(paint) {
+    if (typeof paint !== 'string') return null;
+    const hex = paint.indexOf('pat:') === 0 ? paint.split(':')[2] : paint;
+    return /^#[0-9a-f]{6}$/i.test(hex) ? hex.toLowerCase() : null;
+  }
+  function pageColorList(page, fills) {
+    const order = (state.order && state.order[page.id]) || [];
+    const seen = new Set();
+    const colors = [];
+    for (let i = order.length - 1; i >= 0 && colors.length < 6; i--) {
+      const hex = paintHex(fills[order[i]]);
+      if (!hex || seen.has(hex)) continue;
+      seen.add(hex);
+      colors.push(hex);
+    }
+    return colors;
+  }
+  function renderPageColors(page, fills) {
+    const box = $('#pageColors');
+    if (!box) return;
+    const colors = page ? pageColorList(page, fills || fillsOf(page)) : [];
+    const key = (page ? page.id : '') + ':' + colors.join();
+    const samePage = pageColorSeen.indexOf((page ? page.id : '') + ':') === 0;
+    const grew = samePage && key !== pageColorSeen && colors.length;
+    pageColorSeen = key;
+    box.innerHTML = '';
+    if (!colors.length) {
+      box.hidden = true;
+      return;
+    }
+    box.hidden = false;
+    const label = document.createElement('b');
+    label.textContent = 'On this page';
+    box.append(label);
+    colors.forEach((c, i) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'dot';
+      b.style.background = c;
+      b.dataset.color = c;
+      b.setAttribute('aria-label', 'On this page: ' + colorLabel(c));
+      b.title = colorLabel(c);
+      if (grew && i === 0 && !reduceMotion) b.classList.add('pop');
+      b.onclick = () => pickHex(c);
+      box.append(b);
+    });
   }
 
   // a little rainbow bar under the page name that fills up as shapes get colored
@@ -1413,6 +1462,7 @@
       fitPage();
       draw();
     } else if (folio.type === 'contents') {
+      renderPageColors(null);
       syncBlankHint(null, null);
       $('#pageName').textContent = contentsLabel();
       $('#pageMeta').textContent = state.filter === 'mine' ? 'Pages you have colored' : (PAGES.length + ' pictures, one on each page');
@@ -1421,6 +1471,7 @@
     } else {
       $('#pageName').textContent = 'The end';
       $('#pageMeta').textContent = 'Back cover';
+      renderPageColors(null);
       syncBlankHint(null, null);
       fitPage();
     }

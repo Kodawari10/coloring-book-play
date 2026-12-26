@@ -514,6 +514,11 @@ input[type="range"]{width:100%;accent-color:var(--accent)}
 }
 .slider input::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:#fff;border:2px solid var(--graphite)}
 .recent{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.page-colors{display:flex;align-items:center;gap:6px;overflow-x:auto;max-width:100%;padding:1px 0 2px}
+.page-colors[hidden]{display:none}
+.page-colors b{font-family:var(--serif);font-size:12px;font-weight:600;white-space:nowrap}
+.page-colors .dot{width:22px;height:22px}
+.page-colors .dot.pop{animation:swatchPop .42s ease}
 .dot{width:26px;height:26px;border-radius:50%;border:1px solid var(--line);padding:0}
 .dot[aria-pressed="true"]{outline:3px solid var(--accent)}
 
@@ -611,6 +616,20 @@ body[data-coloring="1"] .stage{
   body[data-coloring="1"] .patterns{flex:0 1 auto;min-width:0;gap:3px}
   body[data-coloring="1"] .patterns canvas,
   body[data-coloring="1"] .patterns .sw{width:22px;height:22px}
+  body[data-coloring="1"]:not(.supplies-open) .tin{
+    display:grid;
+    grid-template-columns:minmax(0,1fr) auto;
+    grid-template-areas:
+      "crayons crayons"
+      "palettes patterns"
+      "pagecolors recent";
+    align-items:center;
+  }
+  body[data-coloring="1"]:not(.supplies-open) .crayons{grid-area:crayons}
+  body[data-coloring="1"]:not(.supplies-open) .palettes{grid-area:palettes}
+  body[data-coloring="1"]:not(.supplies-open) .patterns{grid-area:patterns}
+  body[data-coloring="1"]:not(.supplies-open) .page-colors{grid-area:pagecolors}
+  body[data-coloring="1"]:not(.supplies-open) .recent{grid-area:recent;justify-self:end}
 }
 body[data-coloring="1"] .zoom-bar{flex:none;width:100%}
 body[data-coloring="1"] .zoom-bar input[type="range"]{width:min(46vw, 180px)}
@@ -653,8 +672,12 @@ body[data-coloring="1"] .tin{padding:4px 8px 2px}
 body[data-coloring="1"] .crayon{height:58px;width:32px}
 body[data-coloring="1"] .crayons{padding:4px 2px 6px}
 body[data-coloring="1"]:not(.supplies-open) .stationery .card,
-body[data-coloring="1"]:not(.supplies-open) .tin > :not(#crayons):not(#palettes):not(#patterns):not(#recent){display:none}
+body[data-coloring="1"]:not(.supplies-open) .tin > :not(#crayons):not(#palettes):not(#patterns):not(#recent):not(#pageColors){display:none}
 body[data-coloring="1"]:not(.supplies-open) #recent:empty{display:none}
+@media (max-width:800px){
+  body[data-coloring="1"] .page-colors{padding:0}
+  body[data-coloring="1"] .page-colors .dot{width:20px;height:20px}
+}
 @media (max-width:800px){
   body[data-screen="book"]:not([data-coloring="1"]){
     display:flex;flex-direction:column;height:100dvh;overflow:hidden;
@@ -691,7 +714,7 @@ body[data-coloring="1"].supplies-open .stationery{
 body[data-coloring="1"] .doodle{opacity:.25}
 
 @media (prefers-reduced-motion: reduce){
-  .sheet.turn-next,.sheet.turn-prev,.leaf.turn-next,.leaf.turn-prev,.mascot-arm,.doodle,.sheet.done:before,.confetti span,.confetti p,.bloom,.sheet.bloom-fade,.snow i,.sheet canvas.wiggle,.wiggle-bit,.swatch-lg.pop,.fairy-lights i{animation:none}
+  .sheet.turn-next,.sheet.turn-prev,.leaf.turn-next,.leaf.turn-prev,.mascot-arm,.doodle,.sheet.done:before,.confetti span,.confetti p,.bloom,.sheet.bloom-fade,.snow i,.sheet canvas.wiggle,.wiggle-bit,.swatch-lg.pop,.page-colors .dot.pop,.fairy-lights i{animation:none}
   .fairy-lights i{opacity:.92}
   .doodle{display:none}
   .thumb{transition:none}

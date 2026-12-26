@@ -2329,6 +2329,123 @@ function seaotter() {
     o.push(L("M316 140Q330 152 336 170"));
     return o;
 }
+/* Boxing Day: a baby koala hugging a eucalyptus branch. Pages 1–57 stay as they are. */
+function babykoala() {
+    const o = [R(BG, { g: "bg" })];
+    o.push(R(fluffyCloud(62, 38, 26), { g: "cloud" }));
+    o.push(R(grassyHill(334), { g: "ground" }));
+    /* Thick eucalyptus trunk stays visible beside the koala. */
+    o.push(R(smooth([
+        [268, 42], [292, 48], [302, 78], [296, 124], [304, 176],
+        [298, 230], [306, 284], [298, 332], [270, 338], [258, 300],
+        [266, 248], [258, 194], [266, 140], [258, 90], [256, 52],
+    ], 0.08), { g: "branch" }));
+    o.push(R(leafPretty(246, 70, 30, -2.4), { g: "leaf" }));
+    o.push(R(leafPretty(322, 62, 32, -0.45), { g: "leaf" }));
+    o.push(R(leafPretty(344, 112, 28, 0.4), { g: "leaf" }));
+    o.push(R(leafPretty(332, 286, 26, 0.9), { g: "leaf" }));
+    o.push(R(leafPretty(82, 210, 28, -1.15), { g: "leaf" }));
+    o.push(R(leafPretty(58, 250, 24, 2.4), { g: "leaf" }));
+    /* Far arm reaches around the back of the trunk. */
+    o.push(R(smooth([
+        [206, 176], [236, 164], [272, 170], [298, 190], [300, 214],
+        [278, 228], [248, 220], [220, 200], [206, 186],
+    ], 0.12), { g: "arm" }));
+    o.push(R(smooth([
+        [286, 200], [302, 206], [304, 222], [288, 232], [272, 224], [272, 208],
+    ], 0.16), { g: "paw" }));
+    /* Sturdy sitting body, narrower at the shoulders and wider at the hips. */
+    o.push(R(smooth([
+        [124, 216], [118, 186], [134, 162], [164, 150], [198, 152],
+        [226, 170], [238, 200], [234, 236], [212, 266], [174, 278],
+        [138, 270], [118, 244],
+    ], 0.1), { g: "body" }));
+    o.push(R(smooth([
+        [148, 202], [174, 192], [202, 200], [208, 228], [190, 252],
+        [160, 252], [142, 230],
+    ], 0.12), { g: "belly" }));
+    /* Hind legs hang and grip, with clawed feet. */
+    o.push(R(smooth([
+        [138, 252], [120, 270], [118, 294], [134, 310], [158, 308],
+        [170, 288], [162, 262],
+    ], 0.12), { g: "leg" }));
+    o.push(R(smooth([
+        [192, 258], [186, 280], [194, 302], [218, 310], [236, 294],
+        [232, 270], [214, 254],
+    ], 0.12), { g: "leg" }));
+    o.push(R(smooth([
+        [128, 296], [118, 308], [126, 320], [146, 322], [160, 312], [152, 298],
+    ], 0.16), { g: "paw" }));
+    o.push(R(smooth([
+        [202, 298], [194, 310], [204, 322], [226, 322], [238, 310], [228, 298],
+    ], 0.16), { g: "paw" }));
+    /* Near arm wraps across the chest and holds the trunk. */
+    o.push(R(smooth([
+        [136, 180], [150, 196], [176, 214], [210, 222], [246, 216],
+        [258, 232], [240, 246], [200, 244], [162, 230], [138, 208], [132, 188],
+    ], 0.12), { g: "arm" }));
+    o.push(R(smooth([
+        [246, 220], [262, 226], [264, 242], [248, 252], [232, 244], [232, 228],
+    ], 0.16), { g: "paw" }));
+    /* Broad koala head, cheeks wider than the crown. */
+    o.push(R(smooth([
+        [114, 168], [106, 142], [120, 116], [148, 102], [182, 100],
+        [212, 114], [226, 142], [220, 170], [198, 190], [164, 196],
+        [132, 188], [116, 174],
+    ], 0.1), { g: "head" }));
+    /* Big fluffy ears sit on the sides of the head. */
+    o.push(R(smooth([
+        [124, 134], [94, 124], [80, 98], [88, 70], [114, 56],
+        [142, 66], [150, 94], [140, 122],
+    ], 0.12), { g: "ear" }));
+    o.push(R(smooth([
+        [194, 120], [204, 88], [226, 64], [256, 66], [272, 92],
+        [264, 122], [238, 138], [210, 132],
+    ], 0.12), { g: "ear" }));
+    o.push(R(smooth([
+        [120, 112], [108, 104], [108, 90], [120, 84], [130, 92],
+        [128, 106],
+    ], 0.16), { g: "innerear" }));
+    o.push(R(smooth([
+        [216, 108], [222, 94], [236, 88], [246, 98], [242, 112],
+        [228, 116],
+    ], 0.16), { g: "innerear" }));
+    o.push(R(feather(92, 80, 10, 5.4, -2.55), { g: "tuft" }));
+    o.push(R(feather(114, 62, 9, 5, -1.85), { g: "tuft" }));
+    o.push(R(feather(136, 66, 8, 4.6, -1.1), { g: "tuft" }));
+    o.push(R(feather(234, 72, 9, 5, -0.95), { g: "tuft" }));
+    o.push(R(feather(258, 88, 10, 5.2, -0.3), { g: "tuft" }));
+    o.push(R(feather(260, 112, 8, 4.6, 0.35), { g: "tuft" }));
+    /* Broad dark nose, wider than it is tall. */
+    o.push(R(smooth([
+        [146, 144], [136, 158], [142, 176], [166, 184], [192, 176],
+        [198, 156], [182, 142], [162, 138],
+    ], 0.1), { g: "nose" }));
+    o.push(R(E(134, 160, 6.2, 3.4), { g: "blush" }));
+    o.push(R(E(202, 156, 6, 3.3), { g: "blush" }));
+    o.push(R(E(142, 134, 5.6, 6.6), { base: "ink", g: "eye" }));
+    o.push(R(E(188, 130, 5.4, 6.4), { base: "ink", g: "eye" }));
+    o.push(R(Cc(144, 131, 2), { base: "white", g: "hl" }));
+    o.push(R(Cc(190, 127, 1.9), { base: "white", g: "hl" }));
+    o.push(R(Cc(140, 137, 1.1), { base: "white", g: "hl2" }));
+    o.push(R(Cc(186, 133, 1.1), { base: "white", g: "hl2" }));
+    o.push(R(smileMouth(166, 190, 6), { g: "mouth" }));
+    o.push(L("M134 126Q142 122 150 126"));
+    o.push(L("M180 122Q188 118 196 122"));
+    o.push(L("M240 234Q246 240 246 246"));
+    o.push(L("M248 232Q254 238 254 244"));
+    o.push(L("M256 228Q262 234 262 240"));
+    o.push(L("M282 212Q288 218 288 224"));
+    o.push(L("M290 210Q296 216 296 222"));
+    o.push(L("M296 206Q302 212 302 218"));
+    o.push(L("M130 310Q126 318 128 322"));
+    o.push(L("M140 312Q138 320 140 324"));
+    o.push(L("M150 310Q150 318 152 322"));
+    o.push(L("M208 312Q206 320 208 324"));
+    o.push(L("M218 314Q218 322 220 326"));
+    o.push(L("M228 310Q230 318 232 322"));
+    return o;
+}
 const PAGES = [
     { id: "lotus", name: "Lotus Bloom", kind: "mandala", regions: lotus() },
     { id: "compass", name: "Star Compass", kind: "mandala", regions: compass() },
@@ -2387,6 +2504,7 @@ const PAGES = [
     { id: "lamb", name: "Baby Lamb", kind: "animal", fresh: true, regions: lamb() },
     { id: "moose", name: "Baby Moose", kind: "animal", fresh: true, regions: moose() },
     { id: "seaotter", name: "Baby Otter", kind: "animal", fresh: true, regions: seaotter() },
+    { id: "joey", name: "Baby Koala", kind: "animal", fresh: true, regions: babykoala() },
 ];
 /* A printed page number is fixed: page n is always this drawing, and no drawing is on two pages. */
 PAGES.forEach(function (page, index) { page.number = index + 1; });
